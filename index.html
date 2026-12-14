@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script>try{if(localStorage.getItem('cod_tema')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Biblioteca CCOD - EPEC</title>
 <link rel="stylesheet" href="https://unpkg.com/@tabler/icons-webfont@2.47.0/dist/tabler-icons.min.css">
@@ -40,7 +41,7 @@
     background:linear-gradient(135deg,var(--verde-oscuro) 0%,var(--verde-primario) 55%,var(--verde-medio) 100%);
   }
   .login-box{
-    background:#fff;
+    background:var(--surface);
     border-radius:16px;
     padding:40px 36px;
     width:100%;
@@ -84,7 +85,7 @@
   /* ---------- APP ---------- */
   #app{display:none;}
   header{
-    background:#fff;border-bottom:1px solid var(--gris-borde);
+    background:var(--surface);border-bottom:1px solid var(--gris-borde);
     padding:14px 28px;display:flex;align-items:center;justify-content:space-between;
     position:sticky;top:0;z-index:20;
   }
@@ -98,7 +99,7 @@
   .userbox{display:flex;align-items:center;gap:14px;}
   .userbox .email{font-size:13px;color:var(--texto-suave);}
   #logoutBtn{
-    border:1.5px solid var(--gris-borde);background:#fff;color:var(--texto);
+    border:1.5px solid var(--gris-borde);background:var(--surface);color:var(--texto);
     padding:8px 14px;border-radius:8px;font-size:13px;cursor:pointer;font-weight:600;
   }
   #logoutBtn:hover{border-color:var(--rojo);color:var(--rojo);}
@@ -107,7 +108,7 @@
 
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:22px;}
   .stat-card{
-    background:#fff;border:1px solid var(--gris-borde);border-radius:12px;padding:16px 18px;
+    background:var(--surface);border:1px solid var(--gris-borde);border-radius:12px;padding:16px 18px;
     border-left:4px solid var(--verde-primario);
   }
   .stat-card .num{font-size:24px;font-weight:800;color:var(--verde-oscuro);}
@@ -115,7 +116,7 @@
 
   .toolbar{
     display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
-    background:#fff;border:1px solid var(--gris-borde);border-radius:12px;padding:14px 16px;margin-bottom:18px;
+    background:var(--surface);border:1px solid var(--gris-borde);border-radius:12px;padding:14px 16px;margin-bottom:18px;
   }
   .filters{display:flex;flex-wrap:wrap;gap:8px;flex:1;}
   .filters input[type=text], .filters select{
@@ -130,7 +131,7 @@
 
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;}
   .doc-card{
-    background:#fff;border:1px solid var(--gris-borde);border-radius:12px;padding:16px 18px;
+    background:var(--surface);border:1px solid var(--gris-borde);border-radius:12px;padding:16px 18px;
     display:flex;flex-direction:column;gap:8px;position:relative;
   }
   .doc-card .tipo-tag{
@@ -160,7 +161,7 @@
   .portal h4{font-size:14px;color:var(--verde-oscuro);margin-bottom:12px;}
   .portal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;}
   .portal-card{
-    background:#fff;border:1px solid var(--gris-borde);border-radius:12px;padding:14px 16px;
+    background:var(--surface);border:1px solid var(--gris-borde);border-radius:12px;padding:14px 16px;
     text-decoration:none;color:var(--texto);display:flex;align-items:center;gap:10px;
     transition:border-color .15s;
   }
@@ -175,7 +176,7 @@
     align-items:center;justify-content:center;z-index:100;padding:20px;
   }
   .modal{
-    background:#fff;border-radius:14px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;
+    background:var(--surface);border-radius:14px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;
     padding:26px 28px;
   }
   .modal h3{color:var(--verde-oscuro);font-size:17px;margin-bottom:18px;}
@@ -185,19 +186,19 @@
     font-family:inherit;font-size:13px;resize:vertical;min-height:70px;
   }
   .modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;}
-  .btn-secondary{background:#fff;border:1.5px solid var(--gris-borde);padding:10px 16px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;}
+  .btn-secondary{background:var(--surface);border:1.5px solid var(--gris-borde);padding:10px 16px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;}
   .btn-primary{background:var(--verde-primario);color:#fff;border:none;padding:10px 18px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;}
   .btn-primary:hover{background:var(--verde-oscuro);}
 
-  .field select{width:100%;padding:11px 12px;border:1.5px solid var(--gris-borde);border-radius:8px;font-size:14px;font-family:inherit;background:#fff;}
+  .field select{width:100%;padding:11px 12px;border:1.5px solid var(--gris-borde);border-radius:8px;font-size:14px;font-family:inherit;background:var(--surface);}
   .field select:focus{outline:none;border-color:var(--verde-primario);}
-  .maintabs{display:flex;gap:6px;padding:0 28px;background:#fff;border-bottom:1px solid var(--gris-borde);}
+  .maintabs{display:flex;gap:6px;padding:0 28px;background:var(--surface);border-bottom:1px solid var(--gris-borde);}
   .maintab{border:none;background:none;padding:12px 16px;font-family:inherit;font-size:14px;font-weight:600;color:var(--texto-suave);cursor:pointer;border-bottom:3px solid transparent;display:flex;align-items:center;gap:6px;}
   .maintab:hover{color:var(--verde-oscuro);}
   .maintab.active{color:var(--verde-primario);border-bottom-color:var(--verde-primario);}
   .tabcount{background:var(--verde-primario);color:#fff;border-radius:20px;font-size:11px;padding:1px 7px;}
   .tabcount:empty{display:none;}
-  .panel{background:#fff;border:1px solid var(--gris-borde);border-radius:12px;padding:16px 18px;margin-bottom:18px;}
+  .panel{background:var(--surface);border:1px solid var(--gris-borde);border-radius:12px;padding:16px 18px;margin-bottom:18px;}
   .panel h4{font-size:14px;color:var(--verde-oscuro);margin-bottom:4px;}
   .panel .hint{font-size:12px;color:var(--texto-suave);margin-bottom:10px;}
   .toprow{display:flex;align-items:center;gap:10px;font-size:13px;padding:5px 0;cursor:pointer;}
@@ -209,7 +210,7 @@
   #newEvtBtn{background:var(--verde-primario);color:#fff;border:none;padding:10px 16px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap;}
   #newEvtBtn:hover{background:var(--verde-oscuro);}
   .evlist{display:grid;gap:14px;}
-  .ev-card{background:#fff;border:1px solid var(--gris-borde);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;}
+  .ev-card{background:var(--surface);border:1px solid var(--gris-borde);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;}
   .ev-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
   .ev-card .tipo-tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background:rgba(33,133,112,.12);color:var(--verde-oscuro);}
   .ev-card .meta{font-size:12px;color:var(--texto-suave);display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
@@ -234,13 +235,13 @@
   .chk{display:flex;gap:8px;align-items:center;font-size:13px;margin-top:4px;cursor:pointer;}
   .chk input{width:auto;}
   .note{font-size:12px;color:var(--texto-suave);margin:-8px 0 14px;}
-  .btn-ghost{background:#fff;border:1.5px solid var(--verde-primario);color:var(--verde-primario);padding:9px 16px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;margin-top:12px;}
+  .btn-ghost{background:var(--surface);border:1.5px solid var(--verde-primario);color:var(--verde-primario);padding:9px 16px;border-radius:8px;font-weight:700;font-size:13px;cursor:pointer;margin-top:12px;}
   .btn-ghost:hover{background:var(--gris-bg);}
 
   /* ---- Cobertura ---- */
   .cob-intro{font-size:13px;color:var(--texto-suave);margin-bottom:14px;}
   .cob-capas{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:stretch;margin-bottom:10px;}
-  .capa{background:#fff;border:1px solid var(--gris-borde);border-top:4px solid var(--verde-primario);border-radius:12px;padding:14px 16px;}
+  .capa{background:var(--surface);border:1px solid var(--gris-borde);border-top:4px solid var(--verde-primario);border-radius:12px;padding:14px 16px;}
   .capa .n{font-size:11px;font-weight:800;color:var(--verde-medio);letter-spacing:.5px;text-transform:uppercase;}
   .capa h4{font-size:14px;color:var(--verde-oscuro);margin:2px 0 8px;}
   .capa .big{font-size:22px;font-weight:800;color:var(--verde-oscuro);}
@@ -254,7 +255,7 @@
   .est-sin-cobertura{background:rgba(192,33,51,.1);color:var(--rojo);}
   .est-sin-datos{background:rgba(0,0,0,.06);color:var(--texto-suave);}
   .ctab{border:none;cursor:pointer;font-family:inherit;margin:2px 4px 0 0;}
-  .cob-tablewrap{overflow-x:auto;background:#fff;border:1px solid var(--gris-borde);border-radius:12px;}
+  .cob-tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--gris-borde);border-radius:12px;}
   table.cob{width:100%;border-collapse:collapse;font-size:13px;min-width:820px;}
   table.cob th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--texto-suave);padding:10px 12px;border-bottom:1px solid var(--gris-borde);background:var(--gris-bg);}
   table.cob td{padding:9px 12px;border-bottom:1px solid var(--gris-borde);vertical-align:middle;}
@@ -294,19 +295,19 @@
   .sim-bar i{display:block;height:100%;background:var(--verde-medio);}
   .sim-situ{background:var(--gris-bg);border-left:3px solid var(--verde-medio);padding:10px 12px;border-radius:6px;font-size:13.5px;margin-bottom:12px;}
   .sim-preg{font-size:16px;color:var(--verde-oscuro);margin-bottom:12px;line-height:1.4;}
-  .sim-op{display:block;width:100%;text-align:left;padding:12px 14px;border:1.5px solid var(--gris-borde);border-radius:10px;background:#fff;margin-bottom:8px;font:inherit;font-size:14px;cursor:pointer;color:var(--texto);}
+  .sim-op{display:block;width:100%;text-align:left;padding:12px 14px;border:1.5px solid var(--gris-borde);border-radius:10px;background:var(--surface);margin-bottom:8px;font:inherit;font-size:14px;cursor:pointer;color:var(--texto);}
   .sim-op:hover:not([disabled]){border-color:var(--verde-primario);}
   .sim-op.sel{border-color:var(--verde-primario);background:rgba(33,133,112,.08);}
   .sim-op.ok{border-color:var(--verde-medio);background:rgba(43,168,136,.15);}
   .sim-op.bad{border-color:var(--rojo);background:#FDEEEF;}
   .sim-op[disabled]{cursor:default;}
   ol.sim-ord{list-style:decimal;padding-left:26px;display:flex;flex-direction:column;gap:8px;}
-  ol.sim-ord li{padding:9px 12px;border:1.5px solid var(--gris-borde);border-radius:10px;background:#fff;font-size:13.5px;display:list-item;}
+  ol.sim-ord li{padding:9px 12px;border:1.5px solid var(--gris-borde);border-radius:10px;background:var(--surface);font-size:13.5px;display:list-item;}
   ol.sim-ord li span:first-child{display:inline;}
   ol.sim-ord li.ok{border-color:var(--verde-medio);background:rgba(43,168,136,.15);}
   ol.sim-ord li.bad{border-color:var(--rojo);background:#FDEEEF;}
   .sim-mv{float:right;display:inline-flex;gap:4px;margin-left:8px;}
-  .sim-mv button{border:1px solid var(--gris-borde);background:#fff;border-radius:6px;cursor:pointer;width:30px;height:28px;color:var(--verde-primario);}
+  .sim-mv button{border:1px solid var(--gris-borde);background:var(--surface);border-radius:6px;cursor:pointer;width:30px;height:28px;color:var(--verde-primario);}
   .sim-mv button[disabled]{opacity:.35;cursor:default;}
   .sim-fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:13.5px;}
   .sim-fb.ok{background:rgba(43,168,136,.15);color:var(--verde-oscuro);}
@@ -321,12 +322,260 @@
   .filters{min-width:0;}
   .filters input[type=text], .filters select{max-width:100%;}
   @media (max-width:600px){.maintabs{padding:0 10px;}.maintab{padding:12px 11px;font-size:13px;}.filters input[type=text]{min-width:0;}}
+
+  /* =====================================================================
+     TEMA CLARO / OSCURO  (sol y luna)
+     ===================================================================== */
+  :root{
+    --surface:#fff;
+    --on-prim:#fff;
+    --c-apt:#218570; --c-apt-f:rgba(33,133,112,.22);
+    --c-act:#1A5E8C; --c-act-f:rgba(26,94,140,.18);
+    --hm-p:#218570; --hm-p-t:#fff;
+    --hm-r:#F2C14E; --hm-r-t:#4A3600;
+    --hm-j:#9DB4C0; --hm-j-t:#1F3340;
+    --hm-a:#C02133; --hm-a-t:#fff;
+    --q-ok:#218570; --q-mid:#D9A21B; --q-bad:#C02133;
+    --ring-bg:#E1E8E6;
+    --nt1:#C02133; --nt1-t:#fff; --nt2:#F2C14E; --nt2-t:#4A3600; --nt3:#7CCBB4; --nt3-t:#0E3B30; --nt4:#218570; --nt4-t:#fff;
+  }
+  [data-theme="dark"]{
+    color-scheme:dark;
+    --surface:#10352D;
+    --gris-bg:#0A241E;
+    --gris-borde:#1E4F43;
+    --texto:#E7F3EF;
+    --texto-suave:#9CBDB3;
+    --verde-primario:#3DBF9E;
+    --verde-oscuro:#8FDCC5;
+    --rojo:#FF7B88;
+    --on-prim:#04201A;
+    --c-apt:#3DBF9E; --c-apt-f:rgba(61,191,158,.25);
+    --c-act:#6CB6E8; --c-act-f:rgba(108,182,232,.20);
+    --hm-p:#2BA888; --hm-p-t:#04201A;
+    --hm-r:#E8B93E; --hm-r-t:#2E2200;
+    --hm-j:#7FA3B8; --hm-j-t:#0B1F29;
+    --hm-a:#E05563; --hm-a-t:#2A0309;
+    --q-ok:#3DBF9E; --q-mid:#E8B93E; --q-bad:#FF7B88;
+    --ring-bg:#1E4F43;
+    --nt1:#E05563; --nt1-t:#2A0309; --nt2:#E8B93E; --nt2-t:#2E2200; --nt3:#2BA888; --nt3-t:#04201A; --nt4:#7FE0C3; --nt4-t:#04201A;
+  }
+  [data-theme="dark"] #loginScreen{background:linear-gradient(135deg,#06201A 0%,#0C3A30 55%,#155748 100%);}
+  [data-theme="dark"] .login-box{box-shadow:0 20px 50px rgba(0,0,0,.5);}
+  [data-theme="dark"] .login-logo .badge,[data-theme="dark"] .brand .badge,[data-theme="dark"] .tabcount,
+  [data-theme="dark"] #loginBtn,[data-theme="dark"] #newDocBtn,[data-theme="dark"] #newEvtBtn,[data-theme="dark"] .btn-primary,
+  [data-theme="dark"] td.r-ar{color:var(--on-prim);}
+  [data-theme="dark"] #loginBtn:hover,[data-theme="dark"] #newDocBtn:hover,[data-theme="dark"] #newEvtBtn:hover,[data-theme="dark"] .btn-primary:hover{background:#2FA88B;}
+  [data-theme="dark"] .shy{color:#3B0610;}
+  [data-theme="dark"] input,[data-theme="dark"] select,[data-theme="dark"] textarea{background:var(--surface);color:var(--texto);}
+  [data-theme="dark"] input::placeholder,[data-theme="dark"] textarea::placeholder{color:#6F9086;}
+  [data-theme="dark"] .modal-overlay{background:rgba(0,0,0,.6);}
+  [data-theme="dark"] #loginError,[data-theme="dark"] .aviso.rojo{background:#3F1A20;border-color:#7A2A35;color:#FFB3BB;}
+  [data-theme="dark"] .aviso{background:#3A3210;border-color:#6B5A14;color:#F3DE8A;}
+  [data-theme="dark"] .estado-EnRevision,[data-theme="dark"] .pill-practica,[data-theme="dark"] .acc-Abierta,[data-theme="dark"] .est-dependencia{background:rgba(232,185,62,.16);color:#F1D27A;}
+  [data-theme="dark"] .acc-Encurso,[data-theme="dark"] td.r-c{background:rgba(108,182,232,.18);color:#9AD0F5;}
+  [data-theme="dark"] td.r-a{background:rgba(232,185,62,.28);color:#F8E3A0;}
+  [data-theme="dark"] .estado-Borrador,[data-theme="dark"] .est-sin-datos,[data-theme="dark"] td.r-i{background:rgba(255,255,255,.08);}
+  [data-theme="dark"] tr.det td{background:#0D2E27;}
+  [data-theme="dark"] .sim-op.bad,[data-theme="dark"] ol.sim-ord li.bad{background:#3F1A20;}
+  [data-theme="dark"] .sim-fb.bad{background:#3F1A20;color:#FFB3BB;}
+  [data-theme="dark"] .rev-prox{color:#F1D27A;}
+  [data-theme="dark"] .doc-card .actions a.disabled{color:#4F6F66;}
+
+  .theme-btn{position:relative;display:inline-flex;align-items:center;justify-content:space-between;width:64px;height:32px;padding:0 8px;border-radius:20px;border:1.5px solid var(--gris-borde);background:var(--gris-bg);cursor:pointer;color:var(--texto-suave);flex:0 0 auto;}
+  .theme-btn i{font-size:16px;position:relative;z-index:1;transition:color .2s;}
+  .theme-btn .knob{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:var(--verde-primario);transition:transform .2s;}
+  .theme-btn .ti-sun{color:#fff;}
+  [data-theme="dark"] .theme-btn .knob{transform:translateX(32px);}
+  [data-theme="dark"] .theme-btn .ti-sun{color:var(--texto-suave);}
+  [data-theme="dark"] .theme-btn .ti-moon{color:#04201A;}
+  .theme-btn:focus-visible{outline:2px solid var(--verde-medio);outline-offset:2px;}
+  .theme-login{position:fixed;top:16px;right:16px;z-index:5;background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.45);}
+  [data-theme="dark"] .theme-login{background:rgba(0,0,0,.25);}
+
+  /* =====================================================================
+     CAPACITACIÓN
+     ===================================================================== */
+  .cap-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;background:var(--surface);border:1px solid var(--gris-borde);border-radius:12px;padding:12px 14px;margin-bottom:14px;}
+  .cap-bar label{font-size:11.5px;color:var(--texto-suave);display:flex;flex-direction:column;gap:3px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;}
+  .cap-bar select,.cap-bar input[type=date]{padding:8px 9px;border:1.5px solid var(--gris-borde);border-radius:8px;font:inherit;font-size:13px;background:var(--surface);color:var(--texto);text-transform:none;letter-spacing:0;font-weight:500;}
+  .cap-bar .grow{flex:1;}
+  .cap-btn{border:1.5px solid var(--verde-primario);background:var(--surface);color:var(--verde-primario);padding:8px 14px;border-radius:8px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+  .cap-btn:hover{background:var(--gris-bg);}
+  .cap-btn.fill{background:var(--verde-primario);color:var(--on-prim);}
+  .cap-btn.fill:hover{filter:brightness(.92);}
+  .cap-btn.red{border-color:var(--rojo);color:var(--rojo);}
+  .cap-btn[disabled]{opacity:.45;cursor:default;}
+  .cap-sub{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;}
+  .cap-pill{border:1.5px solid var(--gris-borde);background:var(--surface);color:var(--texto);padding:8px 15px;border-radius:20px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;gap:6px;align-items:center;}
+  .cap-pill:hover{border-color:var(--verde-primario);}
+  .cap-pill.active{background:var(--verde-primario);border-color:var(--verde-primario);color:var(--on-prim);}
+  .cap-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:14px;margin-bottom:18px;}
+  .cap-grid2 .panel{margin-bottom:0;}
+  .cap-sec{font-size:15px;color:var(--verde-oscuro);margin:6px 0 10px;display:flex;align-items:center;gap:8px;}
+  .cap-note{font-size:12px;color:var(--texto-suave);}
+  .cap-empty{text-align:center;padding:30px 16px;color:var(--texto-suave);font-size:13.5px;}
+  .cap-onb{display:grid;gap:10px;margin:12px 0;}
+  .cap-onb .step{display:flex;gap:12px;align-items:center;background:var(--gris-bg);border:1px solid var(--gris-borde);border-radius:10px;padding:12px 14px;font-size:13.5px;}
+  .cap-onb .step b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--verde-primario);color:var(--on-prim);display:flex;align-items:center;justify-content:center;font-size:13px;}
+  .cap-onb .step span{flex:1;}
+
+  /* anillos */
+  .cap-rings{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:18px;}
+  .cap-ring{background:var(--surface);border:1px solid var(--gris-borde);border-radius:12px;padding:14px 12px;text-align:center;}
+  .cap-ring svg{width:112px;height:112px;}
+  .cap-ring .rl{font-size:13px;font-weight:700;color:var(--texto);margin-top:2px;}
+  .cap-ring .rs{font-size:11.5px;color:var(--texto-suave);margin-top:2px;min-height:16px;}
+  .rg-bg{fill:none;stroke:var(--ring-bg);stroke-width:11;}
+  .rg-fg{fill:none;stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset .5s;}
+  .rg-ok{stroke:var(--q-ok);} .rg-mid{stroke:var(--q-mid);} .rg-bad{stroke:var(--q-bad);} .rg-na{stroke:var(--gris-borde);}
+  .rg-t{font-size:22px;font-weight:800;fill:var(--texto);text-anchor:middle;dominant-baseline:central;}
+  .rg-t.s{font-size:13px;fill:var(--texto-suave);}
+
+  /* radar */
+  .cap-radar svg,.cap-quad svg{width:100%;height:auto;display:block;max-width:520px;margin:0 auto;}
+  .cr-grid{fill:none;stroke:var(--gris-borde);stroke-width:1;}
+  .cr-grid.meta{stroke:var(--verde-medio);stroke-dasharray:5 4;stroke-width:1.4;}
+  .cr-axis{stroke:var(--gris-borde);stroke-width:1;}
+  .cr-lbl{font-size:11px;font-weight:800;fill:var(--texto);}
+  .cr-lv{font-size:9px;fill:var(--texto-suave);}
+  .cr-apt{fill:var(--c-apt-f);stroke:var(--c-apt);stroke-width:2.2;stroke-linejoin:round;}
+  .cr-act{fill:var(--c-act-f);stroke:var(--c-act);stroke-width:2.2;stroke-linejoin:round;}
+  .cr-apt-c{fill:none;stroke:var(--c-apt);stroke-width:1.6;stroke-dasharray:4 3;opacity:.8;}
+  .cr-act-c{fill:none;stroke:var(--c-act);stroke-width:1.6;stroke-dasharray:4 3;opacity:.8;}
+  .cr-dot-apt{fill:var(--c-apt);stroke:var(--surface);stroke-width:1.5;cursor:pointer;}
+  .cr-dot-act{fill:var(--c-act);stroke:var(--surface);stroke-width:1.5;cursor:pointer;}
+  .cap-leg{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--texto-suave);margin:8px 0;align-items:center;}
+  .cap-leg i.sw{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle;}
+  .cap-ulist{display:grid;gap:4px;margin-top:8px;}
+  .cap-ulist .u{display:flex;gap:8px;align-items:baseline;font-size:12.5px;padding:4px 0;border-bottom:1px dashed var(--gris-borde);}
+  .cap-ulist .u b{flex:0 0 28px;color:var(--verde-oscuro);}
+  .cap-ulist .u span.t{flex:1;min-width:0;}
+  .cap-ulist .u .v{flex:0 0 auto;font-weight:700;font-size:12px;}
+  .v-apt{color:var(--c-apt);} .v-act{color:var(--c-act);}
+  .cap-ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:8px;font-size:13px;}
+  .cap-ctl select{padding:7px 9px;border:1.5px solid var(--gris-borde);border-radius:8px;font:inherit;font-size:13px;background:var(--surface);color:var(--texto);max-width:260px;}
+
+  /* cuadrante */
+  .cq-bg{opacity:.10;}
+  .cq-ok{fill:var(--q-ok);} .cq-mid{fill:var(--q-mid);} .cq-bad{fill:var(--q-bad);}
+  .cq-lbl{font-size:10px;font-weight:700;fill:var(--texto-suave);}
+  .cq-axis{stroke:var(--gris-borde);stroke-width:1;}
+  .cq-line{stroke:var(--texto-suave);stroke-width:1.2;stroke-dasharray:4 4;}
+  .cq-tick{font-size:10px;fill:var(--texto-suave);}
+  .cq-ttl{font-size:11px;font-weight:700;fill:var(--texto-suave);}
+  .cq-pt{stroke:var(--surface);stroke-width:1.5;cursor:pointer;}
+  .cq-pt.ok{fill:var(--q-ok);} .cq-pt.mid{fill:var(--q-mid);} .cq-pt.bad{fill:var(--q-bad);}
+
+  /* mapa de calor */
+  .hm-wrap{overflow:auto;border:1px solid var(--gris-borde);border-radius:12px;background:var(--surface);max-height:72vh;}
+  table.hm{border-collapse:separate;border-spacing:0;font-size:12px;min-width:100%;}
+  table.hm th,table.hm td{padding:0;border-bottom:1px solid var(--gris-borde);background:var(--surface);}
+  table.hm .nm{position:sticky;left:0;z-index:2;padding:6px 10px;min-width:180px;max-width:230px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;border-right:1px solid var(--gris-borde);font-size:12.5px;}
+  table.hm thead th{position:sticky;top:0;z-index:3;padding:6px 4px;text-align:center;font-weight:600;min-width:58px;}
+  table.hm thead th.nm{z-index:5;}
+  table.hm thead th.ed{cursor:pointer;}
+  table.hm thead th.ed:hover{background:var(--gris-bg);}
+  table.hm .jd{font-weight:800;font-size:12px;color:var(--texto);}
+  table.hm .jw{font-size:10.5px;color:var(--texto-suave);text-transform:capitalize;}
+  table.hm .jt{font-size:10.5px;color:var(--texto-suave);}
+  table.hm .jp{font-size:9.5px;font-weight:800;border-radius:8px;padding:1px 6px;display:inline-block;margin-top:2px;}
+  table.hm .jp.p-scada{background:rgba(33,133,112,.16);color:var(--verde-oscuro);}
+  table.hm .jp.p-gestor{background:rgba(26,94,140,.16);color:var(--c-act);}
+  table.hm .tot{text-align:center;font-weight:800;min-width:64px;padding:6px;color:var(--texto);}
+  table.hm tr.grp td{background:var(--gris-bg);color:var(--verde-oscuro);font-weight:800;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;padding:5px 10px;}
+  table.hm tfoot td{font-weight:700;font-size:11.5px;text-align:center;color:var(--texto-suave);padding:6px 2px;border-top:2px solid var(--gris-borde);}
+  table.hm tfoot td.nm{text-align:left;}
+  .hm-c{width:40px;height:28px;margin:3px auto;border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;}
+  .hm-c.P{background:var(--hm-p);color:var(--hm-p-t);}
+  .hm-c.R{background:var(--hm-r);color:var(--hm-r-t);}
+  .hm-c.J{background:var(--hm-j);color:var(--hm-j-t);}
+  .hm-c.A{background:var(--hm-a);color:var(--hm-a-t);}
+  .hm-c.N{border:1.5px dashed var(--gris-borde);}
+  .hm-c.ed{cursor:pointer;}
+  .hm-c.ed:hover{outline:2px solid var(--verde-medio);}
+  .pct-ok{color:var(--q-ok);} .pct-mid{color:var(--q-mid);} .pct-bad{color:var(--q-bad);}
+
+  /* jornadas */
+  .jor-list{display:grid;gap:10px;margin-bottom:18px;}
+  .jor-card{background:var(--surface);border:1px solid var(--gris-borde);border-left:4px solid var(--verde-primario);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;}
+  .jor-card.p-gestor{border-left-color:var(--c-act);}
+  .jor-card .f{min-width:140px;}
+  .jor-card .f b{display:block;font-size:14px;}
+  .jor-card .f span{font-size:12px;color:var(--texto-suave);text-transform:none;display:block;}
+  .jor-card .m{flex:1;min-width:200px;font-size:13px;}
+  .jor-card .m small{display:block;color:var(--texto-suave);font-size:12px;}
+  .jor-card .a{display:flex;gap:6px;flex-wrap:wrap;}
+
+  /* evaluación */
+  .cap-seg{display:inline-flex;border:1.5px solid var(--gris-borde);border-radius:8px;overflow:hidden;}
+  .cap-seg button{border:none;background:var(--surface);color:var(--texto);padding:6px 11px;font:inherit;font-weight:700;font-size:12.5px;cursor:pointer;border-right:1px solid var(--gris-borde);min-width:34px;}
+  .cap-seg button:last-child{border-right:none;}
+  .cap-seg button:hover{background:var(--gris-bg);}
+  .cap-seg.apt button.on{background:var(--c-apt);color:var(--on-prim);}
+  .cap-seg.act button.on{background:var(--c-act);color:#fff;}
+  [data-theme="dark"] .cap-seg.act button.on{color:#06202F;}
+  table.cap-t{width:100%;border-collapse:collapse;font-size:13px;}
+  table.cap-t th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--texto-suave);padding:9px 10px;border-bottom:1px solid var(--gris-borde);background:var(--gris-bg);}
+  table.cap-t td{padding:8px 10px;border-bottom:1px solid var(--gris-borde);vertical-align:middle;}
+  table.cap-t tr.grp td{background:var(--gris-bg);color:var(--verde-oscuro);font-weight:800;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;}
+  table.cap-t input[type=text],table.cap-t select{padding:6px 8px;border:1.5px solid var(--gris-borde);border-radius:8px;font:inherit;font-size:13px;background:var(--surface);color:var(--texto);width:100%;}
+  .cap-twrap{overflow-x:auto;background:var(--surface);border:1px solid var(--gris-borde);border-radius:12px;margin-bottom:16px;}
+  .nt{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:26px;border-radius:7px;font-weight:800;font-size:12px;padding:0 6px;}
+  .nt.n1{background:var(--nt1);color:var(--nt1-t);} .nt.n2{background:var(--nt2);color:var(--nt2-t);}
+  .nt.n3{background:var(--nt3);color:var(--nt3-t);} .nt.n4{background:var(--nt4);color:var(--nt4-t);}
+  .nt.n0{border:1.5px dashed var(--gris-borde);color:var(--texto-suave);font-weight:600;}
+  .cap-rubrica{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:14px;}
+  .cap-rubrica .r{background:var(--gris-bg);border:1px solid var(--gris-borde);border-radius:10px;padding:10px 12px;font-size:12.5px;}
+  .cap-rubrica .r b{display:block;margin-bottom:4px;color:var(--verde-oscuro);}
+
+  /* asistencia (modal) */
+  .asi-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;}
+  .asi-bar input[type=text],.asi-bar select{padding:7px 9px;border:1.5px solid var(--gris-borde);border-radius:8px;font:inherit;font-size:13px;background:var(--surface);color:var(--texto);}
+  .asi-bar input[type=text]{flex:1;min-width:140px;}
+  .asi-lista{max-height:46vh;overflow:auto;border:1px solid var(--gris-borde);border-radius:10px;}
+  .asi-row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:7px 10px;border-bottom:1px solid var(--gris-borde);}
+  .asi-row:last-child{border-bottom:none;}
+  .asi-row .n{flex:1;min-width:150px;font-size:13px;}
+  .asi-row .n small{color:var(--texto-suave);font-size:11px;}
+  .asi-seg{display:inline-flex;border:1.5px solid var(--gris-borde);border-radius:8px;overflow:hidden;}
+  .asi-seg button{border:none;background:var(--surface);color:var(--texto);padding:6px 10px;font:inherit;font-weight:800;font-size:12px;cursor:pointer;border-right:1px solid var(--gris-borde);}
+  .asi-seg button:last-child{border-right:none;}
+  .asi-seg button.P.on{background:var(--hm-p);color:var(--hm-p-t);}
+  .asi-seg button.R.on{background:var(--hm-r);color:var(--hm-r-t);}
+  .asi-seg button.J.on{background:var(--hm-j);color:var(--hm-j-t);}
+  .asi-seg button.A.on{background:var(--hm-a);color:var(--hm-a-t);}
+  .asi-h{width:64px;padding:5px 6px;border:1.5px solid var(--gris-borde);border-radius:8px;font:inherit;font-size:12.5px;background:var(--surface);color:var(--texto);}
+  .hm-key{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--texto-suave);margin:8px 0 10px;align-items:center;}
+  .hm-key .hm-c{display:inline-flex;width:24px;height:20px;margin:0 5px 0 0;font-size:11px;vertical-align:middle;}
+
+  /* tooltip y aviso */
+  #capTip{position:fixed;z-index:300;pointer-events:none;background:#0F2E27;color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:7px 10px;font-size:12px;line-height:1.45;max-width:270px;display:none;box-shadow:0 6px 18px rgba(0,0,0,.3);}
+  .cap-toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:#155748;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:all .25s;z-index:400;box-shadow:0 8px 24px rgba(0,0,0,.3);}
+  .cap-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  .cap-toast.err{background:#C02133;}
+
+  @media (max-width:600px){.cap-grid2{grid-template-columns:1fr;}.cap-bar{gap:8px;}.cap-bar label{flex:1 1 130px;}}
+  @media print{
+    html[data-theme="dark"]{--surface:#fff;--gris-bg:#F4F7F6;--gris-borde:#E1E8E6;--texto:#1F2937;--texto-suave:#6B7280;--verde-primario:#218570;--verde-oscuro:#155748;--rojo:#C02133;--on-prim:#fff;--c-apt:#218570;--c-apt-f:rgba(33,133,112,.22);--c-act:#1A5E8C;--c-act-f:rgba(26,94,140,.18);--hm-p:#218570;--hm-p-t:#fff;--hm-r:#F2C14E;--hm-r-t:#4A3600;--hm-j:#9DB4C0;--hm-j-t:#1F3340;--hm-a:#C02133;--hm-a-t:#fff;--q-ok:#218570;--q-mid:#D9A21B;--q-bad:#C02133;--ring-bg:#E1E8E6;}
+    header,.maintabs,.cap-bar,.cap-sub,.no-print,.modal-overlay,.theme-btn,#capTip,.cap-toast{display:none !important;}
+    body{background:#fff;}
+    main{padding:0;max-width:none;}
+    .panel,.cap-ring,.stat-card{break-inside:avoid;}
+    .hm-wrap{max-height:none;overflow:visible;}
+    .cap-print-h{display:block !important;}
+  }
+  .cap-print-h{display:none;margin-bottom:12px;}
+  .cap-print-h h2{font-size:18px;color:var(--verde-oscuro);}
+  .cap-print-h span{font-size:12px;color:var(--texto-suave);}
+
 </style>
 </head>
 <body>
 
 <!-- ===================== LOGIN ===================== -->
 <div id="loginScreen">
+  <button type="button" class="theme-btn theme-login" title="Cambiar tema"><span class="knob"></span><i class="ti ti-sun"></i><i class="ti ti-moon"></i></button>
   <div class="login-box">
     <div class="login-logo">
       <div class="badge">EPEC</div>
@@ -357,6 +606,7 @@
       </div>
     </div>
     <div class="userbox">
+      <button type="button" class="theme-btn" title="Cambiar tema"><span class="knob"></span><i class="ti ti-sun"></i><i class="ti ti-moon"></i></button>
       <span class="email" id="userEmail"></span>
       <button id="logoutBtn"><i class="ti ti-logout"></i> Salir</button>
     </div>
@@ -365,6 +615,7 @@
   <nav class="maintabs">
     <button class="maintab active" id="tabDocs" onclick="cambiarVista('docs')"><i class="ti ti-books"></i> Documentos</button>
     <button class="maintab" id="tabBit" onclick="cambiarVista('bit')"><i class="ti ti-notebook"></i> Bitácora <span class="tabcount" id="tabBitCount"></span></button>
+    <button class="maintab" id="tabCap" onclick="cambiarVista('cap')"><i class="ti ti-school"></i> Capacitación</button>
     <button class="maintab" id="tabCob" onclick="cambiarVista('cob')"><i class="ti ti-chart-dots-3"></i> Cobertura</button>
     <button class="maintab" id="tabProc" onclick="cambiarVista('proc')"><i class="ti ti-sitemap"></i> Procesos</button>
     <button class="maintab" id="tabSim" onclick="cambiarVista('sim')"><i class="ti ti-target-arrow"></i> Simulador Operador M/T</button>
@@ -464,6 +715,12 @@
     <div id="viewSimbt" style="display:none;">
       <div id="simBodyBT"></div>
     </div>
+    <div id="viewCap" style="display:none;">
+      <div class="cap-bar" id="capBar"></div>
+      <div class="cap-sub" id="capSub"></div>
+      <div id="capBody"></div>
+    </div>
+
   </main>
 </div>
 
@@ -569,6 +826,60 @@
   </div>
 </div>
 
+<!-- ===================== MODAL JORNADA DE CAPACITACIÓN ===================== -->
+<div class="modal-overlay" id="capJorOverlay">
+  <div class="modal">
+    <h3 id="capJorTitle">Nueva jornada</h3>
+    <input type="hidden" id="jId">
+    <div class="row2">
+      <div class="field"><label>Programa</label><select id="jProg"></select></div>
+      <div class="field"><label>Fecha</label><input type="date" id="jFecha"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Duración (horas)</label><input type="number" id="jHoras" min="0.25" max="12" step="0.25" value="2"></div>
+      <div class="field"><label>Unidad que se dicta</label><select id="jUni"></select></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>Grupo (opcional)</label><input type="text" id="jGrupo" list="jGrupos" placeholder="Ej: Grupo 1" maxlength="40"><datalist id="jGrupos"></datalist></div>
+      <div class="field"><label>Tema o actividad (opcional)</label><input type="text" id="jTema" maxlength="140"></div>
+    </div>
+    <div class="field"><label>Observaciones (opcional)</label><textarea id="jObs" maxlength="600"></textarea></div>
+    <div class="note">Al guardar una jornada nueva se abre la planilla para tomar asistencia.</div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="jCancel">Cancelar</button>
+      <button class="btn-primary" id="jSave">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL ASISTENCIA ===================== -->
+<div class="modal-overlay" id="capAsiOverlay">
+  <div class="modal wide">
+    <h3 id="asiTitulo">Asistencia</h3>
+    <div class="note" id="asiSub"></div>
+    <div class="asi-bar">
+      <input type="text" id="asiBuscar" placeholder="Buscar persona..." autocomplete="off">
+      <select id="asiRol"><option value="todos">Todos los roles</option><option value="Coordinador">Coordinadores</option><option value="Operador">Operadores</option></select>
+      <button class="cap-btn" id="asiTodos" type="button"><i class="ti ti-checks"></i> Todos presentes</button>
+      <button class="cap-btn" id="asiResto" type="button">Resto ausentes</button>
+      <button class="cap-btn red" id="asiLimpiar" type="button">Limpiar</button>
+    </div>
+    <div class="asi-lista" id="asiLista"></div>
+    <div class="note" id="asiResumen" style="margin:8px 0 0;"></div>
+    <div class="hm-key">
+      <span><b>P</b> Presente</span><span><b>R</b> Parcial (llegó tarde o se retiró: indicá las horas)</span><span><b>J</b> Ausencia justificada</span><span><b>A</b> Ausente</span>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="asiCancel">Cancelar</button>
+      <button class="btn-primary" id="asiSave">Guardar asistencia</button>
+    </div>
+  </div>
+</div>
+
+<div id="capTip"></div>
+<div class="cap-toast" id="capToast"></div>
+
+
 <script>
 /* ============================================================
    CONFIGURACIÓN FIREBASE
@@ -652,6 +963,7 @@ function cargarDocumentos(){
   cargarBitacora();
   cargarEvaluaciones();
   cargarSimulaciones();
+  cargarCapacitacion();
   db.ref(NODO).off();
   db.ref(NODO).on("value", snap => {
     documentos = snap.val() || {};
@@ -737,7 +1049,7 @@ function render(){
         ${chipRevision(d)}
       </div>
       <span class="estado-pill ${estadoClass}" style="align-self:flex-start;">${esc(d.estado||"-")}</span>
-      ${d.descripcion ? `<p style="font-size:12.5px;color:#6B7280;">${esc(d.descripcion)}</p>` : ""}
+      ${d.descripcion ? `<p style="font-size:12.5px;color:var(--texto-suave);">${esc(d.descripcion)}</p>` : ""}
       <div class="actions">
         ${href ? `<a href="${esc(href)}" target="_blank" rel="noopener"><i class="ti ti-external-link"></i> Abrir</a>` : `<a class="disabled"><i class="ti ti-link-off"></i> Sin enlace</a>`}
         ${nEv ? `<button onclick="verEventosDe('${id}')"><i class="ti ti-notebook"></i> ${nEv} evento${nEv>1?"s":""}</button>` : ""}
@@ -828,12 +1140,13 @@ const ACCION_TIPOS = ["Sin definir","Actualizar proceso","Actualizar manual","Ca
 const ACCION_ESTADOS = ["Abierta","En curso","Cerrada"];
 
 function cambiarVista(v){
-  ["docs","bit","cob","proc","sim","simbt"].forEach(k => {
+  ["docs","bit","cap","cob","proc","sim","simbt"].forEach(k => {
     const cap = k.charAt(0).toUpperCase() + k.slice(1);
     document.getElementById("view" + cap).style.display = (k === v) ? "block" : "none";
     document.getElementById("tab" + cap).classList.toggle("active", k === v);
   });
   if(v === "bit") renderBit();
+  if(v === "cap") renderCap(true);
   if(v === "cob") renderCob();
   if(v === "proc") renderProc();
   if(v === "sim" || v === "simbt"){ setLinea(v === "sim" ? "MT" : "BT"); renderSim(); }
@@ -1190,6 +1503,7 @@ function limpiarCob(){
   try{ db.ref(NODO_IND).off(); }catch(e){}
   cobertura = null; evalError = ""; cobAbiertos = {};
   limpiarSim();
+  limpiarCap();
 }
 
 /* ---------- vínculo evento <-> proceso ---------- */
@@ -1451,7 +1765,7 @@ function renderProc(){
       h += `<div class="doc-card">
         <span class="tipo-tag">${p.c ? esc(p.c) : "Sin código institucional"}</span>
         <h3>${esc(p.n)}</h3>
-        <p style="font-size:12.5px;color:#6B7280;">${esc((p.prop || "").slice(0,170))}${(p.prop||"").length > 170 ? "…" : ""}</p>
+        <p style="font-size:12.5px;color:var(--texto-suave);">${esc((p.prop || "").slice(0,170))}${(p.prop||"").length > 170 ? "…" : ""}</p>
         <div class="meta">
           <span><i class="ti ti-files"></i> ${nDoc} documento${nDoc!==1?"s":""}</span>
           <span><i class="ti ti-notebook"></i> ${nEv} evento${nEv!==1?"s":""}</span>
@@ -1624,7 +1938,7 @@ function simLista(){
     h += `<div class="doc-card">
       <span class="tipo-tag">${esc(s.rol)}</span>
       <h3>${esc(s.titulo)}</h3>
-      <p style="font-size:12.5px;color:#6B7280;">${esc(s.desc)}</p>
+      <p style="font-size:12.5px;color:var(--texto-suave);">${esc(s.desc)}</p>
       <div class="meta"><span><i class="ti ti-list-check"></i> ${s.q.length} preguntas</span>
         ${pe ? `<span><i class="ti ti-users"></i> ${pe.n} intento${pe.n!==1?"s":""} · nota promedio ${fmtNota(pe.sn/pe.n)}</span>` : `<span>Todavía sin intentos</span>`}
         ${mejor !== null ? `<span><i class="ti ti-trophy"></i> Tu mejor nota: ${fmtNota(mejor)}</span>` : ""}</div>
@@ -1824,6 +2138,874 @@ function cargarEjemplos(){
   };
   db.ref(NODO_BIT).update(ej);
 }
+
+/* =====================================================================
+   TEMA CLARO / OSCURO (sol y luna)
+   ===================================================================== */
+function capTemaActual(){ return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light"; }
+function capPintarTema(){
+  const dark = capTemaActual() === "dark";
+  const txt = dark ? "Cambiar a tema claro" : "Cambiar a tema oscuro";
+  document.querySelectorAll(".theme-btn").forEach(b => {
+    b.title = txt; b.setAttribute("aria-label", txt); b.setAttribute("aria-pressed", dark ? "true" : "false");
+  });
+}
+function capAplicarTema(t){
+  if(t === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  else document.documentElement.removeAttribute("data-theme");
+  try{ localStorage.setItem("cod_tema", t); }catch(e){}
+  capPintarTema();
+}
+document.querySelectorAll(".theme-btn").forEach(b => b.addEventListener("click", () => capAplicarTema(capTemaActual() === "dark" ? "light" : "dark")));
+capPintarTema();
+
+/* =====================================================================
+   CAPACITACIÓN: asistencia por jornada y evaluación por unidad
+   Programas: SCADA (Media Tensión) y Gestor de Reclamos (Baja Tensión), mismos participantes.
+   Datos en Firebase: nodo biblioteca_capacitacion (part, uni, jor, asi, eva, cfg)
+   ===================================================================== */
+const NODO_CAP = "biblioteca_capacitacion";
+const CAP_PROGS = ["scada","gestor"];
+const CAP_PROG = {
+  scada:  {n:"SCADA · Media Tensión", c:"SCADA MT"},
+  gestor: {n:"Gestor de Reclamos · Baja Tensión", c:"Gestor BT"}
+};
+const CAP_ROLES = ["Coordinador","Operador"];
+const CAP_ASIST = {P:"Presente", R:"Parcial", J:"Ausencia justificada", A:"Ausente"};
+const CAP_ASIST_MIN = 0.8;     // asistencia mínima sugerida: 80 % (Programa SCADA, criterio de aprobación)
+const CAP_MAX = 4;             // escala de aptitud y actitud: 1 a 4 (igual que la Matriz de Competencias)
+const CAP_LOGRO = 3;           // 3 o más = logrado / capacitado (igual que la Cobertura)
+const CAP_NIV_APT = [["No conoce","Necesita acompañamiento para hacer la tarea."],["En desarrollo","La hace con errores o con ayuda."],["Competente","La hace con autonomía y criterio."],["Referente","La hace con criterio y puede enseñarla a otros."]];
+const CAP_NIV_ACT = [["Pasiva","Participa poco o muestra resistencia."],["Receptiva","Escucha y cumple, pero aporta poco."],["Participa","Pregunta, practica y aporta con regularidad."],["Impulsa","Colabora con sus pares y propone mejoras."]];
+// Correos que pueden VER nombres y notas individuales, además de CUENTAS_CON_NOMBRES. No pueden editar.
+const CAP_CUENTAS_VEN = [];
+// Unidades propuestas. SCADA: Programa de Capacitación Técnica SCADA (unidades 1 a 8). Gestor BT: propuesta a validar.
+const CAP_UNIDADES = {
+  scada: [
+    "Interpretación básica de S.C.A.D.A.",
+    "Señales anómalas, calidad de dato y diferencias de instalación",
+    "Tierra en estaciones y criterios de identificación",
+    "Etiquetas de inhibición",
+    "Alarmas, eventos e históricos",
+    "Reportes de medición y demanda",
+    "Mínima frecuencia y automatismos de descarga",
+    "Control de frecuencia e integración"
+  ],
+  gestor: [
+    "Ingreso y estados del reclamo en el Gestor",
+    "Clasificación y reclamos críticos (electrodependientes, clientes sensibles, casa electrizada)",
+    "Asignación a guardias y comunicación por radio",
+    "Agrupación Padre/Hijo y manchas",
+    "Seguimiento, reasignación y cierre del reclamo",
+    "Trabajos pendientes y derivación a Mantenimiento"
+  ]
+};
+const CAP_DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const CAP_SUBS = [["tablero","ti-chart-radar","Tablero"],["asistencia","ti-calendar-event","Asistencia"],["evaluacion","ti-clipboard-check","Evaluación"],["config","ti-settings","Nómina y unidades"]];
+
+let capData = {part:{}, jor:{}, asi:{}, uni:{}, eva:{}, cfg:{}};
+let capErr = "", capCargado = false;
+let capSub = "tablero";
+let capFil = {prog:"todos", rol:"todos", grupo:"", desde:"", hasta:""};
+let capUI = {radarSel:"", radarCmp:false, pegado:"", pegadoRol:"Operador", evProg:"scada", evUni:"", evBusca:"", uniNuevo:{scada:"", gestor:""}};
+let capDraft = {};   // notas sin guardar: capDraft[unidadId][personaId] = {ap, at, c}
+let capAsi = null;   // estado del modal de asistencia
+
+/* ---------- permisos ---------- */
+function capEdita(){ return autorizadoNombres(); }
+function capVe(){
+  if(autorizadoNombres()) return true;
+  const m = currentUser && currentUser.email ? currentUser.email.toLowerCase() : "";
+  return CAP_CUENTAS_VEN.some(x => String(x).toLowerCase() === m);
+}
+
+/* ---------- utilidades ---------- */
+function capHash(s){ let h = 2166136261; s = String(s); for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function capAvg(a){ const v = a.filter(x => typeof x === "number" && !isNaN(x)); return v.length ? v.reduce((s,x) => s + x, 0) / v.length : null; }
+function capFmt(n, d){ return (n == null || isNaN(n)) ? "—" : Number(n).toFixed(d == null ? 1 : d).replace(".", ","); }
+function capFmtH(n){ return String(Math.round((Number(n) || 0) * 100) / 100).replace(".", ","); }
+function capPct(x){ return x == null ? "—" : Math.round(x * 100) + "%"; }
+function capSem(x){ return x == null ? "na" : (x >= CAP_ASIST_MIN ? "ok" : (x >= 0.6 ? "mid" : "bad")); }
+function capDia(iso, largo){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); if(!m) return "";
+  const n = CAP_DIAS[new Date(+m[1], +m[2]-1, +m[3]).getDay()];
+  return largo ? n : n.slice(0, 3);
+}
+function capFechaCorta(iso){ const m = /^\d{4}-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? m[2] + "/" + m[1] : (iso || "s/f"); }
+function capCmpPart(a, b){ return (a.rol === b.rol ? 0 : (a.rol === "Coordinador" ? -1 : 1)) || String(a.n || "").localeCompare(String(b.n || ""), "es"); }
+function capEfect(j, r){ return r.e === "P" ? j.h : (r.e === "R" ? Math.min(j.h, Math.max(0, Number(r.h) || 0)) : 0); }
+function capToast(msg, err){
+  const t = document.getElementById("capToast"); if(!t) return;
+  t.textContent = msg; t.className = "cap-toast show" + (err ? " err" : "");
+  clearTimeout(capToast._t); capToast._t = setTimeout(() => { t.className = "cap-toast"; }, err ? 5200 : 2400);
+}
+function capEditando(){
+  const a = document.activeElement;
+  return !!(a && a.closest && a.closest("#capBody") && (a.tagName === "TEXTAREA" || (a.tagName === "INPUT" && a.type !== "checkbox" && a.type !== "radio")));
+}
+
+/* ---------- carga ---------- */
+function cargarCapacitacion(){
+  db.ref(NODO_CAP).off();
+  db.ref(NODO_CAP).on("value", snap => {
+    const v = snap.val() || {};
+    capData = {part:v.part || {}, jor:v.jor || {}, asi:v.asi || {}, uni:v.uni || {}, eva:v.eva || {}, cfg:v.cfg || {}};
+    capErr = ""; capCargado = true;
+    renderCap(false);
+  }, err => {
+    capErr = (err && err.code === "PERMISSION_DENIED") ? "permiso" : ((err && err.message) || "error");
+    capCargado = true; renderCap(true);
+  });
+}
+function limpiarCap(){
+  try{ db.ref(NODO_CAP).off(); }catch(e){}
+  capData = {part:{}, jor:{}, asi:{}, uni:{}, eva:{}, cfg:{}};
+  capErr = ""; capCargado = false; capDraft = {}; capAsi = null;
+  ["capJorOverlay","capAsiOverlay"].forEach(id => { const o = document.getElementById(id); if(o) o.style.display = "none"; });
+}
+function capEscribir(upd, ok){
+  if(!capEdita()){ capToast("Tu cuenta no tiene permiso para editar esta sección.", true); return Promise.resolve(false); }
+  if(!Object.keys(upd).length) return Promise.resolve(true);
+  return db.ref(NODO_CAP).update(upd).then(() => { if(ok) capToast(ok); return true; }).catch(e => {
+    capToast("No se pudo guardar: " + ((e && e.code === "PERMISSION_DENIED") ? "faltan permisos en las reglas de Firebase para biblioteca_capacitacion." : ((e && e.message) || "error")), true);
+    return false;
+  });
+}
+
+/* ---------- cálculo de todo lo que muestra el tablero ---------- */
+function capCalc(){
+  const F = capFil, ve = capVe();
+  const unis = {}, uniIdx = {};
+  CAP_PROGS.forEach(pk => {
+    unis[pk] = Object.entries(capData.uni[pk] || {}).map(([id,u]) => ({id:id, prog:pk, n:(u && u.n) || "(sin nombre)", o:Number(u && u.o) || 0}))
+      .sort((a,b) => a.o - b.o || a.n.localeCompare(b.n, "es"));
+    unis[pk].forEach((u,i) => { u.k = "U" + (i+1); uniIdx[u.id] = u; });
+  });
+  const progs = F.prog === "todos" ? CAP_PROGS.slice() : [F.prog];
+  const jors = Object.entries(capData.jor).map(([id,j]) => ({id:id, prog:j && j.prog, fecha:(j && j.fecha) || "", h:Number(j && j.h) || 0, uid:(j && j.uid) || "", grupo:(j && j.grupo) || "", tema:(j && j.tema) || "", obs:(j && j.obs) || ""}))
+    .filter(j => CAP_PROG[j.prog] && progs.indexOf(j.prog) >= 0 && (!F.grupo || j.grupo === F.grupo) && (!F.desde || j.fecha >= F.desde) && (!F.hasta || j.fecha <= F.hasta))
+    .sort((a,b) => a.fecha.localeCompare(b.fecha) || CAP_PROGS.indexOf(a.prog) - CAP_PROGS.indexOf(b.prog) || a.id.localeCompare(b.id));
+  const asiOf = (jid, pid) => { const r = (capData.asi[jid] || {})[pid]; return (r && CAP_ASIST[r.e]) ? r : null; };
+  const evaOf = (pid, uid) => { const r = (capData.eva[pid] || {})[uid]; return (r && (+r.ap >= 1 || +r.at >= 1)) ? r : null; };
+
+  const todos = Object.entries(capData.part).map(([id,p]) => ({id:id, n:(p && p.n) || "", rol:(p && CAP_ROLES.indexOf(p.rol) >= 0) ? p.rol : "Operador", on:!(p && p.act === false)}));
+  const activos = todos.filter(p => p.on).sort(capCmpPart);
+  activos.forEach((p,i) => { p.label = ve ? (p.n || "(sin nombre)") : "Participante " + String(i+1).padStart(2, "0"); });
+  let parts = activos.filter(p => F.rol === "todos" || p.rol === F.rol);
+  if(F.grupo) parts = parts.filter(p => jors.some(j => asiOf(j.id, p.id)));
+
+  parts.forEach(p => {
+    p.hEf = 0; p.hProg = 0; p.nj = 0; p.cnt = {P:0,R:0,J:0,A:0};
+    jors.forEach(j => { const r = asiOf(j.id, p.id); if(!r) return; p.nj++; p.hProg += j.h; p.cnt[r.e]++; p.hEf += capEfect(j, r); });
+    p.pct = p.hProg > 0 ? p.hEf / p.hProg : null;
+    const aV = [], tV = [];
+    progs.forEach(pk => unis[pk].forEach(u => { const r = evaOf(p.id, u.id); if(!r) return; if(+r.ap >= 1) aV.push(+r.ap); if(+r.at >= 1) tV.push(+r.at); }));
+    p.apt = capAvg(aV); p.att = capAvg(tV); p.nEv = Math.max(aV.length, tV.length);
+  });
+  jors.forEach(j => {
+    let reg = 0, ef = 0;
+    parts.forEach(p => { const r = asiOf(j.id, p.id); if(r){ reg++; ef += capEfect(j, r); } });
+    j.reg = reg; j.pct = reg ? ef / (reg * j.h) : null;
+  });
+  const uStats = {};
+  progs.forEach(pk => unis[pk].forEach(u => {
+    const aV = [], tV = []; let bajo = 0;
+    parts.forEach(p => { const r = evaOf(p.id, u.id); if(!r) return; if(+r.ap >= 1){ aV.push(+r.ap); if(+r.ap < CAP_LOGRO) bajo++; } if(+r.at >= 1) tV.push(+r.at); });
+    uStats[u.id] = {apt:capAvg(aV), att:capAvg(tV), n:Math.max(aV.length, tV.length), bajo:bajo};
+  }));
+
+  const hDict = jors.reduce((s,j) => s + j.h, 0);
+  const sumEf = parts.reduce((s,p) => s + p.hEf, 0), sumProg = parts.reduce((s,p) => s + p.hProg, 0);
+  const dictadas = {}; jors.forEach(j => { if(j.uid && uniIdx[j.uid]) dictadas[j.uid] = 1; });
+  const nDict = Object.keys(dictadas).length;
+  let evaHechas = 0;
+  Object.keys(dictadas).forEach(uid => parts.forEach(p => { if(evaOf(p.id, uid)) evaHechas++; }));
+  const evaEsp = nDict * parts.length;
+  const conApt = parts.filter(p => p.apt != null);
+  let planTot = 0, hConPlan = 0, hayPlan = false;
+  progs.forEach(pk => {
+    const pl = Number((capData.cfg[pk] || {}).plan);
+    if(pl > 0){ hayPlan = true; planTot += pl; hConPlan += jors.filter(j => j.prog === pk).reduce((s,j) => s + j.h, 0); }
+  });
+  return {
+    progs:progs, unis:unis, uniIdx:uniIdx, jors:jors, parts:parts, activos:activos, asiOf:asiOf, evaOf:evaOf, uStats:uStats,
+    nCoord:parts.filter(p => p.rol === "Coordinador").length, nOper:parts.filter(p => p.rol === "Operador").length,
+    hDict:hDict, sumEf:sumEf, sumProg:sumProg, asistPct:sumProg > 0 ? sumEf / sumProg : null,
+    evaHechas:evaHechas, evaEsp:evaEsp, evaPct:evaEsp > 0 ? evaHechas / evaEsp : null,
+    conApt:conApt.length, capacitados:conApt.filter(p => p.apt >= CAP_LOGRO).length,
+    logroPct:conApt.length ? conApt.filter(p => p.apt >= CAP_LOGRO).length / conApt.length : null,
+    aptProm:capAvg(parts.map(p => p.apt)), attProm:capAvg(parts.map(p => p.att)),
+    hayPlan:hayPlan, planTot:planTot, hConPlan:hConPlan, ve:ve
+  };
+}
+
+/* ---------- pantalla principal ---------- */
+function renderCap(forzar){
+  const body = document.getElementById("capBody"); if(!body) return;
+  if(document.getElementById("viewCap").style.display === "none") return;
+  if(!forzar && capEditando()) return;
+  const bar = document.getElementById("capBar"), sub = document.getElementById("capSub");
+  if(!capCargado){ bar.style.display = "none"; sub.innerHTML = ""; body.innerHTML = `<div class="cap-empty">Cargando capacitación…</div>`; return; }
+  if(capErr){
+    bar.style.display = "none"; sub.innerHTML = "";
+    body.innerHTML = capErr === "permiso"
+      ? `<div class="panel"><h4><i class="ti ti-lock"></i> Sección restringida</h4><div class="hint" style="margin:6px 0 0;">Tu cuenta no tiene permiso para leer el registro de capacitación. Si necesitás verlo, pedile acceso al administrador de la Biblioteca.</div></div>`
+      : `<div class="panel"><h4>No se pudo leer el registro de capacitación</h4><div class="hint" style="margin:6px 0 0;">${esc(capErr)}. Revisá las reglas de seguridad de Firebase para el nodo <b>${NODO_CAP}</b>.</div></div>`;
+    return;
+  }
+  bar.style.display = "flex";
+  const y = window.scrollY;
+  const subs = CAP_SUBS.filter(s => s[0] !== "config" || capEdita());
+  if(!subs.some(s => s[0] === capSub)) capSub = "tablero";
+  const C = capCalc();
+  capBarHtml();
+  sub.innerHTML = subs.map(s => `<button class="cap-pill${capSub === s[0] ? " active" : ""}" data-act="sub" data-v="${s[0]}"><i class="ti ${s[1]}"></i> ${s[2]}</button>`).join("");
+  const vacio = !Object.keys(capData.part).length && !Object.keys(capData.jor).length;
+  if(vacio && capSub !== "config") body.innerHTML = capOnboarding();
+  else if(capSub === "tablero") body.innerHTML = capTablero(C);
+  else if(capSub === "asistencia") body.innerHTML = capAsistenciaHtml(C);
+  else if(capSub === "evaluacion") body.innerHTML = capEvalHtml(C);
+  else body.innerHTML = capConfigHtml(C);
+  if(!forzar) window.scrollTo(0, y);
+}
+
+function capBarHtml(){
+  const F = capFil;
+  const grupos = Array.from(new Set(Object.values(capData.jor).map(j => j && j.grupo).filter(Boolean))).sort((a,b) => a.localeCompare(b, "es", {numeric:true}));
+  if(F.grupo && grupos.indexOf(F.grupo) < 0) F.grupo = "";
+  const op = (v, t, sel) => `<option value="${esc(v)}"${sel ? " selected" : ""}>${esc(t)}</option>`;
+  document.getElementById("capBar").innerHTML = `
+    <label>Programa<select data-ch="f-prog">${op("todos","Ambos programas",F.prog === "todos")}${CAP_PROGS.map(k => op(k, CAP_PROG[k].n, F.prog === k)).join("")}</select></label>
+    <label>Rol<select data-ch="f-rol">${op("todos","Todos",F.rol === "todos")}${op("Coordinador","Coordinadores",F.rol === "Coordinador")}${op("Operador","Operadores",F.rol === "Operador")}</select></label>
+    <label>Grupo<select data-ch="f-grupo">${op("","Todos",!F.grupo)}${grupos.map(g => op(g, g, F.grupo === g)).join("")}</select></label>
+    <label>Desde<input type="date" data-ch="f-desde" value="${esc(F.desde)}"></label>
+    <label>Hasta<input type="date" data-ch="f-hasta" value="${esc(F.hasta)}"></label>
+    <span class="grow"></span>
+    <button class="cap-btn" data-act="print" type="button"><i class="ti ti-printer"></i> Imprimir / PDF</button>`;
+}
+function capFiltroTxt(){
+  const F = capFil, t = [];
+  t.push(F.prog === "todos" ? "Ambos programas" : CAP_PROG[F.prog].n);
+  if(F.rol !== "todos") t.push(F.rol === "Coordinador" ? "Coordinadores" : "Operadores");
+  if(F.grupo) t.push(F.grupo);
+  if(F.desde || F.hasta) t.push((F.desde ? fmtFecha(F.desde) : "inicio") + " a " + (F.hasta ? fmtFecha(F.hasta) : "hoy"));
+  return t.join(" · ");
+}
+
+function capOnboarding(){
+  if(!capEdita()) return `<div class="cap-empty">Todavía no se cargó información de capacitación.</div>`;
+  return `<div class="panel"><h4><i class="ti ti-school"></i> Empecemos a registrar la capacitación</h4>
+    <div class="hint" style="margin:4px 0 8px;">Tres pasos y el tablero ya muestra asistencia, radar y cuadrante.</div>
+    <div class="cap-onb">
+      <div class="step"><b class="n">1</b><span><b>Nómina.</b> Pegá la lista de coordinadores y operadores (una persona por línea).</span><button class="cap-btn" data-act="ir-config" type="button">Cargar nómina</button></div>
+      <div class="step"><b class="n">2</b><span><b>Unidades.</b> Cargá las unidades de cada programa (te dejo propuestas para editar).</span><button class="cap-btn" data-act="ir-config" type="button">Definir unidades</button></div>
+      <div class="step"><b class="n">3</b><span><b>Jornadas.</b> Creá cada jornada con fecha, horas y unidad, y tomá asistencia.</span><button class="cap-btn" data-act="jor-new" type="button">Nueva jornada</button></div>
+    </div>
+    <div class="cap-note">¿Querés ver cómo queda antes de cargar los datos reales? <button class="linkbtn" data-act="ej-load" type="button">Cargar un ejemplo de demostración</button> (se borra con un clic).</div></div>`;
+}
+
+/* ---------- TABLERO ---------- */
+function capRing(x, titulo, sub, centro){
+  const r = 44, c = 2 * Math.PI * r, f = x == null ? 0 : Math.max(0, Math.min(1, x));
+  const cls = x == null ? "rg-na" : "rg-" + capSem(x);
+  return `<div class="cap-ring"><svg viewBox="0 0 112 112" role="img" aria-label="${esc(titulo)}: ${esc(centro != null ? centro : capPct(x))}">
+    <circle class="rg-bg" cx="56" cy="56" r="${r}"/>
+    <circle class="rg-fg ${cls}" cx="56" cy="56" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c * (1 - f)).toFixed(1)}" transform="rotate(-90 56 56)"/>
+    <text class="rg-t" x="56" y="56">${esc(centro != null ? centro : capPct(x))}</text></svg>
+    <div class="rl">${esc(titulo)}</div><div class="rs">${esc(sub || "")}</div></div>`;
+}
+
+function capSerie(C, pk, pid){
+  const us = C.unis[pk];
+  const ps = pid ? C.parts.filter(p => p.id === pid) : C.parts;
+  const val = (u, campo) => capAvg(ps.map(p => { const r = C.evaOf(p.id, u.id); return (r && +r[campo] >= 1) ? +r[campo] : null; }));
+  return {apt:us.map(u => val(u, "ap")), att:us.map(u => val(u, "at")), n:us.map(u => ps.filter(p => C.evaOf(p.id, u.id)).length)};
+}
+
+function capRadarSvg(us, ser, cmp, titulo){
+  const n = us.length, cx = 200, cy = 205, R = 118;
+  const ang = i => -Math.PI / 2 + i * 2 * Math.PI / n;
+  const P = (i, v, rad) => { const r = (rad != null ? rad : R * Math.max(0, v || 0) / CAP_MAX); return [cx + r * Math.cos(ang(i)), cy + r * Math.sin(ang(i))]; };
+  const f = a => a[0].toFixed(1) + "," + a[1].toFixed(1);
+  const poly = vals => vals.map((v,i) => f(P(i, v))).join(" ");
+  const ring = lv => us.map((_,i) => f(P(i, lv))).join(" ");
+  const hay = ser.apt.some(v => v != null) || ser.att.some(v => v != null);
+  let s = `<svg viewBox="0 0 400 410" role="img" aria-label="Radar de aptitud y actitud por unidad. ${esc(titulo)}">`;
+  for(let lv = 1; lv <= CAP_MAX; lv++) s += `<polygon class="cr-grid${lv === CAP_LOGRO ? " meta" : ""}" points="${ring(lv)}"/>`;
+  us.forEach((u,i) => { const p = P(i, CAP_MAX); s += `<line class="cr-axis" x1="${cx}" y1="${cy}" x2="${p[0].toFixed(1)}" y2="${p[1].toFixed(1)}"/>`; });
+  for(let lv = 1; lv <= CAP_MAX; lv++) s += `<text class="cr-lv" x="${cx + 4}" y="${(cy - R * lv / CAP_MAX - 2).toFixed(1)}">${lv}</text>`;
+  if(cmp) s += `<polygon class="cr-apt-c" points="${poly(cmp.apt)}"/><polygon class="cr-act-c" points="${poly(cmp.att)}"/>`;
+  s += `<polygon class="cr-apt" points="${poly(ser.apt)}"/><polygon class="cr-act" points="${poly(ser.att)}"/>`;
+  us.forEach((u,i) => {
+    const l = P(i, 0, R + 17), c = Math.cos(ang(i));
+    const tip = u.k + " · " + u.n + "\nAptitud: " + capFmt(ser.apt[i]) + "\nActitud: " + capFmt(ser.att[i]) + "\nEvaluados: " + ser.n[i];
+    s += `<text class="cr-lbl" style="cursor:pointer" x="${l[0].toFixed(1)}" y="${(l[1] + 4).toFixed(1)}" text-anchor="${Math.abs(c) < .25 ? "middle" : (c > 0 ? "start" : "end")}" data-tip="${esc(tip)}">${u.k}</text>`;
+    if(ser.apt[i] != null){ const p = P(i, ser.apt[i]); s += `<circle class="cr-dot-apt" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.8" data-tip="${esc(tip)}"/>`; }
+    if(ser.att[i] != null){ const p = P(i, ser.att[i]); s += `<rect class="cr-dot-act" x="${(p[0] - 4).toFixed(1)}" y="${(p[1] - 4).toFixed(1)}" width="8" height="8" transform="rotate(45 ${p[0].toFixed(1)} ${p[1].toFixed(1)})" data-tip="${esc(tip)}"/>`; }
+  });
+  if(!hay) s += `<text class="cr-lv" x="${cx}" y="${cy + 4}" text-anchor="middle" style="font-size:12px">Sin evaluaciones</text>`;
+  return s + `</svg>`;
+}
+
+function capRadarPanel(C, pk, pid, cmp){
+  const us = C.unis[pk];
+  let h = `<div class="panel cap-radar"><h4>${esc(CAP_PROG[pk].n)}</h4>`;
+  if(us.length < 3){
+    return h + `<div class="cap-empty">El radar necesita al menos 3 unidades. ${capEdita() ? `Definilas en <button class="linkbtn" data-act="ir-config" type="button">Nómina y unidades</button>.` : ""}</div></div>`;
+  }
+  const ser = capSerie(C, pk, pid), sc = cmp ? capSerie(C, pk, "") : null;
+  const quien = pid ? ((C.parts.find(p => p.id === pid) || {}).label || "") : "Promedio del grupo (" + C.parts.length + " personas)";
+  h += `<div class="hint" style="margin-bottom:4px;">${esc(quien)}</div>` + capRadarSvg(us, ser, sc, CAP_PROG[pk].n + ". " + quien);
+  h += `<div class="cap-leg"><span><i class="sw" style="background:var(--c-apt)"></i>Aptitud (●)</span><span><i class="sw" style="background:var(--c-act)"></i>Actitud (◆)</span><span><i class="sw" style="border:1.5px dashed var(--verde-medio);background:none"></i>Meta: ${CAP_LOGRO}</span>${sc ? `<span>Línea punteada: promedio del grupo</span>` : ""}</div>`;
+  h += `<div class="cap-ulist">` + us.map((u,i) => `<div class="u"><b>${u.k}</b><span class="t">${esc(u.n)}</span><span class="v v-apt" title="Aptitud">A ${capFmt(ser.apt[i])}</span><span class="v v-act" title="Actitud">T ${capFmt(ser.att[i])}</span></div>`).join("") + `</div>`;
+  return h + `</div>`;
+}
+
+function capCuadrante(C){
+  const pts = C.parts.filter(p => p.apt != null && p.att != null);
+  let h = `<div class="panel cap-quad"><h4>Cuadrante aptitud × actitud</h4><div class="hint">Cada persona según el promedio de sus unidades evaluadas. La línea marca la meta (${CAP_LOGRO}).</div>`;
+  if(!pts.length) return h + `<div class="cap-empty">Todavía no hay evaluaciones para ubicar a las personas.</div></div>`;
+  const W = 440, H = 360, l = 50, r = 16, t = 14, b = 46, pw = W - l - r, ph = H - t - b, lo = 0.7, hi = 4.3;
+  const xs = v => l + (v - lo) / (hi - lo) * pw, ys = v => t + ph - (v - lo) / (hi - lo) * ph;
+  const x3 = xs(CAP_LOGRO), y3 = ys(CAP_LOGRO);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cuadrante de aptitud y actitud. ${pts.length} personas.">`;
+  s += `<rect class="cq-bg cq-mid" x="${l}" y="${t}" width="${(x3 - l).toFixed(1)}" height="${(y3 - t).toFixed(1)}"/>`;
+  s += `<rect class="cq-bg cq-ok" x="${x3.toFixed(1)}" y="${t}" width="${(l + pw - x3).toFixed(1)}" height="${(y3 - t).toFixed(1)}"/>`;
+  s += `<rect class="cq-bg cq-bad" x="${l}" y="${y3.toFixed(1)}" width="${(x3 - l).toFixed(1)}" height="${(t + ph - y3).toFixed(1)}"/>`;
+  s += `<rect class="cq-bg cq-mid" x="${x3.toFixed(1)}" y="${y3.toFixed(1)}" width="${(l + pw - x3).toFixed(1)}" height="${(t + ph - y3).toFixed(1)}"/>`;
+  s += `<line class="cq-axis" x1="${l}" y1="${t + ph}" x2="${l + pw}" y2="${t + ph}"/><line class="cq-axis" x1="${l}" y1="${t}" x2="${l}" y2="${t + ph}"/>`;
+  s += `<line class="cq-line" x1="${x3.toFixed(1)}" y1="${t}" x2="${x3.toFixed(1)}" y2="${t + ph}"/><line class="cq-line" x1="${l}" y1="${y3.toFixed(1)}" x2="${l + pw}" y2="${y3.toFixed(1)}"/>`;
+  for(let v = 1; v <= CAP_MAX; v++){
+    s += `<text class="cq-tick" x="${xs(v).toFixed(1)}" y="${t + ph + 14}" text-anchor="middle">${v}</text><text class="cq-tick" x="${l - 8}" y="${(ys(v) + 3).toFixed(1)}" text-anchor="end">${v}</text>`;
+  }
+  s += `<text class="cq-ttl" x="${l + pw / 2}" y="${H - 6}" text-anchor="middle">Aptitud promedio →</text>`;
+  s += `<text class="cq-ttl" transform="translate(13 ${t + ph / 2}) rotate(-90)" text-anchor="middle">Actitud promedio →</text>`;
+  s += `<text class="cq-lbl" x="${l + 6}" y="${t + 12}">Reforzar contenidos</text><text class="cq-lbl" x="${l + pw - 6}" y="${t + 12}" text-anchor="end">Referentes</text>`;
+  s += `<text class="cq-lbl" x="${l + 6}" y="${t + ph - 6}">Atención prioritaria</text><text class="cq-lbl" x="${l + pw - 6}" y="${t + ph - 6}" text-anchor="end">Comprometer</text>`;
+  pts.forEach(p => {
+    const jx = ((capHash(p.id) % 1000) / 1000 - .5) * .14, jy = ((capHash(p.id + "y") % 1000) / 1000 - .5) * .14;
+    const x = xs(Math.max(1, Math.min(CAP_MAX, p.apt + jx))), y = ys(Math.max(1, Math.min(CAP_MAX, p.att + jy)));
+    const q = (p.apt >= CAP_LOGRO && p.att >= CAP_LOGRO) ? "ok" : ((p.apt < CAP_LOGRO && p.att < CAP_LOGRO) ? "bad" : "mid");
+    const tip = p.label + " · " + p.rol + "\nAptitud: " + capFmt(p.apt) + "\nActitud: " + capFmt(p.att) + "\nUnidades evaluadas: " + p.nEv;
+    s += p.rol === "Coordinador"
+      ? `<rect class="cq-pt ${q}" x="${(x - 6).toFixed(1)}" y="${(y - 6).toFixed(1)}" width="12" height="12" transform="rotate(45 ${x.toFixed(1)} ${y.toFixed(1)})" data-tip="${esc(tip)}"/>`
+      : `<circle class="cq-pt ${q}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" data-tip="${esc(tip)}"/>`;
+  });
+  s += `</svg>`;
+  const nOk = pts.filter(p => p.apt >= CAP_LOGRO && p.att >= CAP_LOGRO).length;
+  const nBad = pts.filter(p => p.apt < CAP_LOGRO && p.att < CAP_LOGRO).length;
+  return h + s + `<div class="cap-leg"><span>● Operador</span><span>◆ Coordinador</span><span><b class="pct-ok">${nOk}</b> referentes</span><span><b class="pct-bad">${nBad}</b> con atención prioritaria</span><span>${pts.length - nOk - nBad} en zona intermedia</span></div></div>`;
+}
+
+function capReforzar(C){
+  const us = [];
+  C.progs.forEach(pk => C.unis[pk].forEach(u => { const s = C.uStats[u.id]; if(s && s.apt != null) us.push({u:u, s:s, pk:pk}); }));
+  us.sort((a,b) => a.s.apt - b.s.apt);
+  const asisBajo = C.parts.filter(p => p.pct != null && p.pct < CAP_ASIST_MIN);
+  const aptBajo = C.parts.filter(p => p.apt != null && p.apt < CAP_LOGRO);
+  const nombres = a => C.ve ? a.map(p => `<span class="chip" style="cursor:default">${esc(p.label)}</span>`).join(" ") : "";
+  let h = `<div class="panel"><h4><i class="ti ti-alert-triangle"></i> Dónde conviene reforzar</h4>`;
+  if(us.length){
+    h += `<div class="ev-lbl" style="margin-top:8px;">Unidades con menor aptitud promedio</div>` + us.slice(0, 3).map(x =>
+      `<div class="prior-row"><b class="pid">${x.u.k}</b><span>${esc(x.u.n)}</span><span class="est est-${x.s.apt < CAP_LOGRO ? "sin-cobertura" : "dependencia"}">Aptitud ${capFmt(x.s.apt)}</span><span class="cap-note">${x.s.bajo} de ${x.s.n} por debajo de ${CAP_LOGRO} · ${esc(CAP_PROG[x.pk].c)}</span></div>`).join("");
+  } else h += `<div class="hint" style="margin:6px 0;">Cuando se carguen evaluaciones, acá aparecen las unidades que más conviene reforzar.</div>`;
+  h += `<div class="ev-lbl" style="margin-top:12px;">Asistencia por debajo del ${Math.round(CAP_ASIST_MIN * 100)}%</div>`;
+  h += asisBajo.length ? `<div class="prior-row"><b class="pid">${asisBajo.length}</b><span>${asisBajo.length === 1 ? "persona" : "personas"}</span>${nombres(asisBajo)}</div>` : `<div class="hint" style="margin:4px 0;">Nadie por debajo del mínimo con los datos cargados.</div>`;
+  h += `<div class="ev-lbl" style="margin-top:12px;">Aptitud promedio por debajo de ${CAP_LOGRO}</div>`;
+  h += aptBajo.length ? `<div class="prior-row"><b class="pid">${aptBajo.length}</b><span>${aptBajo.length === 1 ? "persona" : "personas"}</span>${nombres(aptBajo)}</div>` : `<div class="hint" style="margin:4px 0;">Nadie por debajo de la meta con los datos cargados.</div>`;
+  return h + `</div>`;
+}
+
+function capHeatmap(C, editable){
+  if(!C.jors.length) return `<div class="cap-empty">No hay jornadas para estos filtros.</div>`;
+  if(!C.parts.length) return `<div class="cap-empty">No hay participantes para estos filtros.</div>`;
+  let h = `<div class="hm-key"><span><i class="hm-c P">P</i>Presente</span><span><i class="hm-c R">R</i>Parcial</span><span><i class="hm-c J">J</i>Justificada</span><span><i class="hm-c A">A</i>Ausente</span><span><i class="hm-c N"></i>Sin registro</span>${editable ? `<span class="cap-note">Tocá una columna o una celda para cargar o corregir esa jornada.</span>` : ""}</div>`;
+  h += `<div class="hm-wrap"><table class="hm"><thead><tr><th class="nm">Participante</th>`;
+  C.jors.forEach(j => {
+    const u = C.uniIdx[j.uid];
+    const tip = CAP_PROG[j.prog].c + " · " + fmtFecha(j.fecha) + " (" + capDia(j.fecha, true) + ") · " + capFmtH(j.h) + " h" + (u ? "\n" + u.k + " · " + u.n : "") + (j.grupo ? "\n" + j.grupo : "") + (j.tema ? "\n" + j.tema : "");
+    h += `<th class="jh${editable ? " ed" : ""}"${editable ? ` data-act="asi" data-id="${esc(j.id)}"` : ""} data-tip="${esc(tip)}"><div class="jd">${capFechaCorta(j.fecha)}</div><div class="jw">${capDia(j.fecha)}</div><div class="jt">${capFmtH(j.h)} h</div><div class="jp p-${j.prog}">${esc(CAP_PROG[j.prog].c)}</div></th>`;
+  });
+  h += `<th class="tot">Asist.</th><th class="tot">Horas</th></tr></thead><tbody>`;
+  let rolAct = "";
+  C.parts.forEach(p => {
+    if(p.rol !== rolAct){ rolAct = p.rol; h += `<tr class="grp"><td class="nm" colspan="${C.jors.length + 3}">${p.rol === "Coordinador" ? "Coordinadores" : "Operadores"}</td></tr>`; }
+    h += `<tr><td class="nm" title="${esc(p.label)}">${esc(p.label)}</td>`;
+    C.jors.forEach(j => {
+      const r = C.asiOf(j.id, p.id), e = r ? r.e : "N";
+      const tip = p.label + "\n" + fmtFecha(j.fecha) + " · " + (r ? CAP_ASIST[e] + (e === "R" ? " (" + capFmtH(capEfect(j, r)) + " h de " + capFmtH(j.h) + " h)" : "") : "Sin registro");
+      h += `<td><div class="hm-c ${e}${editable ? " ed" : ""}"${editable ? ` data-act="asi" data-id="${esc(j.id)}"` : ""} data-tip="${esc(tip)}">${e === "N" ? "" : e}</div></td>`;
+    });
+    h += `<td class="tot pct-${capSem(p.pct)}">${capPct(p.pct)}</td><td class="tot">${p.hProg ? capFmtH(p.hEf) + " / " + capFmtH(p.hProg) : "—"}</td></tr>`;
+  });
+  h += `</tbody><tfoot><tr><td class="nm">Asistencia de la jornada</td>`;
+  C.jors.forEach(j => { h += `<td class="pct-${capSem(j.pct)}" data-tip="${esc(j.reg + " de " + C.parts.length + " personas con registro")}">${capPct(j.pct)}</td>`; });
+  h += `<td class="pct-${capSem(C.asistPct)}">${capPct(C.asistPct)}</td><td>${C.sumProg ? capFmtH(C.sumEf) + " / " + capFmtH(C.sumProg) : "—"}</td></tr></tfoot></table></div>`;
+  return h;
+}
+
+function capTablero(C){
+  const hoy = hoyISO();
+  let h = `<div class="cap-print-h"><h2>Biblioteca CCOD · Capacitación: tablero de seguimiento</h2><span>${esc(capFiltroTxt())} · emitido el ${fmtFecha(hoy)}</span></div>`;
+  const kp = (n, l) => `<div class="stat-card"><div class="num">${n}</div><div class="lbl">${l}</div></div>`;
+  h += `<div class="stats">${kp(C.parts.length, "Participantes (" + C.nCoord + " coord. · " + C.nOper + " oper.)")}${kp(C.jors.length, "Jornadas dictadas")}${kp(capFmtH(C.hDict) + " h", "Horas dictadas")}${kp(capPct(C.asistPct), "Asistencia (por horas)")}${kp(capFmt(C.aptProm), "Aptitud promedio (1 a " + CAP_MAX + ")")}${kp(capFmt(C.attProm), "Actitud promedio (1 a " + CAP_MAX + ")")}</div>`;
+  const horasX = C.hayPlan ? C.hConPlan / C.planTot : null;
+  h += `<div class="cap-rings">`
+    + capRing(C.asistPct, "Asistencia", C.sumProg ? capFmtH(C.sumEf) + " de " + capFmtH(C.sumProg) + " h" : "Sin jornadas con registro")
+    + capRing(C.evaPct, "Evaluaciones cargadas", C.evaEsp ? C.evaHechas + " de " + C.evaEsp : "Sin unidades dictadas")
+    + capRing(horasX, "Horas vs. plan", C.hayPlan ? capFmtH(C.hConPlan) + " de " + capFmtH(C.planTot) + " h" : "Plan sin definir", horasX == null ? "—" : Math.round(horasX * 100) + "%")
+    + capRing(C.logroPct, "Capacitados", C.conApt ? C.capacitados + " de " + C.conApt + " con aptitud ≥ " + CAP_LOGRO : "Sin evaluaciones")
+    + `</div>`;
+
+  let pid = capUI.radarSel;
+  if(pid && !C.parts.some(p => p.id === pid)) pid = "";
+  h += `<div class="cap-sec"><i class="ti ti-chart-radar"></i> Radar por unidad</div><div class="cap-ctl no-print"><label>Ver
+      <select data-ch="radar-sel"><option value="">Promedio del grupo (${C.parts.length})</option>${C.ve ? C.parts.map(p => `<option value="${esc(p.id)}"${p.id === pid ? " selected" : ""}>${esc(p.label)} · ${p.rol}</option>`).join("") : ""}</select></label>
+      ${pid ? `<label class="chk" style="margin:0;"><input type="checkbox" data-ch="radar-cmp"${capUI.radarCmp ? " checked" : ""}> Comparar con el promedio del grupo</label>` : ""}</div>`;
+  h += `<div class="cap-grid2">${C.progs.map(pk => capRadarPanel(C, pk, pid, !!pid && capUI.radarCmp)).join("")}</div>`;
+  h += `<div class="cap-grid2">${capCuadrante(C)}${capReforzar(C)}</div>`;
+  h += `<div class="cap-sec"><i class="ti ti-calendar-event"></i> Asistencia por jornada</div>` + capHeatmap(C, false);
+  h += `<div class="cap-note" style="margin-top:12px;">Aptitud: lo que la persona sabe y hace en la unidad. Actitud: participación, compromiso y apertura. Ambas en escala de 1 a ${CAP_MAX} (${CAP_LOGRO} = logrado). Asistencia: horas presentes sobre las horas de las jornadas con registro; mínimo sugerido ${Math.round(CAP_ASIST_MIN * 100)}%. Semáforo: verde desde ${Math.round(CAP_ASIST_MIN * 100)}%, ámbar desde 60%, rojo por debajo.${C.ve ? "" : " Tu cuenta ve los datos sin nombres."}</div>`;
+  return h;
+}
+
+/* ---------- ASISTENCIA ---------- */
+function capAsistenciaHtml(C){
+  const ed = capEdita();
+  let h = `<div class="toolbar"><div class="cap-note">${C.jors.length} jornada${C.jors.length !== 1 ? "s" : ""} con los filtros actuales · ${capFmtH(C.hDict)} horas dictadas</div>${ed ? `<button class="cap-btn fill" data-act="jor-new" type="button"><i class="ti ti-plus"></i> Nueva jornada</button>` : ""}</div>`;
+  if(C.jors.length){
+    h += `<div class="jor-list">` + C.jors.slice().reverse().map(j => {
+      const u = C.uniIdx[j.uid];
+      return `<div class="jor-card p-${j.prog}">
+        <div class="f"><b>${fmtFecha(j.fecha)}</b><span>${capDia(j.fecha, true).replace(/^./, c => c.toUpperCase())} · ${capFmtH(j.h)} h</span></div>
+        <div class="m"><b>${esc(CAP_PROG[j.prog].n)}</b><small>${u ? esc(u.k + " · " + u.n) : "Unidad sin definir"}${j.grupo ? " · " + esc(j.grupo) : ""}${j.tema ? " · " + esc(j.tema) : ""}</small></div>
+        <div><span class="est est-${j.pct == null ? "sin-datos" : (j.pct >= CAP_ASIST_MIN ? "cubierto" : (j.pct >= 0.6 ? "dependencia" : "sin-cobertura"))}">${j.reg ? capPct(j.pct) + " · " + j.reg + " con registro" : "Sin asistencia cargada"}</span></div>
+        ${ed ? `<div class="a"><button class="cap-btn" data-act="asi" data-id="${esc(j.id)}" type="button"><i class="ti ti-checks"></i> Asistencia</button><button class="cap-btn" data-act="jor-edit" data-id="${esc(j.id)}" type="button"><i class="ti ti-edit"></i></button><button class="cap-btn red" data-act="jor-del" data-id="${esc(j.id)}" type="button" aria-label="Eliminar jornada"><i class="ti ti-trash"></i></button></div>` : ""}
+      </div>`;
+    }).join("") + `</div>`;
+  }
+  h += `<div class="cap-sec"><i class="ti ti-grid-dots"></i> Planilla de asistencia</div>` + capHeatmap(C, ed);
+  return h;
+}
+
+/* ---------- EVALUACIÓN ---------- */
+function capSegHtml(tipo, pid, valor){
+  const niv = tipo === "ap" ? CAP_NIV_APT : CAP_NIV_ACT;
+  let s = `<div class="cap-seg ${tipo === "ap" ? "apt" : "act"}" data-seg="${tipo}">`;
+  for(let i = 1; i <= CAP_MAX; i++) s += `<button type="button" class="${valor === i ? "on" : ""}" data-act="eva-${tipo}" data-p="${esc(pid)}" data-v="${i}" title="${i} · ${esc(niv[i-1][0])}: ${esc(niv[i-1][1])}">${i}</button>`;
+  return s + `</div>`;
+}
+function capEvalVal(uid, pid){
+  const db0 = (capData.eva[pid] || {})[uid] || {}, d = (capDraft[uid] || {})[pid] || {};
+  const pick = (k) => (d[k] !== undefined) ? d[k] : db0[k];
+  const n = k => { const v = pick(k); return (+v >= 1) ? +v : 0; };
+  return {ap:n("ap"), at:n("at"), c:(pick("c") || "")};
+}
+function capEvalHtml(C){
+  const ed = capEdita();
+  const pk = CAP_PROGS.indexOf(capUI.evProg) >= 0 ? capUI.evProg : "scada";
+  const us = C.unis[pk];
+  if(!us.some(u => u.id === capUI.evUni)) capUI.evUni = us.length ? us[0].id : "";
+  const uid = capUI.evUni, uni = C.uniIdx[uid];
+  let h = `<div class="cap-rubrica"><div class="r"><b>Aptitud (lo que sabe y hace)</b>${CAP_NIV_APT.map((n,i) => `${i+1} · ${esc(n[0])}: ${esc(n[1])}`).join("<br>")}</div><div class="r"><b>Actitud (participación, compromiso y apertura)</b>${CAP_NIV_ACT.map((n,i) => `${i+1} · ${esc(n[0])}: ${esc(n[1])}`).join("<br>")}</div></div>`;
+  h += `<div class="cap-ctl no-print"><label>Programa <select data-ch="ev-prog">${CAP_PROGS.map(k => `<option value="${k}"${k === pk ? " selected" : ""}>${esc(CAP_PROG[k].n)}</option>`).join("")}</select></label>
+    <label>Unidad <select data-ch="ev-uni">${us.length ? us.map(u => `<option value="${esc(u.id)}"${u.id === uid ? " selected" : ""}>${u.k} · ${esc(u.n)}</option>`).join("") : `<option value="">Sin unidades definidas</option>`}</select></label></div>`;
+  if(ed && uni){
+    const q = normNombre(capUI.evBusca);
+    const rows = C.parts.filter(p => !q || normNombre(p.label).indexOf(q) >= 0);
+    const dirty = Object.keys(capDraft[uid] || {}).length;
+    h += `<div class="cap-sec"><i class="ti ti-clipboard-check"></i> Evaluar ${uni.k} · ${esc(uni.n)}</div>
+      <div class="toolbar"><div class="filters"><input type="text" data-in="ev-busca" placeholder="Buscar persona..." value="${esc(capUI.evBusca)}"></div>
+      <div style="display:flex;gap:8px;align-items:center;"><span class="cap-note" id="evDirty">${dirty ? dirty + " persona" + (dirty !== 1 ? "s" : "") + " con cambios sin guardar" : "Sin cambios pendientes"}</span>
+      <button class="cap-btn" data-act="eva-reset" type="button">Descartar</button><button class="cap-btn fill" data-act="eva-save" type="button"><i class="ti ti-device-floppy"></i> Guardar evaluación</button></div></div>`;
+    if(!rows.length) h += `<div class="cap-empty">No hay participantes para estos filtros.</div>`;
+    else {
+      h += `<div class="cap-twrap"><table class="cap-t"><thead><tr><th>Participante</th><th>Aptitud</th><th>Actitud</th><th>Comentario (opcional)</th></tr></thead><tbody>`;
+      let rolAct = "";
+      rows.forEach(p => {
+        if(p.rol !== rolAct){ rolAct = p.rol; h += `<tr class="grp"><td colspan="4">${p.rol === "Coordinador" ? "Coordinadores" : "Operadores"}</td></tr>`; }
+        const v = capEvalVal(uid, p.id);
+        h += `<tr data-pid="${esc(p.id)}"><td>${esc(p.label)}</td><td>${capSegHtml("ap", p.id, v.ap)}</td><td>${capSegHtml("at", p.id, v.at)}</td><td><input type="text" maxlength="200" data-in="eva-c" data-p="${esc(p.id)}" value="${esc(v.c)}" placeholder="Observación breve"></td></tr>`;
+      });
+      h += `</tbody></table></div>`;
+    }
+    h += `<div class="cap-note">No cargues datos personales ni juicios sobre la persona: solo lo observado en la unidad. Tocá otra vez un nivel para quitarlo.</div>`;
+  } else if(ed && !uni){
+    h += `<div class="cap-empty">Este programa todavía no tiene unidades. Definilas en <button class="linkbtn" data-act="ir-config" type="button">Nómina y unidades</button>.</div>`;
+  }
+  // matriz de notas
+  h += `<div class="cap-sec" style="margin-top:18px;"><i class="ti ti-table"></i> Matriz de notas · ${esc(CAP_PROG[pk].c)} <span class="cap-note">(aptitud · actitud)</span></div>`;
+  if(!us.length || !C.parts.length) h += `<div class="cap-empty">Sin datos para mostrar.</div>`;
+  else {
+    h += `<div class="cap-twrap"><table class="cap-t"><thead><tr><th>Participante</th>${us.map(u => `<th title="${esc(u.n)}">${u.k}</th>`).join("")}<th>Prom. A</th><th>Prom. T</th></tr></thead><tbody>`;
+    let rolAct = "";
+    C.parts.forEach(p => {
+      if(p.rol !== rolAct){ rolAct = p.rol; h += `<tr class="grp"><td colspan="${us.length + 3}">${p.rol === "Coordinador" ? "Coordinadores" : "Operadores"}</td></tr>`; }
+      const aV = [], tV = [];
+      h += `<tr><td>${esc(p.label)}</td>` + us.map(u => {
+        const r = C.evaOf(p.id, u.id), ap = r && +r.ap >= 1 ? +r.ap : 0, at = r && +r.at >= 1 ? +r.at : 0;
+        if(ap) aV.push(ap); if(at) tV.push(at);
+        const tip = p.label + "\n" + u.k + " · " + u.n + "\nAptitud: " + (ap || "—") + " · Actitud: " + (at || "—") + (r && r.c ? "\n" + r.c : "");
+        return `<td><span class="nt n${ap}" data-tip="${esc(tip)}">${ap ? ap : "—"}·${at ? at : "—"}</span></td>`;
+      }).join("") + `<td><b>${capFmt(capAvg(aV))}</b></td><td><b>${capFmt(capAvg(tV))}</b></td></tr>`;
+    });
+    h += `</tbody></table></div>`;
+  }
+  return h;
+}
+
+/* ---------- CONFIGURACIÓN: nómina, unidades, plan, ejemplo ---------- */
+function capConfigHtml(C){
+  if(!capEdita()) return `<div class="cap-empty">Esta sección es solo para las cuentas que administran la capacitación.</div>`;
+  const todos = Object.entries(capData.part).map(([id,p]) => ({id:id, n:(p && p.n) || "", rol:(p && CAP_ROLES.indexOf(p.rol) >= 0) ? p.rol : "Operador", on:!(p && p.act === false)})).sort((a,b) => (a.on === b.on ? 0 : (a.on ? -1 : 1)) || capCmpPart(a, b));
+  const hayEj = Object.keys(capData.part).concat(Object.keys(capData.jor)).some(k => k.indexOf("ej_") === 0);
+  let h = `<div class="cap-sec"><i class="ti ti-users"></i> Nómina (${todos.filter(p => p.on).length} activos de ${todos.length})</div>
+    <div class="panel"><h4>Agregar personas</h4><div class="hint">Pegá una persona por línea (por ejemplo «Apellido, Nombre»). Cargá solo el nombre, sin otros datos personales.</div>
+      <textarea data-in="pegado" rows="5" style="width:100%;padding:10px;border:1.5px solid var(--gris-borde);border-radius:8px;font:inherit;font-size:13px;background:var(--surface);color:var(--texto);" placeholder="Pérez, Juan&#10;Gómez, María">${esc(capUI.pegado)}</textarea>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap;"><label class="cap-note">Rol de todas las líneas <select data-ch="pegado-rol" style="padding:7px 9px;border:1.5px solid var(--gris-borde);border-radius:8px;font:inherit;background:var(--surface);color:var(--texto);">${CAP_ROLES.map(r => `<option${r === capUI.pegadoRol ? " selected" : ""}>${r}</option>`).join("")}</select></label>
+      <button class="cap-btn fill" data-act="part-add" type="button"><i class="ti ti-user-plus"></i> Agregar</button></div></div>`;
+  if(todos.length){
+    h += `<div class="cap-twrap"><table class="cap-t"><thead><tr><th>Nombre</th><th style="width:160px">Rol</th><th style="width:100px">Estado</th><th style="width:210px"></th></tr></thead><tbody>` + todos.map(p =>
+      `<tr><td>${esc(p.n || "(sin nombre)")}${p.id.indexOf("ej_") === 0 ? ` <span class="est est-sin-datos">ejemplo</span>` : ""}</td>
+       <td><select data-ch="part-rol" data-id="${esc(p.id)}">${CAP_ROLES.map(r => `<option${r === p.rol ? " selected" : ""}>${r}</option>`).join("")}</select></td>
+       <td><span class="est est-${p.on ? "cubierto" : "sin-datos"}">${p.on ? "Activo" : "De baja"}</span></td>
+       <td style="text-align:right;white-space:nowrap;"><button class="cap-btn" data-act="part-baja" data-id="${esc(p.id)}" type="button">${p.on ? "Dar de baja" : "Reactivar"}</button> <button class="cap-btn red" data-act="part-del" data-id="${esc(p.id)}" type="button" aria-label="Eliminar"><i class="ti ti-trash"></i></button></td></tr>`).join("") + `</tbody></table></div>`;
+  }
+  h += `<div class="cap-sec"><i class="ti ti-list-numbers"></i> Unidades de cada programa</div><div class="cap-grid2">`;
+  CAP_PROGS.forEach(pk => {
+    const us = C.unis[pk], plan = (capData.cfg[pk] || {}).plan;
+    h += `<div class="panel"><h4>${esc(CAP_PROG[pk].n)}</h4>`;
+    if(!us.length) h += `<div class="hint">Sin unidades. ${pk === "scada" ? "Las propuestas salen del Programa de Capacitación Técnica SCADA (unidades 1 a 8)." : "Las propuestas son un punto de partida para que las valides."}</div><button class="cap-btn fill" data-act="uni-seed" data-prog="${pk}" type="button">Cargar unidades propuestas</button>`;
+    else h += us.map((u,i) => `<div class="prior-row"><b class="pid">${u.k}</b><input type="text" data-ch="uni-n" data-id="${esc(u.id)}" data-prog="${pk}" value="${esc(u.n)}" maxlength="140" style="flex:1;min-width:160px;padding:6px 8px;border:1.5px solid var(--gris-borde);border-radius:8px;font:inherit;font-size:13px;background:var(--surface);color:var(--texto);">
+        <button class="cap-btn" data-act="uni-up" data-id="${esc(u.id)}" data-prog="${pk}" type="button" ${i === 0 ? "disabled" : ""} aria-label="Subir">▲</button><button class="cap-btn" data-act="uni-down" data-id="${esc(u.id)}" data-prog="${pk}" type="button" ${i === us.length - 1 ? "disabled" : ""} aria-label="Bajar">▼</button><button class="cap-btn red" data-act="uni-del" data-id="${esc(u.id)}" data-prog="${pk}" type="button" aria-label="Eliminar unidad"><i class="ti ti-trash"></i></button></div>`).join("");
+    h += `<div style="display:flex;gap:8px;margin-top:10px;"><input type="text" data-in="uni-nueva" data-prog="${pk}" placeholder="Nueva unidad..." maxlength="140" value="${esc(capUI.uniNuevo[pk])}" style="flex:1;padding:8px 10px;border:1.5px solid var(--gris-borde);border-radius:8px;font:inherit;font-size:13px;background:var(--surface);color:var(--texto);"><button class="cap-btn" data-act="uni-add" data-prog="${pk}" type="button"><i class="ti ti-plus"></i> Agregar</button></div>
+      <div class="field" style="margin:12px 0 0;"><label>Horas planificadas del programa (opcional)</label><input type="number" min="0" step="0.5" data-ch="plan" data-prog="${pk}" value="${plan > 0 ? esc(plan) : ""}" placeholder="${pk === "scada" ? "Ej: 10 (el programa prevé 2 h × 5 jornadas por grupo)" : "Ej: 10"}"></div></div>`;
+  });
+  h += `</div><div class="cap-sec"><i class="ti ti-flask"></i> Datos de ejemplo</div><div class="panel"><div class="hint">Para ver cómo queda el tablero sin cargar datos reales. Los ejemplos se identifican con «Ejemplo» y se borran de una vez.</div>
+    <button class="cap-btn" data-act="ej-load" type="button">Cargar ejemplo de demostración</button> <button class="cap-btn red" data-act="ej-del" type="button" ${hayEj ? "" : "disabled"}>Borrar ejemplo</button></div>`;
+  return h;
+}
+
+/* ---------- acciones: nómina, unidades, plan ---------- */
+function capParseNombres(txt){
+  return String(txt || "").split(/\r?\n/).map(x => x.replace(/\s+/g, " ").trim()).filter(Boolean).map(x => x.slice(0, 80));
+}
+function capAgregarPersonas(){
+  const lineas = capParseNombres(capUI.pegado);
+  if(!lineas.length){ capToast("Pegá al menos un nombre.", true); return; }
+  const ya = {}; Object.values(capData.part).forEach(p => { if(p && p.n) ya[normNombre(p.n)] = 1; });
+  const upd = {}; let n = 0, dup = 0;
+  lineas.forEach(nom => {
+    const k = normNombre(nom); if(ya[k]){ dup++; return; } ya[k] = 1;
+    upd["part/" + db.ref(NODO_CAP + "/part").push().key] = {n:nom, rol:capUI.pegadoRol, act:true, f:hoyISO()}; n++;
+  });
+  if(!n){ capToast("Esas personas ya estaban cargadas.", true); return; }
+  capEscribir(upd, n + " persona" + (n !== 1 ? "s agregadas" : " agregada") + (dup ? " (" + dup + " repetida" + (dup !== 1 ? "s" : "") + " omitida" + (dup !== 1 ? "s" : "") + ")" : "")).then(ok => { if(ok){ capUI.pegado = ""; renderCap(true); } });
+}
+function capBorrarPersona(pid){
+  const p = capData.part[pid]; if(!p) return;
+  if(!confirm("¿Eliminar a «" + (p.n || "esta persona") + "» con toda su asistencia y sus notas? No se puede deshacer. Si solo dejó de participar, conviene «Dar de baja».")) return;
+  const upd = {}; upd["part/" + pid] = null; upd["eva/" + pid] = null;
+  Object.keys(capData.asi).forEach(jid => { if((capData.asi[jid] || {})[pid]) upd["asi/" + jid + "/" + pid] = null; });
+  capEscribir(upd, "Persona eliminada");
+}
+function capReordenar(pk, id, dir){
+  const us = Object.entries(capData.uni[pk] || {}).map(([k,u]) => ({id:k, o:Number(u && u.o) || 0, n:(u && u.n) || ""})).sort((a,b) => a.o - b.o || a.n.localeCompare(b.n, "es"));
+  const i = us.findIndex(u => u.id === id), j = i + dir;
+  if(i < 0 || j < 0 || j >= us.length) return;
+  const t = us[i]; us[i] = us[j]; us[j] = t;
+  const upd = {}; us.forEach((u,k) => { upd["uni/" + pk + "/" + u.id + "/o"] = k + 1; });
+  capEscribir(upd);
+}
+function capBorrarUnidad(pk, id){
+  const u = (capData.uni[pk] || {})[id]; if(!u) return;
+  if(!confirm("¿Eliminar la unidad «" + (u.n || "") + "»? Se borran también las notas de esa unidad y las jornadas quedan sin unidad.")) return;
+  const upd = {}; upd["uni/" + pk + "/" + id] = null;
+  Object.keys(capData.eva).forEach(pid => { if((capData.eva[pid] || {})[id]) upd["eva/" + pid + "/" + id] = null; });
+  Object.entries(capData.jor).forEach(([jid,j]) => { if(j && j.uid === id) upd["jor/" + jid + "/uid"] = ""; });
+  delete capDraft[id];
+  capEscribir(upd, "Unidad eliminada");
+}
+function capSembrar(pk){
+  const upd = {}, ids = [];
+  CAP_UNIDADES[pk].forEach((n,i) => { const k = db.ref(NODO_CAP + "/uni/" + pk).push().key; upd["uni/" + pk + "/" + k] = {n:n, o:i + 1}; ids.push(k); });
+  return {upd:upd, ids:ids};
+}
+
+/* ---------- jornadas ---------- */
+function capLlenarUnidades(pk, sel){
+  const us = Object.entries(capData.uni[pk] || {}).map(([id,u]) => ({id:id, n:(u && u.n) || "", o:Number(u && u.o) || 0})).sort((a,b) => a.o - b.o || a.n.localeCompare(b.n, "es"));
+  document.getElementById("jUni").innerHTML = `<option value="">— Sin definir —</option>` + us.map((u,i) => `<option value="${esc(u.id)}"${u.id === sel ? " selected" : ""}>U${i + 1} · ${esc(u.n)}</option>`).join("");
+}
+function capAbrirJor(id){
+  const j = id ? (capData.jor[id] || {}) : {};
+  document.getElementById("capJorTitle").textContent = id ? "Editar jornada" : "Nueva jornada";
+  document.getElementById("jId").value = id || "";
+  const pk = CAP_PROG[j.prog] ? j.prog : (CAP_PROG[capFil.prog] ? capFil.prog : "scada");
+  document.getElementById("jProg").innerHTML = CAP_PROGS.map(k => `<option value="${k}"${k === pk ? " selected" : ""}>${esc(CAP_PROG[k].n)}</option>`).join("");
+  document.getElementById("jFecha").value = j.fecha || hoyISO();
+  document.getElementById("jHoras").value = j.h || 2;
+  document.getElementById("jGrupo").value = j.grupo || capFil.grupo || "";
+  document.getElementById("jTema").value = j.tema || "";
+  document.getElementById("jObs").value = j.obs || "";
+  document.getElementById("jGrupos").innerHTML = Array.from(new Set(Object.values(capData.jor).map(x => x && x.grupo).filter(Boolean))).map(g => `<option value="${esc(g)}">`).join("");
+  capLlenarUnidades(pk, j.uid || "");
+  document.getElementById("capJorOverlay").style.display = "flex";
+}
+function capGuardarJor(){
+  const id = document.getElementById("jId").value;
+  const prog = document.getElementById("jProg").value, fecha = document.getElementById("jFecha").value, h = Number(document.getElementById("jHoras").value);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(fecha)){ alert("Indicá la fecha de la jornada."); return; }
+  if(!(h > 0 && h <= 12)){ alert("La duración tiene que estar entre 0,25 y 12 horas."); return; }
+  const key = id || db.ref(NODO_CAP + "/jor").push().key;
+  const data = {prog:prog, fecha:fecha, h:h, uid:document.getElementById("jUni").value || "", grupo:document.getElementById("jGrupo").value.trim(), tema:document.getElementById("jTema").value.trim(), obs:document.getElementById("jObs").value.trim(), por:currentUser ? (currentUser.email || "") : "", en:new Date().toISOString()};
+  const upd = {}; upd["jor/" + key] = data;
+  capEscribir(upd, "Jornada guardada").then(ok => {
+    if(!ok) return;
+    document.getElementById("capJorOverlay").style.display = "none";
+    if(!id) setTimeout(() => capAbrirAsi(key), 0);
+  });
+}
+function capBorrarJor(id){
+  const j = capData.jor[id]; if(!j) return;
+  if(!confirm("¿Eliminar la jornada del " + fmtFecha(j.fecha) + " con toda su asistencia? No se puede deshacer.")) return;
+  const upd = {}; upd["jor/" + id] = null; upd["asi/" + id] = null;
+  capEscribir(upd, "Jornada eliminada");
+}
+
+/* ---------- toma de asistencia (modal) ---------- */
+function capAsiPersonas(){
+  const q = normNombre(capAsi.q);
+  return Object.entries(capData.part).map(([id,p]) => ({id:id, n:(p && p.n) || "", rol:(p && CAP_ROLES.indexOf(p.rol) >= 0) ? p.rol : "Operador", on:!(p && p.act === false)}))
+    .filter(p => p.on && (capAsi.rol === "todos" || p.rol === capAsi.rol) && (!q || normNombre(p.n).indexOf(q) >= 0)).sort(capCmpPart);
+}
+function capAsiFila(p, j){
+  const r = capAsi.rows[p.id];
+  return `<div class="asi-row" data-pid="${esc(p.id)}"><div class="n">${esc(p.n || "(sin nombre)")} <small>${p.rol}</small></div>
+    <div class="asi-seg">${["P","R","J","A"].map(e => `<button type="button" class="${e}${r && r.e === e ? " on" : ""}" data-a="${e}" title="${CAP_ASIST[e]}">${e}</button>`).join("")}</div>
+    ${r && r.e === "R" ? `<label class="cap-note">Horas <input class="asi-h" type="number" min="0" max="${j.h}" step="0.25" value="${r.h != null ? r.h : j.h / 2}" data-ah></label>` : ""}</div>`;
+}
+function capAsiResumen(){
+  const j = capData.jor[capAsi.jid] || {h:0}, c = {P:0,R:0,J:0,A:0};
+  Object.values(capAsi.rows).forEach(r => { if(c[r.e] != null) c[r.e]++; });
+  const total = Object.values(capAsi.rows).length;
+  const act = Object.values(capData.part).filter(p => !(p && p.act === false)).length;
+  document.getElementById("asiResumen").textContent = total + " de " + act + " personas con registro · " + c.P + " presentes, " + c.R + " parciales, " + c.J + " justificadas, " + c.A + " ausentes";
+}
+function capAsiPintar(){
+  const j = capData.jor[capAsi.jid]; if(!j) return;
+  const lista = capAsiPersonas();
+  document.getElementById("asiLista").innerHTML = lista.length ? lista.map(p => capAsiFila(p, j)).join("") : `<div class="cap-empty">No hay personas para ese filtro.</div>`;
+  capAsiResumen();
+}
+function capAbrirAsi(jid){
+  const j = capData.jor[jid];
+  if(!j){ capToast("La jornada se guardó. Abrí la asistencia desde su tarjeta.", false); return; }
+  const rows = {};
+  Object.entries(capData.asi[jid] || {}).forEach(([pid,r]) => { if(r && CAP_ASIST[r.e]) rows[pid] = {e:r.e, h:(r.h != null ? Number(r.h) : undefined)}; });
+  capAsi = {jid:jid, rows:rows, q:"", rol:"todos"};
+  document.getElementById("asiBuscar").value = ""; document.getElementById("asiRol").value = "todos";
+  const u = (capData.uni[j.prog] || {})[j.uid];
+  document.getElementById("asiTitulo").textContent = "Asistencia · " + fmtFecha(j.fecha) + " (" + capDia(j.fecha, true) + ")";
+  document.getElementById("asiSub").textContent = CAP_PROG[j.prog] ? CAP_PROG[j.prog].n + " · " + capFmtH(j.h) + " h" + (u ? " · " + u.n : "") + (j.grupo ? " · " + j.grupo : "") : "";
+  capAsiPintar();
+  document.getElementById("capAsiOverlay").style.display = "flex";
+}
+function capGuardarAsi(){
+  if(!capAsi) return;
+  const jid = capAsi.jid, j = capData.jor[jid]; if(!j) return;
+  const upd = {}, prev = capData.asi[jid] || {};
+  Object.keys(capData.part).forEach(pid => {
+    const r = capAsi.rows[pid];
+    if(r){ const o = {e:r.e}; if(r.e === "R") o.h = Math.min(j.h, Math.max(0, Number(r.h != null ? r.h : j.h / 2) || 0)); upd["asi/" + jid + "/" + pid] = o; }
+    else if(prev[pid]) upd["asi/" + jid + "/" + pid] = null;
+  });
+  Object.keys(prev).forEach(pid => { if(!capData.part[pid] && !capAsi.rows[pid]) upd["asi/" + jid + "/" + pid] = null; });
+  capEscribir(upd, "Asistencia guardada").then(ok => { if(ok){ document.getElementById("capAsiOverlay").style.display = "none"; capAsi = null; } });
+}
+document.getElementById("asiLista").addEventListener("click", ev => {
+  const b = ev.target.closest("[data-a]"); if(!b || !capAsi) return;
+  const row = b.closest(".asi-row"), pid = row.getAttribute("data-pid"), e = b.getAttribute("data-a");
+  const j = capData.jor[capAsi.jid], p = {id:pid, n:((capData.part[pid] || {}).n) || "", rol:(capData.part[pid] || {}).rol || "Operador"};
+  if(capAsi.rows[pid] && capAsi.rows[pid].e === e) delete capAsi.rows[pid];
+  else capAsi.rows[pid] = {e:e, h:(e === "R" ? j.h / 2 : undefined)};
+  row.outerHTML = capAsiFila(p, j); capAsiResumen();
+});
+document.getElementById("asiLista").addEventListener("input", ev => {
+  const i = ev.target.closest("[data-ah]"); if(!i || !capAsi) return;
+  const pid = i.closest(".asi-row").getAttribute("data-pid");
+  if(capAsi.rows[pid]) capAsi.rows[pid].h = Number(i.value);
+});
+document.getElementById("asiBuscar").addEventListener("input", ev => { if(capAsi){ capAsi.q = ev.target.value; capAsiPintar(); } });
+document.getElementById("asiRol").addEventListener("change", ev => { if(capAsi){ capAsi.rol = ev.target.value; capAsiPintar(); } });
+document.getElementById("asiTodos").addEventListener("click", () => { if(!capAsi) return; capAsiPersonas().forEach(p => { capAsi.rows[p.id] = {e:"P"}; }); capAsiPintar(); });
+document.getElementById("asiResto").addEventListener("click", () => { if(!capAsi) return; capAsiPersonas().forEach(p => { if(!capAsi.rows[p.id]) capAsi.rows[p.id] = {e:"A"}; }); capAsiPintar(); });
+document.getElementById("asiLimpiar").addEventListener("click", () => { if(!capAsi) return; capAsiPersonas().forEach(p => { delete capAsi.rows[p.id]; }); capAsiPintar(); });
+document.getElementById("asiCancel").addEventListener("click", () => { document.getElementById("capAsiOverlay").style.display = "none"; capAsi = null; });
+document.getElementById("asiSave").addEventListener("click", capGuardarAsi);
+document.getElementById("jCancel").addEventListener("click", () => { document.getElementById("capJorOverlay").style.display = "none"; });
+document.getElementById("jSave").addEventListener("click", capGuardarJor);
+document.getElementById("jProg").addEventListener("change", ev => capLlenarUnidades(ev.target.value, ""));
+
+/* ---------- guardar evaluación ---------- */
+function capGuardarEval(){
+  const uid = capUI.evUni, d = capDraft[uid] || {};
+  const pids = Object.keys(d); if(!pids.length){ capToast("No hay cambios para guardar."); return; }
+  const upd = {}, quien = currentUser ? (currentUser.email || "") : "";
+  pids.forEach(pid => {
+    const prev = (capData.eva[pid] || {})[uid] || {};
+    const pick = k => (d[pid][k] !== undefined) ? d[pid][k] : prev[k];
+    const ap = +pick("ap") >= 1 ? +pick("ap") : 0, at = +pick("at") >= 1 ? +pick("at") : 0, c = String(pick("c") || "").trim().slice(0, 200);
+    if(!ap && !at && !c){ upd["eva/" + pid + "/" + uid] = null; return; }
+    const o = {f:hoyISO(), por:quien}; if(ap) o.ap = ap; if(at) o.at = at; if(c) o.c = c;
+    upd["eva/" + pid + "/" + uid] = o;
+  });
+  capEscribir(upd, "Evaluación guardada").then(ok => { if(ok){ delete capDraft[uid]; renderCap(true); } });
+}
+function capDirtyTxt(){
+  const n = Object.keys(capDraft[capUI.evUni] || {}).length, el = document.getElementById("evDirty");
+  if(el) el.textContent = n ? n + " persona" + (n !== 1 ? "s" : "") + " con cambios sin guardar" : "Sin cambios pendientes";
+}
+
+/* ---------- datos de ejemplo ---------- */
+function capCargarEjemplo(){
+  if(!capEdita()) return;
+  if(!confirm("Se van a cargar 12 personas, jornadas y notas de EJEMPLO (nombres «Ejemplo 01…»). Después se borran con «Borrar ejemplo». ¿Continuar?")) return;
+  const upd = {}, uni = {};
+  CAP_PROGS.forEach(pk => {
+    const ex = Object.entries(capData.uni[pk] || {}).map(([id,u]) => ({id:id, o:Number(u && u.o) || 0})).sort((a,b) => a.o - b.o).map(x => x.id);
+    if(ex.length) uni[pk] = ex; else { const s = capSembrar(pk); Object.assign(upd, s.upd); uni[pk] = s.ids; }
+  });
+  const pad = n => String(n).padStart(2, "0"), hoy = hoyISO(), dow = new Date(+hoy.slice(0,4), +hoy.slice(5,7) - 1, +hoy.slice(8,10)).getDay();
+  const lunesAct = sumarDias(hoy, -((dow + 6) % 7)), lunesPas = sumarDias(lunesAct, -7), lunesAnt = sumarDias(lunesAct, -14);
+  const quien = currentUser ? (currentUser.email || "") : "";
+  const pids = [];
+  for(let i = 1; i <= 12; i++){ const id = "ej_p" + pad(i); pids.push(id); upd["part/" + id] = {n:"Ejemplo " + pad(i), rol:i <= 4 ? "Coordinador" : "Operador", act:true}; }
+  const jorn = [];
+  for(let d = 0; d < 5; d++) jorn.push({id:"ej_j_s" + (d+1), prog:"scada", fecha:sumarDias(lunesPas, d), ui:d});
+  for(let d = 0; d < 4; d++) jorn.push({id:"ej_j_g" + (d+1), prog:"gestor", fecha:sumarDias(lunesAnt, d), ui:d});
+  jorn.forEach(j => {
+    const uid = (uni[j.prog] || [])[j.ui] || "";
+    upd["jor/" + j.id] = {prog:j.prog, fecha:j.fecha, h:2, uid:uid, grupo:"Grupo 1", tema:"", obs:"", por:quien};
+    pids.forEach((pid, k) => {
+      let r = capHash(pid + j.id) % 100; if(k === 2 || k === 8) r += 28;
+      const e = r < 70 ? "P" : (r < 80 ? "R" : (r < 90 ? "J" : "A"));
+      upd["asi/" + j.id + "/" + pid] = e === "R" ? {e:e, h:1} : {e:e};
+    });
+    if(uid) pids.forEach(pid => {
+      if(capHash(uid + pid) % 7 === 0) return;
+      upd["eva/" + pid + "/" + uid] = {ap:[2,3,3,4,3,2,4,3][capHash(pid + uid) % 8], at:[3,3,4,2,3,4,3,2][capHash(uid + pid) % 8], f:hoy, por:quien};
+    });
+  });
+  capEscribir(upd, "Ejemplo cargado").then(ok => { if(ok){ capSub = "tablero"; renderCap(true); } });
+}
+function capBorrarEjemplo(){
+  if(!capEdita()) return;
+  if(!confirm("¿Borrar todas las personas, jornadas y notas de ejemplo? Los datos reales no se tocan.")) return;
+  const upd = {}, ej = k => k.indexOf("ej_") === 0;
+  Object.keys(capData.part).filter(ej).forEach(k => { upd["part/" + k] = null; });
+  Object.keys(capData.jor).filter(ej).forEach(k => { upd["jor/" + k] = null; });
+  Object.keys(capData.eva).filter(ej).forEach(k => { upd["eva/" + k] = null; });
+  Object.keys(capData.asi).forEach(jid => {
+    if(ej(jid)) upd["asi/" + jid] = null;
+    else Object.keys(capData.asi[jid] || {}).filter(ej).forEach(pid => { upd["asi/" + jid + "/" + pid] = null; });
+  });
+  capEscribir(upd, "Ejemplo borrado");
+}
+
+/* ---------- eventos de la pestaña ---------- */
+(function(){
+  const vista = document.getElementById("viewCap");
+  vista.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-act]"); if(!b || b.disabled) return;
+    const act = b.getAttribute("data-act"), id = b.getAttribute("data-id"), pid = b.getAttribute("data-p"), pk = b.getAttribute("data-prog"), v = b.getAttribute("data-v");
+    const ed = capEdita();
+    if(act === "sub"){ capSub = v; renderCap(true); window.scrollTo(0, 0); }
+    else if(act === "ir-config"){ capSub = "config"; renderCap(true); }
+    else if(act === "print"){ window.print(); }
+    else if(!ed && act !== "sub"){ return; }
+    else if(act === "jor-new") capAbrirJor("");
+    else if(act === "jor-edit") capAbrirJor(id);
+    else if(act === "jor-del") capBorrarJor(id);
+    else if(act === "asi") capAbrirAsi(id);
+    else if(act === "part-add") capAgregarPersonas();
+    else if(act === "part-baja"){ const p = capData.part[id]; if(p){ const u = {}; u["part/" + id + "/act"] = (p.act === false); capEscribir(u); } }
+    else if(act === "part-del") capBorrarPersona(id);
+    else if(act === "uni-seed"){ const s = capSembrar(pk); capEscribir(s.upd, "Unidades cargadas"); }
+    else if(act === "uni-add"){
+      const t = (capUI.uniNuevo[pk] || "").trim(); if(!t){ capToast("Escribí el nombre de la unidad.", true); return; }
+      const n = Object.keys(capData.uni[pk] || {}).length, u = {}; u["uni/" + pk + "/" + db.ref(NODO_CAP + "/uni/" + pk).push().key] = {n:t.slice(0, 140), o:n + 1};
+      capEscribir(u, "Unidad agregada").then(ok => { if(ok){ capUI.uniNuevo[pk] = ""; renderCap(true); } });
+    }
+    else if(act === "uni-up") capReordenar(pk, id, -1);
+    else if(act === "uni-down") capReordenar(pk, id, 1);
+    else if(act === "uni-del") capBorrarUnidad(pk, id);
+    else if(act === "ej-load") capCargarEjemplo();
+    else if(act === "ej-del") capBorrarEjemplo();
+    else if(act === "eva-ap" || act === "eva-at"){
+      const campo = act === "eva-ap" ? "ap" : "at", n = Number(v), uid = capUI.evUni;
+      const actual = capEvalVal(uid, pid)[campo];
+      (capDraft[uid] = capDraft[uid] || {}); (capDraft[uid][pid] = capDraft[uid][pid] || {});
+      capDraft[uid][pid][campo] = (actual === n) ? 0 : n;
+      const nuevo = capDraft[uid][pid][campo];
+      b.parentNode.querySelectorAll("button").forEach(x => x.classList.toggle("on", Number(x.getAttribute("data-v")) === nuevo));
+      capDirtyTxt();
+    }
+    else if(act === "eva-save") capGuardarEval();
+    else if(act === "eva-reset"){ delete capDraft[capUI.evUni]; renderCap(true); }
+  });
+  vista.addEventListener("change", ev => {
+    const t = ev.target, ch = t.getAttribute && t.getAttribute("data-ch"); if(!ch) return;
+    const id = t.getAttribute("data-id"), pk = t.getAttribute("data-prog");
+    if(ch === "f-prog") capFil.prog = t.value;
+    else if(ch === "f-rol") capFil.rol = t.value;
+    else if(ch === "f-grupo") capFil.grupo = t.value;
+    else if(ch === "f-desde") capFil.desde = t.value;
+    else if(ch === "f-hasta") capFil.hasta = t.value;
+    else if(ch === "radar-sel") capUI.radarSel = t.value;
+    else if(ch === "radar-cmp") capUI.radarCmp = t.checked;
+    else if(ch === "ev-prog"){ capUI.evProg = t.value; capUI.evUni = ""; }
+    else if(ch === "ev-uni") capUI.evUni = t.value;
+    else if(ch === "pegado-rol"){ capUI.pegadoRol = t.value; return; }
+    else if(!capEdita()) return;
+    else if(ch === "part-rol"){ const u = {}; u["part/" + id + "/rol"] = t.value; capEscribir(u, "Rol actualizado"); return; }
+    else if(ch === "uni-n"){ const n = t.value.trim().slice(0, 140); if(!n){ renderCap(true); return; } const u = {}; u["uni/" + pk + "/" + id + "/n"] = n; capEscribir(u, "Unidad actualizada"); return; }
+    else if(ch === "plan"){ const x = Number(t.value), u = {}; u["cfg/" + pk + "/plan"] = x > 0 ? x : null; capEscribir(u, "Horas planificadas actualizadas"); return; }
+    renderCap(true);
+  });
+  vista.addEventListener("input", ev => {
+    const t = ev.target, k = t.getAttribute && t.getAttribute("data-in"); if(!k) return;
+    if(k === "pegado") capUI.pegado = t.value;
+    else if(k === "uni-nueva") capUI.uniNuevo[t.getAttribute("data-prog")] = t.value;
+    else if(k === "ev-busca"){
+      capUI.evBusca = t.value;
+      const q = normNombre(t.value);
+      vista.querySelectorAll("tr[data-pid]").forEach(tr => { const nom = tr.firstElementChild ? tr.firstElementChild.textContent : ""; tr.style.display = (!q || normNombre(nom).indexOf(q) >= 0) ? "" : "none"; });
+    }
+    else if(k === "eva-c"){
+      const uid = capUI.evUni, pid = t.getAttribute("data-p");
+      (capDraft[uid] = capDraft[uid] || {}); (capDraft[uid][pid] = capDraft[uid][pid] || {}); capDraft[uid][pid].c = t.value; capDirtyTxt();
+    }
+  });
+})();
+
+/* ---------- tooltip (mouse y toque) ---------- */
+(function(){
+  const tip = document.getElementById("capTip");
+  const pos = (x, y) => {
+    const w = tip.offsetWidth, h = tip.offsetHeight; let lx = x + 14, ly = y + 14;
+    if(lx + w > window.innerWidth - 8) lx = x - w - 14;
+    if(ly + h > window.innerHeight - 8) ly = y - h - 14;
+    tip.style.left = Math.max(4, lx) + "px"; tip.style.top = Math.max(4, ly) + "px";
+  };
+  document.addEventListener("mouseover", ev => {
+    const el = ev.target.closest ? ev.target.closest("[data-tip]") : null;
+    if(el){ tip.textContent = el.getAttribute("data-tip"); tip.style.display = "block"; pos(ev.clientX, ev.clientY); }
+  });
+  document.addEventListener("mousemove", ev => { if(tip.style.display === "block") pos(ev.clientX, ev.clientY); });
+  document.addEventListener("mouseout", ev => { const el = ev.target.closest ? ev.target.closest("[data-tip]") : null; if(el) tip.style.display = "none"; });
+})();
+
 </script>
 </body>
 </html>
