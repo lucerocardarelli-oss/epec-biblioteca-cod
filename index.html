@@ -2980,7 +2980,7 @@ function capRegistroHtml(C){
   const pk = capUI.regProg, ed = capEdita(), us = C.unis[pk], J = C.jors, uid = capUI.regUni, uni = C.uniIdx[uid];
   const optU = sel => `<option value="">— Sin unidad —</option>` + us.map(u => `<option value="${esc(u.id)}"${u.id === sel ? " selected" : ""}>${u.k} · ${esc(u.n)}</option>`).join("");
   let h = `<div class="cap-print-h"><h2>Biblioteca CCOD · Capacitación: registro de asistencia y evaluación</h2><span>${esc(CAP_PROG[pk].n)} · ${esc(capFiltroTxt())} · emitido el ${fmtFecha(hoyISO())}</span></div>`;
-  h += `<div class="rg-bar no-print"><div class="rg-prog">${CAP_PROGS.map(k => `<button type="button" class="cap-pill${k === pk ? " active" : ""}" data-rg-act="prog" data-v="${k}">${esc(CAP_PROG[k].n)}</button>`).join("")}</div>`;
+  h += `<div class="rg-bar no-print"><div class="rg-prog">${CAP_PROGS.map(k => `<button type="button" class="cap-pill${k === pk ? " active" : ""}" data-rg-act="prog" data-v="${k}">${esc(CAP_PROG[k].n)}</button>`).join("")}<button type="button" class="cap-btn fill" data-rg-act="rep" style="margin-left:auto;"><i class="ti ti-chart-dots"></i> Reporte interactivo</button></div>`;
   if(ed){
     h += `<div class="rg-add"><input type="text" data-rg-in="nombre" maxlength="80" placeholder="Nombre del participante" value="${esc(capReg.nombre)}">
       <select data-rg-in="rol">${CAP_ROLES.map(r => `<option${r === capReg.rol ? " selected" : ""}>${r}</option>`).join("")}</select>
@@ -3085,6 +3085,7 @@ function capRegistroHtml(C){
       const u = {}; u["part/" + db.ref(NODO_CAP + "/part").push().key] = {n:nom, rol:capReg.rol, act:true, f:hoyISO()};
       capEscribir(u, "Participante agregado").then(ok => { if(ok){ capReg.nombre = ""; renderCap(true); } });
     }
+    else if(act === "rep"){ capAbrirReporte(); }
     else if(act === "pegar"){ document.getElementById("pgTxt").value = ""; document.getElementById("pgRol").value = capReg.rol; document.getElementById("capPegarOverlay").style.display = "flex"; }
     else if(act === "addCl"){
       const fecha = capReg.fecha || hoyISO(); if(!/^\d{4}-\d{2}-\d{2}$/.test(fecha)){ capToast("Indicá la fecha de la clase.", true); return; }
@@ -3141,6 +3142,306 @@ function capRegistroHtml(C){
     document.getElementById("capJorOverlay").style.display = "none"; capAbrirAsi(id);
   });
 })();
+
+/* ======================= REPORTE INTERACTIVO ======================= */
+/* El motor (capRepEngine) no usa nada de la app: recibe un "snapshot" D y dibuja todo con SVG.
+   Por eso mismo se puede guardar como HTML autónomo sin perder interactividad. */
+const CAP_REP_CSS = `
+.rp{--bg:#F4F7F6;--card:#fff;--ink:#155748;--tx:#1F2937;--sf:#6B7280;--bd:#E1E8E6;--g:#218570;--gl:#E8F4F1;--ok:#218570;--mid:#D9A21B;--bad:#C02133;--hd:#155748;--hdt:#fff;--gr:#E1E8E6;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);font-size:14px;line-height:1.4;}
+.rp.dark{--bg:#0B1A16;--card:#0F2620;--ink:#8FE3BB;--tx:#E4EFEB;--sf:#9DB5AD;--bd:#1E4F43;--g:#3DBF9E;--gl:#12332B;--ok:#3DBF9E;--mid:#E8B93E;--bad:#FF7B88;--hd:#0A3A2F;--hdt:#CFF3E5;--gr:#1E4F43;}
+.rp *{box-sizing:border-box;}
+.rp .rp-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px;}
+.rp select,.rp .b{padding:7px 10px;border:1.5px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font:inherit;font-size:13px;}
+.rp .b{cursor:pointer;font-weight:700;color:var(--g);border-color:var(--g);}
+.rp .b.fill{background:var(--g);color:#fff;} .rp .b.on{background:var(--g);color:#fff;} .rp .b.red.on{background:var(--bad);border-color:var(--bad);color:#fff;} .rp .b.red{color:var(--bad);border-color:var(--bad);}
+.rp .sp{flex:1;}
+.rp .help{background:var(--gl);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;font-size:12.5px;margin:0 0 12px;}
+.rp .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px;}
+.rp .kpi{background:var(--card);border:1px solid var(--bd);border-top:4px solid var(--g);border-radius:12px;padding:12px 14px;}
+.rp .kpi b{display:block;font-size:26px;color:var(--ink);line-height:1.1;} .rp .kpi span{display:block;font-weight:700;font-size:12.5px;margin-top:3px;} .rp .kpi i{display:block;font-style:normal;font-size:11px;color:var(--sf);margin-top:2px;}
+.rp .kpi.ok{border-top-color:var(--ok);} .rp .kpi.mid{border-top-color:var(--mid);} .rp .kpi.bad{border-top-color:var(--bad);}
+.rp .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin-bottom:14px;}
+.rp .card h3{margin:0 0 6px;font-size:16px;color:var(--ink);}
+.rp .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;}
+.rp .grid2 .card{margin-bottom:0;}
+.rp svg{display:block;width:100%;height:auto;overflow:visible;} .rp svg text{fill:var(--sf);font-size:11px;font-family:inherit;}
+.rp .tbl{overflow:auto;border:1px solid var(--bd);border-radius:10px;max-height:460px;}
+.rp table{border-collapse:separate;border-spacing:2px;font-size:12px;} .rp th{background:var(--hd);color:var(--hdt);padding:5px 7px;font-size:11px;position:sticky;top:0;white-space:nowrap;z-index:1;}
+.rp td{padding:4px 7px;text-align:center;} .rp td.l{text-align:left;font-weight:700;white-space:nowrap;} .rp td.h{border-radius:6px;font-weight:700;min-width:46px;height:32px;cursor:pointer;}
+.rp .det{margin-top:10px;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;font-size:12.5px;}
+.rp .det b.t{color:var(--ink);} .rp .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;} .rp .chip{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:2px 9px;font-size:12px;}
+.rp .leg{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;margin-top:8px;align-items:center;color:var(--sf);} .rp .leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:4px;}
+.rp ul{margin:6px 0 0;padding-left:18px;max-height:230px;overflow:auto;} .rp li{margin:2px 0;}
+.rp .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;font-size:13px;}
+.rp [data-t],.rp .clk{cursor:pointer;} .rp .dim{opacity:.35;}
+.rp-tip{position:fixed;z-index:99999;background:#0B1210;color:#E6EFEC;border:1px solid #2A4A3D;border-radius:8px;padding:6px 9px;font:12px/1.35 system-ui,sans-serif;pointer-events:none;max-width:280px;white-space:pre-line;display:none;box-shadow:0 4px 14px rgba(0,0,0,.35);}
+`;
+
+function capRepEngine(root, D, opt){
+  opt = opt || {};
+  const ROLES = D.roles, PROGS = Object.keys(D.progs);
+  const S = {prog:"todos", rol:"todos", met:"pct", tend:true, foco:null, celda:null, nota:null};
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const n1 = (x, d) => x == null ? "–" : x.toFixed(d == null ? 1 : d).replace(".", ",");
+  const pc = x => x == null ? "–" : Math.round(x) + "%";
+  const avg = a => { a = a.filter(x => x != null && !isNaN(x)); return a.length ? a.reduce((s,x) => s + x, 0) / a.length : null; };
+  const fF = iso => { const m = /^\d{4}-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? m[2] + "/" + m[1] : (iso || ""); };
+  const DIAS = ["dom","lun","mar","mié","jue","vie","sáb"];
+  const fFL = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); if(!m) return iso || ""; const d = new Date(+m[1], +m[2]-1, +m[3]); return DIAS[d.getDay()] + " " + m[3] + "/" + m[2] + "/" + m[1]; };
+  const heat = v => v == null ? {bg:"var(--gr)", fg:"var(--sf)"} : (v >= 80 ? {bg:"#218570", fg:"#fff"} : (v >= 60 ? {bg:"#D9A21B", fg:"#2b2100"} : {bg:"#C02133", fg:"#fff"}));
+  const numOf = x => { if(x == null || x === "") return null; const v = Number(String(x).replace(",", ".")); return isNaN(v) ? null : v; };
+  const notaEf = r => { if(!r) return null; const rc = numOf(r.nr); return rc != null ? rc : numOf(r.n); };
+
+  /* ---------- cálculo según el filtro ---------- */
+  function calc(){
+    const progs = S.prog === "todos" ? PROGS : [S.prog];
+    const people = D.parts.filter(p => S.rol === "todos" || p.rol === S.rol);
+    const jors = D.jors.filter(j => progs.indexOf(j.prog) >= 0).sort((a,b) => a.fecha.localeCompare(b.fecha) || a.id.localeCompare(b.id));
+    const nPlan = progs.reduce((s,k) => s + D.progs[k].units.length, 0);
+    const hTot = jors.reduce((s,j) => s + j.h, 0);
+    const eff = (j, r) => r.e === "P" ? j.h : (r.e === "R" ? Math.min(j.h, Math.max(0, Number(r.h) || 0)) : 0);
+    people.forEach(p => {
+      p.nAs = 0; p.hAs = 0; p.nj = 0; p.cnt = {P:0,R:0,J:0,A:0};
+      jors.forEach(j => { const r = j.att[p.id]; if(!r) return; p.nj++; p.cnt[r.e]++; if(r.e === "P" || r.e === "R") p.nAs++; p.hAs += eff(j, r); });
+      p.plan = nPlan || p.nj;
+      p.pct = p.nj ? Math.min(100, p.nAs / p.plan * 100) : null;
+      p.cond = []; const notas = [];
+      progs.forEach(k => {
+        const ns = D.progs[k].units.map(u => notaEf((D.eva[p.id] || {})[u.id]));
+        const nota = avg(ns); if(nota != null) notas.push(nota);
+        const man = (D.con[k] || {})[p.id];
+        const c = man || (nota == null ? "" : (nota >= D.notaOk ? "APROBADO" : "NO APROBADO"));
+        if(c) p.cond.push(c);
+      });
+      p.nota = avg(notas);
+    });
+    return {progs:progs, people:people, jors:jors, nPlan:nPlan, hTot:hTot, eff:eff};
+  }
+  function resumen(people, jors, nPlan, hTot, eff){
+    const R = {n:people.length, clases:new Set(jors.map(j => j.fecha)).size, nPlan:nPlan};
+    const as = people.reduce((s,p) => s + p.nAs, 0), pl = people.reduce((s,p) => s + (p.nj ? p.plan : 0), 0);
+    R.asist = pl ? as / pl * 100 : null; R.as = as; R.pl = pl;
+    R.ha = people.reduce((s,p) => s + p.hAs, 0); R.hp = people.length * hTot; R.cumpl = R.hp ? R.ha / R.hp * 100 : null;
+    const cs = []; people.forEach(p => p.cond.forEach(c => cs.push(c)));
+    R.ap = cs.filter(c => c === "APROBADO").length; R.na = cs.filter(c => c === "NO APROBADO").length; R.mid = cs.filter(c => c === "ASISTIÓ-NO APROBÓ").length;
+    R.aprob = cs.length ? R.ap / cs.length * 100 : null; R.nres = cs.length;
+    R.prom = avg(people.map(p => p.nota));
+    return R;
+  }
+  function trend(C){
+    const fechas = Array.from(new Set(C.jors.map(j => j.fecha))).sort();
+    const vals = fechas.map(f => {
+      const js = C.jors.filter(j => j.fecha === f); let P = 0, A = 0, M = 0;
+      js.forEach(j => C.people.forEach(p => { const r = j.att[p.id]; if(!r) return; M++; if(r.e === "P" || r.e === "R") P++; else A++; }));
+      if(S.met === "cls") return js.length;
+      if(!M) return null;
+      return S.met === "pct" ? P / M * 100 : (S.met === "pres" ? P : A);
+    });
+    const ma = vals.map((v,i) => { if(v == null) return null; const w = []; for(let k = Math.max(0, i - 2); k <= i; k++) if(vals[k] != null) w.push(vals[k]); return w.reduce((s,x) => s + x, 0) / w.length; });
+    const pts = vals.map((v,i) => v == null ? null : [i,v]).filter(Boolean); let sl = null, b = 0;
+    if(pts.length >= 2){ const n = pts.length, sx = pts.reduce((s,p) => s + p[0], 0), sy = pts.reduce((s,p) => s + p[1], 0), sxy = pts.reduce((s,p) => s + p[0]*p[1], 0), sxx = pts.reduce((s,p) => s + p[0]*p[0], 0), den = n*sxx - sx*sx; sl = den ? (n*sxy - sx*sy) / den : 0; b = (sy - sl*sx) / n; }
+    return {fechas:fechas, vals:vals, ma:ma, sl:sl, tr:vals.map((v,i) => sl == null ? null : sl*i + b)};
+  }
+
+  /* ---------- gráficos SVG ---------- */
+  function lineChart(T){
+    const W = 760, H = 300, L = 44, R = 14, Tp = 14, B = 44, n = T.fechas.length;
+    const pctM = S.met === "pct";
+    const all = T.vals.concat(T.ma, T.tr).filter(v => v != null);
+    let mx = pctM ? 100 : Math.max(1, Math.ceil(Math.max.apply(null, all.concat([1])) * 1.1)), mn = 0;
+    const x = i => n <= 1 ? (L + W - R) / 2 : L + (W - L - R) * i / (n - 1), y = v => Tp + (H - Tp - B) * (1 - (v - mn) / (mx - mn));
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tendencia de la asistencia">`;
+    const steps = pctM ? [0,20,40,60,80,100] : [0,1,2,3,4].map(k => Math.round(mx * k / 4));
+    steps.forEach(v => { s += `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--gr)" stroke-dasharray="3 4"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}${pctM ? "%" : ""}</text>`; });
+    const path = (arr, cls, w, dash) => { let d = "", on = false; arr.forEach((v,i) => { if(v == null){ on = false; return; } d += (on ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1); on = true; }); return d ? `<path d="${d}" fill="none" stroke="${cls}" stroke-width="${w}" ${dash ? `stroke-dasharray="${dash}"` : ""} stroke-linejoin="round" stroke-linecap="round"/>` : ""; };
+    const colA = "var(--sf)", colM = "var(--g)", colT = "var(--bad)";
+    s += path(T.vals, colA, 1.6) + path(T.ma, colM, 3.4) + (S.tend ? path(T.tr, colT, 2, "6 5") : "");
+    T.vals.forEach((v,i) => { if(v == null) return; const tip = fFL(T.fechas[i]) + "\n" + (S.met === "pct" ? pc(v) + " de asistencia" : (S.met === "cls" ? v + " clase(s)" : v + (S.met === "pres" ? " presentes" : " ausentes"))); s += `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="5" fill="var(--card)" stroke="${colA}" stroke-width="2" data-t="${esc(tip)}"/>`; });
+    const every = Math.ceil(n / 12);
+    T.fechas.forEach((f,i) => { if(i % every) return; s += `<text x="${x(i).toFixed(1)}" y="${H-24}" text-anchor="middle">${fF(f)}</text>`; });
+    s += `</svg><div class="leg"><span><i style="background:${colA}"></i>Cada clase</span><span><i style="background:${colM}"></i>Promedio de las últimas 3 clases</span>${S.tend ? `<span><i style="background:${colT}"></i>Tendencia general</span>` : ""}</div>`;
+    return s;
+  }
+  function donut(cats){
+    const tot = cats.reduce((s,c) => s + c.n, 0); if(!tot) return `<div class="help">Todavía no hay resultados cargados.</div>`;
+    const cx = 110, cy = 110, r = 80, rw = 34; let a0 = -Math.PI/2, s = `<svg viewBox="0 0 220 220" style="max-width:260px;margin:auto">`;
+    cats.forEach((c,i) => { if(!c.n) return; const a1 = a0 + c.n / tot * Math.PI * 2 - 1e-4, big = (a1 - a0) > Math.PI ? 1 : 0;
+      const p = (rr, a) => (cx + rr * Math.cos(a)).toFixed(2) + " " + (cy + rr * Math.sin(a)).toFixed(2);
+      const full = c.n === tot;
+      const d = full ? `M ${cx} ${cy-r} A ${r} ${r} 0 1 1 ${cx-0.01} ${cy-r} L ${cx-0.01} ${cy-r+rw} A ${r-rw} ${r-rw} 0 1 0 ${cx} ${cy-r+rw} Z` : `M ${p(r,a0)} A ${r} ${r} 0 ${big} 1 ${p(r,a1)} L ${p(r-rw,a1)} A ${r-rw} ${r-rw} 0 ${big} 0 ${p(r-rw,a0)} Z`;
+      s += `<path d="${d}" fill="${c.col}" class="clk${S.foco && S.foco !== c.k ? " dim" : ""}" data-foco="${c.k}" data-t="${esc(c.l + ": " + c.n + " (" + Math.round(c.n / tot * 100) + "%)")}"/>`; a0 = a1 + 1e-4; });
+    return s + `<text x="${cx}" y="${cy+6}" text-anchor="middle" style="pointer-events:none;font-size:22px;font-weight:800;fill:var(--ink)">${tot}</text></svg><div class="leg" style="justify-content:center">${cats.map(c => `<span class="clk" data-foco="${c.k}"><i style="background:${c.col}"></i>${esc(c.l)} (${c.n})</span>`).join("")}</div>`;
+  }
+  function barsVert(buckets, colFn){
+    const W = 420, H = 230, L = 30, B = 34, Tp = 10, mx = Math.max(1, Math.max.apply(null, buckets.map(b => b.n)));
+    const bw = (W - L - 8) / buckets.length;
+    let s = `<svg viewBox="0 0 ${W} ${H}">`;
+    for(let k = 0; k <= 4; k++){ const v = Math.round(mx * k / 4), yy = Tp + (H - Tp - B) * (1 - k / 4); s += `<line x1="${L}" x2="${W-4}" y1="${yy}" y2="${yy}" stroke="var(--gr)" stroke-dasharray="3 4"/><text x="${L-5}" y="${yy+4}" text-anchor="end">${v}</text>`; }
+    buckets.forEach((b,i) => { const h = (H - Tp - B) * b.n / mx, xx = L + i * bw + 3;
+      s += `<rect x="${xx.toFixed(1)}" y="${(H-B-h).toFixed(1)}" width="${(bw-6).toFixed(1)}" height="${Math.max(h,0).toFixed(1)}" rx="3" fill="${colFn(b)}" class="clk${S.nota != null && S.nota !== i ? " dim" : ""}" data-nota="${i}" data-t="${esc(b.l + ": " + b.n + " persona(s)")}"/><text x="${(xx+(bw-6)/2).toFixed(1)}" y="${H-B+14}" text-anchor="middle">${b.l}</text>`; });
+    return s + `</svg>`;
+  }
+  function barsH(rows, maxv, fmt){
+    const bh = 18, gap = 8, L = 190, W = 760, H = rows.length * (bh * 3 + gap + 6) + 10; let s = `<svg viewBox="0 0 ${W} ${H}">`, yy = 4;
+    const cols = ["var(--g)", "#2A8FBF", "var(--mid)"];
+    rows.forEach(r => { s += `<text x="${L-8}" y="${yy + bh * 1.6}" text-anchor="end" style="font-weight:700;fill:var(--tx)">${esc(r.l)}</text>`;
+      r.v.forEach((v,k) => { const w = v == null ? 0 : (W - L - 50) * v / maxv; s += `<rect x="${L}" y="${yy}" width="${Math.max(w,1).toFixed(1)}" height="${bh-3}" rx="3" fill="${cols[k]}" data-t="${esc(r.l + "\n" + r.n[k] + ": " + fmt(v))}"/><text x="${L + w + 5}" y="${yy + bh - 6}">${fmt(v)}</text>`; yy += bh; });
+      yy += gap + 6; });
+    return s + `</svg><div class="leg"><span><i style="background:${cols[0]}"></i>Asistencia</span><span><i style="background:${cols[1]}"></i>Horas cumplidas</span><span><i style="background:${cols[2]}"></i>Aprobación</span></div>`;
+  }
+
+  /* ---------- pantalla ---------- */
+  function render(){
+    const C = calc(), R = resumen(C.people, C.jors, C.nPlan, C.hTot, C.eff), T = trend(C);
+    const kp = (v, l, sub, cls) => `<div class="kpi ${cls || ""}"><b>${v}</b><span>${l}</span><i>${sub}</i></div>`;
+    const sem = v => v == null ? "" : (v >= 80 ? "ok" : (v >= 60 ? "mid" : "bad"));
+    const progSel = `<select data-s="prog"><option value="todos">Ambos programas</option>${PROGS.map(k => `<option value="${k}"${S.prog === k ? " selected" : ""}>${esc(D.progs[k].n)}</option>`).join("")}</select>`;
+    const rolSel = `<select data-s="rol"><option value="todos">Todos los roles</option>${ROLES.map(r => `<option${S.rol === r ? " selected" : ""} value="${esc(r)}">${esc(D.rolesPl[r] || r)}</option>`).join("")}</select>`;
+    let h = `<div class="rp-top">${progSel}${rolSel}<span class="sp"></span>${opt.exportado ? "" : `<button class="b fill" data-a="export" type="button">💾 Guardar reporte como HTML</button>`}<button class="b" data-a="tema" type="button">🌓 Tema</button></div>`;
+    if(!C.people.length || !C.jors.length){
+      root.innerHTML = h + `<div class="help">Todavía no hay participantes o clases cargadas para esta selección.</div>`; return;
+    }
+    h += `<div class="help">Este reporte resume <b>quién vino a las clases</b> (asistencia) y <b>cómo le fue a cada persona</b> (evaluación). Pasá el mouse o el dedo por los gráficos para ver el detalle, y tocá un color, una casilla o una barra para ver <b>quiénes son</b>.</div>`;
+    h += `<div class="kpis">
+      ${kp(R.n, "Personas inscriptas", "Cantidad de participantes en esta selección")}
+      ${kp(R.clases, "Clases dictadas", "De " + C.nPlan + " unidades del programa")}
+      ${kp(pc(R.asist), "Asistencia", "Presentes sobre unidades del programa (" + R.as + " de " + R.pl + ")", sem(R.asist))}
+      ${kp(pc(R.aprob), "Aprobación", "Aprobados sobre quienes ya tienen resultado (" + R.ap + " de " + R.nres + ")", sem(R.aprob))}
+      ${kp(n1(R.prom), "Nota promedio", "Promedio de la nota final (de 0 a 10)")}
+      ${kp(pc(R.cumpl), "Horas cumplidas", n1(R.ha, 0) + " h asistidas de " + n1(R.hp, 0) + " programadas", sem(R.cumpl))}</div>`;
+    // tendencia
+    const mdesc = {pct:"el porcentaje de asistencia", pres:"la cantidad de personas presentes", aus:"la cantidad de personas ausentes", cls:"la cantidad de clases dictadas"}[S.met];
+    let txt = "Hacen falta al menos dos fechas con asistencia cargada para calcular la tendencia.";
+    if(T.sl != null){ const a = Math.abs(T.sl), u = S.met === "pct" ? " puntos porcentuales" : (S.met === "cls" ? " clases" : " personas"), buena = S.met === "aus" ? T.sl < 0 : T.sl > 0;
+      txt = a < (S.met === "pct" ? 0.5 : 0.1) ? "➡️ La tendencia general es <b>estable</b>: casi no cambia de una clase a otra." : `${buena ? "📈" : "📉"} La tendencia general ${T.sl > 0 ? "<b>sube</b>" : "<b>baja</b>"} en promedio ${n1(a)}${u} por clase ${buena ? "(buena señal)" : "(conviene prestar atención)"}.`; }
+    const mb = (k, l) => `<button type="button" class="b${S.met === k ? " on" : ""}" data-met="${k}">${l}</button>`;
+    h += `<div class="card"><h3>📈 Tendencia de la asistencia a lo largo de las clases</h3><div class="help"><b>¿Cómo leerlo?</b> Cada punto es una fecha de clase y muestra ${mdesc}. La <b>línea verde gruesa</b> es el promedio de las últimas 3 clases: suaviza los saltos y deja ver hacia dónde va. La <b>línea roja punteada</b> es la tendencia general: si apunta hacia arriba, mejora con el tiempo; si apunta hacia abajo, empeora.</div>
+      <div class="rp-top" style="margin-bottom:6px">${mb("pct","% Asistencia")}${mb("pres","Presentes")}${mb("aus","Ausentes")}${mb("cls","Clases")}<span class="sp"></span><button type="button" class="b red${S.tend ? " on" : ""}" data-a="tend">Línea de tendencia ${S.tend ? "✓" : ""}</button></div>
+      ${lineChart(T)}<div style="margin-top:8px">${txt}</div></div>`;
+    // mapa de calor rol x fecha
+    const fechas = T.fechas, rolesUsed = ROLES.filter(r => C.people.some(p => p.rol === r));
+    const cell = (rs, f) => { const js = C.jors.filter(j => j.fecha === f); let P = 0, M = 0; rs.forEach(p => js.forEach(j => { const r = j.att[p.id]; if(!r) return; M++; if(r.e === "P" || r.e === "R") P++; })); return M ? {pct:P / M * 100, P:P, M:M} : null; };
+    const rowsH = rolesUsed.map(r => ({l:D.rolesPl[r] || r, rol:r, ps:C.people.filter(p => p.rol === r)})); if(rolesUsed.length > 1) rowsH.push({l:"Total", rol:"*", ps:C.people});
+    let t1 = `<table><thead><tr><th style="left:0;text-align:left;position:sticky;z-index:2">Rol</th>${fechas.map(f => `<th>${fF(f)}</th>`).join("")}</tr></thead><tbody>`;
+    rowsH.forEach(r => { t1 += `<tr><td class="l">${esc(r.l)} (${r.ps.length})</td>`; fechas.forEach(f => { const c = cell(r.ps, f); if(!c){ t1 += `<td></td>`; return; } const k = heat(c.pct); const sel = S.celda && S.celda.rol === r.rol && S.celda.f === f;
+      t1 += `<td class="h" style="background:${k.bg};color:${k.fg};${sel ? "outline:3px solid var(--ink);" : ""}" data-cel="${esc(r.rol)}|${f}" data-t="${esc(r.l + " · " + fFL(f) + "\n" + Math.round(c.pct) + "% (" + c.P + " de " + c.M + " marcas)")}">${Math.round(c.pct)}%</td>`; }); t1 += `</tr>`; });
+    t1 += `</tbody></table>`;
+    let det = "";
+    if(S.celda){ const ps = S.celda.rol === "*" ? C.people : C.people.filter(p => p.rol === S.celda.rol), js = C.jors.filter(j => j.fecha === S.celda.f), g = {P:[], R:[], J:[], A:[], N:[]};
+      ps.forEach(p => { let e = "N"; js.forEach(j => { const r = j.att[p.id]; if(r) e = r.e; }); g[e].push(p.label); });
+      const chips = (a, t) => a.length ? `<div style="margin-top:6px"><b>${t} (${a.length})</b><div class="chips">${a.map(x => `<span class="chip">${esc(x)}</span>`).join("")}</div></div>` : "";
+      det = `<div class="det"><b class="t">${fFL(S.celda.f)}</b>${js.map(j => " · " + esc(j.tema || j.uniN || "") + (j.hor ? " (" + esc(j.hor) + ")" : "")).join("")}${chips(g.P, "✓ Presentes")}${chips(g.R, "Parciales / recuperaron")}${chips(g.J, "Justificadas")}${chips(g.A, "✕ Ausentes")}${chips(g.N, "Sin marcar")}</div>`; }
+    h += `<div class="card"><h3>🔥 Mapa de calor: asistencia por rol y por día de clase</h3><div class="help"><b>¿Cómo leerlo?</b> Cada fila es un rol y cada columna una fecha de clase. El número es el <b>porcentaje de personas presentes</b>. Verde = vino casi todo el grupo, amarillo = asistencia media, rojo = faltó mucha gente. Tocá una casilla para ver quiénes estuvieron y quiénes no.</div><div class="tbl">${t1}</div><div class="leg"><span>Poca asistencia</span>${[0,50,70,90].map(v => `<span><i style="background:${heat(v).bg}"></i></span>`).join("")}<span>Mucha asistencia</span></div>${det}</div>`;
+    // mapa de calor 2: indicadores por rol (y por programa)
+    const ind = [];
+    C.progs.forEach(k => rolesUsed.forEach(r => { const ps = C.people.filter(p => p.rol === r); if(!ps.length) return;
+      const js = C.jors.filter(j => j.prog === k), npl = D.progs[k].units.length, ht = js.reduce((s,j) => s + j.h, 0);
+      let as = 0, pl = 0, ha = 0, cs = [], notas = [];
+      ps.forEach(p => { let nA = 0, nJ = 0; js.forEach(j => { const x = j.att[p.id]; if(!x) return; nJ++; if(x.e === "P" || x.e === "R") nA++; ha += C.eff(j, x); }); if(nJ){ as += nA; pl += npl || nJ; }
+        const ns = D.progs[k].units.map(u => notaEf((D.eva[p.id] || {})[u.id])), nota = avg(ns); if(nota != null) notas.push(nota); const man = (D.con[k] || {})[p.id], c = man || (nota == null ? "" : (nota >= D.notaOk ? "APROBADO" : "NO APROBADO")); if(c) cs.push(c); });
+      ind.push({l:(C.progs.length > 1 ? D.progs[k].short + " · " : "") + (D.rolesPl[r] || r), n:ps.length, v:[pl ? as / pl * 100 : null, ps.length * ht ? ha / (ps.length * ht) * 100 : null, cs.length ? cs.filter(c => c === "APROBADO").length / cs.length * 100 : null, avg(notas)]}); }));
+    const hd = ["Asistencia", "Horas cumplidas", "Aprobación", "Nota promedio"];
+    let t2 = `<table style="width:100%"><thead><tr><th style="text-align:left">Grupo</th><th>Personas</th>${hd.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>`;
+    ind.forEach(r => { t2 += `<tr><td class="l">${esc(r.l)}</td><td>${r.n}</td>${r.v.map((v,i) => { const k = heat(i === 3 && v != null ? v * 10 : v); return `<td class="h" style="background:${k.bg};color:${k.fg};cursor:default">${v == null ? "–" : (i === 3 ? n1(v) : Math.round(v) + "%")}</td>`; }).join("")}</tr>`; });
+    h += `<div class="card"><h3>🌡️ Mapa de calor: cómo le va a cada grupo</h3><div class="help"><b>¿Cómo leerlo?</b> Compara los grupos en cuatro cosas a la vez: cuánta gente asistió, cuántas horas de clase cumplieron, qué porcentaje aprobó y la nota promedio. <b>Cuanto más verde, mejor</b>; cuanto más rojo, más atención necesita.</div><div class="tbl">${t2}</tbody></table></div></div>`;
+    // evaluación: donut + notas
+    const cats = [{k:"ap", l:"Aprobado", col:"#218570", n:R.ap}, {k:"na", l:"No aprobado", col:"#C02133", n:R.na}, {k:"mid", l:"Asistió, no aprobó", col:"#D9A21B", n:R.mid}];
+    const sinRes = C.people.filter(p => !p.cond.length); cats.push({k:"sr", l:"Sin resultado", col:"#8A9A94", n:sinRes.length});
+    let detC = "";
+    if(S.foco){ const nm = {ap:"APROBADO", na:"NO APROBADO", mid:"ASISTIÓ-NO APROBÓ"}[S.foco]; const ls = S.foco === "sr" ? sinRes.map(p => p.label) : C.people.filter(p => p.cond.indexOf(nm) >= 0).map(p => p.label + (p.nota != null ? " (" + n1(p.nota) + ")" : ""));
+      detC = `<div class="det"><b class="t">${esc(cats.find(c => c.k === S.foco).l)} · ${ls.length}</b><div class="chips">${ls.map(x => `<span class="chip">${esc(x)}</span>`).join("") || "Nadie"}</div></div>`; }
+    const bk = []; for(let i = 0; i < 10; i++) bk.push({l:i === 9 ? "9-10" : i + "-" + (i + 1), n:0, ps:[]});
+    C.people.forEach(p => { if(p.nota == null) return; const i = Math.min(9, Math.floor(p.nota)); bk[i].n++; bk[i].ps.push(p.label + " (" + n1(p.nota) + ")"); });
+    let detN = ""; if(S.nota != null){ detN = `<div class="det"><b class="t">Nota ${bk[S.nota].l} · ${bk[S.nota].n}</b><div class="chips">${bk[S.nota].ps.map(x => `<span class="chip">${esc(x)}</span>`).join("") || "Nadie"}</div></div>`; }
+    h += `<div class="grid2"><div class="card"><h3>🎓 Resultado de la evaluación</h3><div class="help"><b>¿Cómo leerlo?</b> Cada porción es un grupo de personas según su condición final. Tocá una porción para ver quiénes son.</div>${donut(cats)}${detC}</div>
+      <div class="card"><h3>📊 ¿Qué notas sacó la gente?</h3><div class="help"><b>¿Cómo leerlo?</b> Cada barra cuenta cuántas personas tienen su nota final en ese tramo (de 0 a 10). Verde: aprobado (desde ${D.notaOk}). Tocá una barra para ver quiénes son.</div>${barsVert(bk, b => (+b.l.split("-")[0] >= D.notaOk ? "#218570" : "#C02133"))}${detN}</div></div><div style="height:14px"></div>`;
+    // aptitud / actitud por unidad
+    const us = []; C.progs.forEach(k => D.progs[k].units.forEach(u => { const ap = [], at = []; C.people.forEach(p => { const e = (D.eva[p.id] || {})[u.id]; if(!e) return; if(+e.ap >= 1) ap.push(+e.ap); if(+e.at >= 1) at.push(+e.at); }); us.push({k:u.k, n:u.n, prog:k, ap:avg(ap), at:avg(at), nev:Math.max(ap.length, at.length)}); }));
+    if(us.some(u => u.ap != null || u.at != null)){
+      const W = 760, H = 260, L = 34, B = 44, Tp = 12, bw = (W - L - 6) / us.length; let s = `<svg viewBox="0 0 ${W} ${H}">`;
+      for(let v = 0; v <= 4; v++){ const yy = Tp + (H - Tp - B) * (1 - v / 4); s += `<line x1="${L}" x2="${W-6}" y1="${yy}" y2="${yy}" stroke="var(--gr)" stroke-dasharray="3 4"/><text x="${L-6}" y="${yy+4}" text-anchor="end">${v}</text>`; }
+      const yl = (H - Tp - B) * (1 - D.logro / 4) + Tp; s += `<line x1="${L}" x2="${W-6}" y1="${yl}" y2="${yl}" stroke="var(--ok)" stroke-width="1.4" stroke-dasharray="7 4"/><text x="${W-8}" y="${yl-4}" text-anchor="end" style="fill:var(--ok);font-weight:700">logrado (${D.logro})</text>`;
+      us.forEach((u,i) => { const x0 = L + i * bw + bw * .12, w = bw * .38;
+        [["ap", "var(--g)", "Aptitud"], ["at", "#2A8FBF", "Actitud"]].forEach((c,j) => { const v = u[c[0]]; if(v == null) return; const hh = (H - Tp - B) * v / 4; s += `<rect x="${(x0 + j * w).toFixed(1)}" y="${(H-B-hh).toFixed(1)}" width="${(w-2).toFixed(1)}" height="${hh.toFixed(1)}" rx="3" fill="${c[1]}" data-t="${esc(u.k + " · " + u.n + "\n" + c[2] + ": " + n1(v) + " (" + u.nev + " evaluados)")}"/>`; });
+        s += `<text x="${(L + i * bw + bw / 2).toFixed(1)}" y="${H-B+14}" text-anchor="middle" data-t="${esc(u.n)}">${esc(C.progs.length > 1 ? D.progs[u.prog].short.slice(0,2) + "·" + u.k : u.k)}</text>`; });
+      h += `<div class="card"><h3>🧭 Aptitud y actitud por unidad</h3><div class="help"><b>¿Cómo leerlo?</b> Para cada unidad, el promedio de aptitud (lo que la persona sabe y hace) y de actitud (participación y compromiso), en escala de 1 a ${D.max}. La línea punteada marca el nivel de logro. Pasá el mouse para ver el nombre de la unidad.</div>${s}</svg><div class="leg"><span><i style="background:var(--g)"></i>Aptitud</span><span><i style="background:#2A8FBF"></i>Actitud</span></div></div>`; }
+    // comparación por grupo
+    if(ind.length > 1){ const rows = ind.map(r => ({l:r.l, v:[r.v[0], r.v[1], r.v[2]], n:["Asistencia","Horas cumplidas","Aprobación"]}));
+      h += `<div class="card"><h3>🏭 Comparación entre grupos</h3><div class="help"><b>¿Cómo leerlo?</b> Cada grupo tiene tres barras: <b>asistencia</b>, <b>horas cumplidas</b> y <b>aprobación</b>. Pasá el mouse para ver el valor exacto.</div>${barsH(rows, 100, v => v == null ? "–" : Math.round(v) + "%")}</div>`; }
+    // atención
+    const bajo = C.people.filter(p => p.pct != null && p.pct < D.asistMin * 100).sort((a,b) => a.pct - b.pct), noAp = C.people.filter(p => p.cond.indexOf("NO APROBADO") >= 0);
+    const li = (p, t) => `<li>${esc(p.label)} <span style="color:var(--sf)">(${esc(D.rolesPl[p.rol] || p.rol)})</span> — ${t}</li>`;
+    h += `<div class="card"><h3>⚠️ Personas que conviene acompañar</h3><div class="help">Lista automática de quienes tienen <b>menos de ${Math.round(D.asistMin * 100)}% de asistencia</b> (sobre las unidades del programa) o no aprobaron. Sirve para saber a quién contactar o reforzar.</div><div class="cols"><div><b>Poca asistencia (${bajo.length})</b><ul>${bajo.map(p => li(p, Math.round(p.pct) + "% (" + p.nAs + " de " + p.plan + ")")).join("") || "<li style='list-style:none'>Nadie por debajo del mínimo 👏</li>"}</ul></div><div><b>No aprobados (${noAp.length})</b><ul>${noAp.map(p => li(p, "nota " + n1(p.nota))).join("") || "<li style='list-style:none'>Nadie 👏</li>"}</ul></div></div></div>`;
+    h += `<div style="font-size:11.5px;color:var(--sf);text-align:center">Biblioteca CCOD · EPEC S.A.U. · Reporte generado el ${esc(D.gen)}</div>`;
+    const sc = root.scrollTop; root.innerHTML = h; root.scrollTop = sc;
+  }
+
+  /* ---------- eventos ---------- */
+  let tip = document.querySelector(".rp-tip"); if(!tip){ tip = document.createElement("div"); tip.className = "rp-tip"; document.body.appendChild(tip); }
+  root.addEventListener("mousemove", e => { const t = e.target.closest && e.target.closest("[data-t]"); if(!t){ tip.style.display = "none"; return; } tip.textContent = t.getAttribute("data-t"); tip.style.display = "block"; const w = tip.offsetWidth; tip.style.left = Math.max(6, Math.min(window.innerWidth - w - 8, e.clientX + 12)) + "px"; tip.style.top = (e.clientY + 14) + "px"; });
+  root.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+  root.addEventListener("change", e => { const k = e.target.getAttribute("data-s"); if(!k) return; S[k] = e.target.value; S.foco = null; S.celda = null; S.nota = null; render(); });
+  root.addEventListener("click", e => {
+    const t = e.target.closest ? e.target : null; if(!t) return;
+    let el;
+    if((el = t.closest("[data-met]"))){ S.met = el.getAttribute("data-met"); render(); return; }
+    if((el = t.closest("[data-a]"))){ const a = el.getAttribute("data-a"); if(a === "tend"){ S.tend = !S.tend; render(); } else if(a === "tema"){ root.classList.toggle("dark"); if(opt.onTema) opt.onTema(root.classList.contains("dark")); } else if(a === "export" && opt.onExport){ opt.onExport(); } return; }
+    if((el = t.closest("[data-cel]"))){ const p = el.getAttribute("data-cel").split("|"); S.celda = (S.celda && S.celda.rol === p[0] && S.celda.f === p[1]) ? null : {rol:p[0], f:p[1]}; render(); return; }
+    if((el = t.closest("[data-foco]"))){ const k = el.getAttribute("data-foco"); S.foco = S.foco === k ? null : k; render(); return; }
+    if((el = t.closest("[data-nota]"))){ const k = +el.getAttribute("data-nota"); S.nota = S.nota === k ? null : k; render(); return; }
+  });
+  render();
+  return {render:render, root:root};
+}
+
+/* ---------- snapshot de datos para el reporte ---------- */
+function capRepSnapshot(){
+  const ve = capVe(), progs = {};
+  CAP_PROGS.forEach(pk => {
+    const us = Object.entries(capData.uni[pk] || {}).map(([id,u]) => ({id:id, n:(u && u.n) || "(sin nombre)", o:Number(u && u.o) || 0})).sort((a,b) => a.o - b.o || a.n.localeCompare(b.n, "es"));
+    progs[pk] = {n:CAP_PROG[pk].n, short:CAP_PROG[pk].c || CAP_PROG[pk].n, units:us.map((u,i) => ({id:u.id, n:u.n, k:"U" + (i + 1)}))};
+  });
+  const activos = Object.entries(capData.part).map(([id,p]) => ({id:id, n:(p && p.n) || "", rol:(p && CAP_ROLES.indexOf(p.rol) >= 0) ? p.rol : "Operador", on:!(p && p.act === false)})).filter(p => p.on).sort(capCmpPart);
+  const parts = activos.map((p,i) => ({id:p.id, rol:p.rol, label:ve ? (p.n || "(sin nombre)") : "Participante " + String(i + 1).padStart(2, "0")}));
+  const ids = {}; parts.forEach(p => { ids[p.id] = 1; });
+  const jors = Object.entries(capData.jor).filter(([id,j]) => j && CAP_PROG[j.prog]).map(([id,j]) => {
+    const att = {}; Object.entries(capData.asi[id] || {}).forEach(([pid,r]) => { if(ids[pid] && r && CAP_ASIST[r.e]) att[pid] = {e:r.e, h:r.h}; });
+    const un = progs[j.prog].units.find(u => u.id === j.uid);
+    return {id:id, prog:j.prog, fecha:j.fecha || "", h:Number(j.h) || 0, hor:j.hor || "", tema:j.tema || "", uniN:un ? un.k + " · " + un.n : "", att:att};
+  });
+  const eva = {}; parts.forEach(p => { const e = capData.eva[p.id]; if(e) eva[p.id] = e; });
+  const con = {}; CAP_PROGS.forEach(pk => { con[pk] = capData.con[pk] || {}; });
+  const rolesPl = {}; CAP_ROLES.forEach(r => { rolesPl[r] = CAP_ROL_PL[r]; });
+  return {gen:fmtFecha(hoyISO()), notaOk:CAP_NOTA_OK, asistMin:CAP_ASIST_MIN, logro:CAP_LOGRO, max:CAP_MAX, roles:CAP_ROLES.slice(), rolesPl:rolesPl, progs:progs, parts:parts, jors:jors, eva:eva, con:con};
+}
+
+/* ---------- pantalla y exportación ---------- */
+function capAbrirReporte(){
+  let ov = document.getElementById("capRepOverlay");
+  if(!ov){
+    ov = document.createElement("div"); ov.id = "capRepOverlay";
+    ov.style.cssText = "position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.55);display:flex;align-items:stretch;justify-content:center;padding:14px;";
+    ov.innerHTML = `<style>${CAP_REP_CSS}</style><div style="background:var(--surface);color:var(--texto);border-radius:14px;width:100%;max-width:1280px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.4);"><div style="display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--gris-borde);"><h3 style="margin:0;font-size:17px;color:var(--verde-oscuro);flex:1;">📊 Reporte de asistencia y evaluación · Capacitación CCOD</h3><button class="cap-btn" id="capRepClose" type="button">✕ Cerrar</button></div><div id="capRepBody" style="padding:16px 18px;overflow:auto;flex:1;"></div></div>`;
+    document.body.appendChild(ov);
+    ov.querySelector("#capRepClose").addEventListener("click", () => { ov.style.display = "none"; });
+    ov.addEventListener("click", e => { if(e.target === ov) ov.style.display = "none"; });
+  }
+  ov.style.display = "flex";
+  const body = ov.querySelector("#capRepBody"); body.innerHTML = ""; body.className = "rp" + (document.documentElement.getAttribute("data-theme") === "dark" ? " dark" : "");
+  body.style.background = "transparent";
+  const eng = capRepEngine(body, capRepSnapshot(), {onExport:capExportarReporte});
+}
+function capExportarReporte(){
+  const D = capRepSnapshot(), dark = document.documentElement.getAttribute("data-theme") === "dark";
+  const J = JSON.stringify(D).replace(/</g, "\\u003c");
+  const code = capRepEngine.toString().replace(/<\/script/gi, "<\\/script");
+  const css = CAP_REP_CSS + "body{margin:0;background:#F4F7F6;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;} body.dk{background:#0B1A16;} .wrap{max-width:1240px;margin:0 auto;padding:18px;} header{background:#155748;color:#fff;padding:16px 22px;} header h1{margin:0;font-size:20px;} header p{margin:3px 0 0;font-size:12.5px;opacity:.85;}";
+  const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reporte de asistencia y evaluación · Capacitación CCOD</title><style>${css}</style></head><body${dark ? ' class="dk"' : ""}><header><h1>📊 Reporte de asistencia y evaluación</h1><p>Biblioteca CCOD · Capacitación SCADA y Gestor de Reclamos · EPEC S.A.U. · generado el ${esc(D.gen)}</p></header><div class="wrap"><div id="rp" class="rp${dark ? " dark" : ""}"></div></div><script>var D=${J};var capRepEngine=${code};capRepEngine(document.getElementById("rp"),D,{exportado:true,onTema:function(d){document.body.classList.toggle("dk",d);}});<\/script></body></html>`;
+  const blob = new Blob([html], {type:"text/html;charset=utf-8"}), a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "Reporte_Capacitacion_CCOD_" + hoyISO() + ".html"; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  capToast("Reporte guardado como HTML interactivo");
+}
 
 </script>
 </body>
