@@ -572,6 +572,42 @@
   .cap-print-h h2{font-size:18px;color:var(--verde-oscuro);}
   .cap-print-h span{font-size:12px;color:var(--texto-suave);}
 
+  /* ---- Registro (formato Convenio 24) ---- */
+  .rg-bar{display:flex;flex-direction:column;gap:8px;margin-bottom:10px;}
+  .rg-prog{display:flex;gap:8px;flex-wrap:wrap;}
+  .rg-add{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+  .rg-add input,.rg-add select{padding:7px 9px;border:1.5px solid var(--gris-borde);border-radius:8px;font:inherit;font-size:13px;background:var(--surface);color:var(--texto);}
+  .rg-add input[type=text]{min-width:210px;}
+  .rg-wrap{overflow-x:auto;}
+  table.rg{border-collapse:separate;border-spacing:0;font-size:12px;width:100%;min-width:860px;}
+  table.rg th,table.rg td{padding:5px 5px;border-bottom:1px solid var(--gris-borde);text-align:center;vertical-align:middle;background:var(--surface);}
+  table.rg thead th{position:sticky;top:0;z-index:3;background:var(--gris-bg);font-size:11.5px;color:var(--texto);}
+  table.rg thead tr:nth-child(2) th{top:34px;}
+  table.rg .gr{border-left:1px solid var(--gris-borde);font-weight:800;color:var(--verde-oscuro);}
+  table.rg .gr select{margin-left:6px;max-width:260px;font:inherit;font-size:12px;padding:3px 6px;border:1px solid var(--gris-borde);border-radius:6px;background:var(--surface);color:var(--texto);}
+  table.rg th.nm,table.rg td.nm{position:sticky;left:0;z-index:2;text-align:left;min-width:150px;max-width:200px;font-weight:700;background:var(--surface);}
+  table.rg thead th.nm{z-index:4;background:var(--gris-bg);}
+  table.rg td.rl{font-size:11.5px;color:var(--texto-suave);white-space:nowrap;}
+  table.rg tr.grp td{text-align:left;background:var(--gris-bg);font-weight:800;color:var(--verde-oscuro);font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;}
+  table.rg th.cl{min-width:54px;line-height:1.25;}
+  table.rg th.cl.ed{cursor:pointer;} table.rg th.cl.ed:hover{background:var(--chip-bg,var(--gris-borde));}
+  table.rg th.cl .jd{font-weight:800;} table.rg th.cl .jw,table.rg th.cl .jt{font-weight:500;color:var(--texto-suave);font-size:10.5px;}
+  table.rg th.cl .ju{display:inline-block;margin-top:2px;padding:0 6px;border-radius:8px;background:var(--c-apt-f);color:var(--c-apt);font-size:10px;font-weight:800;}
+  table.rg td.ac{padding:4px;}
+  table.rg input,table.rg select{padding:5px 6px;border:1px solid var(--gris-borde);border-radius:6px;background:var(--surface);color:var(--texto);font:inherit;font-size:12px;}
+  table.rg input.rg-n{width:52px;text-align:center;font-weight:700;}
+  table.rg td.ob{min-width:110px;text-align:left;} table.rg td.ob input{width:100%;}
+  table.rg .cond{font-weight:800;border-radius:6px;font-size:11.5px;}
+  table.rg span.cond{display:inline-block;padding:3px 8px;}
+  .cond-ok{background:rgba(33,133,112,.18)!important;color:var(--verde-oscuro)!important;}
+  .cond-bad{background:rgba(192,33,51,.14)!important;color:var(--rojo)!important;}
+  .cond-mid{background:rgba(217,142,4,.18)!important;color:#9a6700!important;}
+  table.rg tfoot td{font-weight:800;background:var(--gris-bg);position:sticky;bottom:0;z-index:2;}
+  table.rg tfoot td.nm{z-index:3;}
+  table.rg .tot{font-weight:700;white-space:nowrap;}
+  @media print{ .rg-bar{display:none;} .rg-wrap{max-height:none;overflow:visible;} table.rg{min-width:0;font-size:10px;} table.rg th,table.rg td{position:static!important;} table.rg input,table.rg select{border:none;background:none;padding:0;appearance:none;-webkit-appearance:none;} }
+  table.rg select.cond{width:150px;max-width:150px;font-size:11px;}
+
 </style>
 </head>
 <body>
@@ -821,28 +857,45 @@
   </div>
 </div>
 
-<!-- ===================== MODAL JORNADA DE CAPACITACIÓN ===================== -->
+<!-- ===================== MODAL CLASE (JORNADA) ===================== -->
 <div class="modal-overlay" id="capJorOverlay">
   <div class="modal">
-    <h3 id="capJorTitle">Nueva jornada</h3>
+    <h3 id="capJorTitle">Nueva clase</h3>
     <input type="hidden" id="jId">
     <div class="row2">
       <div class="field"><label>Programa</label><select id="jProg"></select></div>
       <div class="field"><label>Fecha</label><input type="date" id="jFecha"></div>
     </div>
     <div class="row2">
+      <div class="field"><label>Horario (ej: 10 A 14)</label><input type="text" id="jHor" maxlength="30"></div>
       <div class="field"><label>Duración (horas)</label><input type="number" id="jHoras" min="0.25" max="12" step="0.25" value="2"></div>
-      <div class="field"><label>Unidad que se dicta</label><select id="jUni"></select></div>
     </div>
     <div class="row2">
+      <div class="field"><label>Unidad que se dicta</label><select id="jUni"></select></div>
       <div class="field"><label>Grupo (opcional)</label><input type="text" id="jGrupo" list="jGrupos" placeholder="Ej: Grupo 1" maxlength="40"><datalist id="jGrupos"></datalist></div>
-      <div class="field"><label>Tema o actividad (opcional)</label><input type="text" id="jTema" maxlength="140"></div>
     </div>
+    <div class="field"><label>Tema o actividad (opcional)</label><input type="text" id="jTema" maxlength="140"></div>
     <div class="field"><label>Observaciones (opcional)</label><textarea id="jObs" maxlength="600"></textarea></div>
-    <div class="note">Al guardar una jornada nueva se abre la planilla para tomar asistencia.</div>
+    <div class="note">Si escribís el horario como «10 A 14», la duración se completa sola.</div>
     <div class="modal-actions">
+      <button class="cap-btn red" id="jDel" type="button" style="margin-right:auto;">Eliminar clase</button>
+      <button class="cap-btn" id="jPlan" type="button">Asistencia de la clase</button>
       <button class="btn-secondary" id="jCancel">Cancelar</button>
       <button class="btn-primary" id="jSave">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL PEGAR NOMBRES ===================== -->
+<div class="modal-overlay" id="capPegarOverlay">
+  <div class="modal">
+    <h3>Pegar nombres</h3>
+    <div class="note">Pegá una persona por línea (por ejemplo «Apellido, Nombre»). Solo el nombre, sin otros datos personales.</div>
+    <div class="field"><textarea id="pgTxt" rows="8" placeholder="Pérez, Juan&#10;Gómez, María"></textarea></div>
+    <div class="field"><label>Rol de todas las líneas</label><select id="pgRol"><option>Operador</option><option>Coordinador</option></select></div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="pgCancel">Cancelar</button>
+      <button class="btn-primary" id="pgOk">Agregar</button>
     </div>
   </div>
 </div>
@@ -2196,14 +2249,13 @@ const CAP_UNIDADES = {
   ]
 };
 const CAP_DIAS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
-const CAP_SUBS = [["tablero","ti-chart-radar","Tablero"],["asistencia","ti-calendar-event","Asistencia"],["evaluacion","ti-clipboard-check","Evaluación"],["config","ti-settings","Nómina y unidades"]];
+const CAP_SUBS = [["tablero","ti-chart-radar","Tablero"],["registro","ti-table","Registro"],["config","ti-settings","Nómina y unidades"]];
 
-let capData = {part:{}, jor:{}, asi:{}, uni:{}, eva:{}, cfg:{}};
+let capData = {part:{}, jor:{}, asi:{}, uni:{}, eva:{}, cfg:{}, con:{}};
 let capErr = "", capCargado = false;
 let capSub = "tablero";
 let capFil = {prog:"todos", rol:"todos", grupo:"", desde:"", hasta:""};
-let capUI = {radarSel:"", radarCmp:false, pegado:"", pegadoRol:"Operador", evProg:"scada", evUni:"", evBusca:"", uniNuevo:{scada:"", gestor:""}};
-let capDraft = {};   // notas sin guardar: capDraft[unidadId][personaId] = {ap, at, c}
+let capUI = {radarSel:"", radarCmp:false, pegado:"", pegadoRol:"Operador", regProg:"", regUni:"", uniNuevo:{scada:"", gestor:""}};
 let capAsi = null;   // estado del modal de asistencia
 
 /* ---------- permisos ---------- */
@@ -2244,7 +2296,7 @@ function cargarCapacitacion(){
   db.ref(NODO_CAP).off();
   db.ref(NODO_CAP).on("value", snap => {
     const v = snap.val() || {};
-    capData = {part:v.part || {}, jor:v.jor || {}, asi:v.asi || {}, uni:v.uni || {}, eva:v.eva || {}, cfg:v.cfg || {}};
+    capData = {part:v.part || {}, jor:v.jor || {}, asi:v.asi || {}, uni:v.uni || {}, eva:v.eva || {}, cfg:v.cfg || {}, con:v.con || {}};
     capErr = ""; capCargado = true;
     renderCap(false);
   }, err => {
@@ -2254,8 +2306,8 @@ function cargarCapacitacion(){
 }
 function limpiarCap(){
   try{ db.ref(NODO_CAP).off(); }catch(e){}
-  capData = {part:{}, jor:{}, asi:{}, uni:{}, eva:{}, cfg:{}};
-  capErr = ""; capCargado = false; capDraft = {}; capAsi = null;
+  capData = {part:{}, jor:{}, asi:{}, uni:{}, eva:{}, cfg:{}, con:{}};
+  capErr = ""; capCargado = false; capAsi = null;
   ["capJorOverlay","capAsiOverlay"].forEach(id => { const o = document.getElementById(id); if(o) o.style.display = "none"; });
 }
 function capEscribir(upd, ok){
@@ -2268,7 +2320,7 @@ function capEscribir(upd, ok){
 }
 
 /* ---------- cálculo de todo lo que muestra el tablero ---------- */
-function capCalc(){
+function capCalc(progOv){
   const F = capFil, ve = capVe();
   const unis = {}, uniIdx = {};
   CAP_PROGS.forEach(pk => {
@@ -2276,7 +2328,7 @@ function capCalc(){
       .sort((a,b) => a.o - b.o || a.n.localeCompare(b.n, "es"));
     unis[pk].forEach((u,i) => { u.k = "U" + (i+1); uniIdx[u.id] = u; });
   });
-  const progs = F.prog === "todos" ? CAP_PROGS.slice() : [F.prog];
+  const progs = progOv ? [progOv] : (F.prog === "todos" ? CAP_PROGS.slice() : [F.prog]);
   const jors = Object.entries(capData.jor).map(([id,j]) => ({id:id, prog:j && j.prog, fecha:(j && j.fecha) || "", h:Number(j && j.h) || 0, uid:(j && j.uid) || "", grupo:(j && j.grupo) || "", tema:(j && j.tema) || "", obs:(j && j.obs) || ""}))
     .filter(j => CAP_PROG[j.prog] && progs.indexOf(j.prog) >= 0 && (!F.grupo || j.grupo === F.grupo) && (!F.desde || j.fecha >= F.desde) && (!F.hasta || j.fecha <= F.hasta))
     .sort((a,b) => a.fecha.localeCompare(b.fecha) || CAP_PROGS.indexOf(a.prog) - CAP_PROGS.indexOf(b.prog) || a.id.localeCompare(b.id));
@@ -2322,7 +2374,10 @@ function capCalc(){
     const pl = Number((capData.cfg[pk] || {}).plan);
     if(pl > 0){ hayPlan = true; planTot += pl; hConPlan += jors.filter(j => j.prog === pk).reduce((s,j) => s + j.h, 0); }
   });
+  let aprob = 0, condN = 0;
+  progs.forEach(pk => parts.forEach(p => { const c = capCondEf(pk, p.id); if(c){ condN++; if(c === "APROBADO") aprob++; } }));
   return {
+    aprob:aprob, condN:condN,
     progs:progs, unis:unis, uniIdx:uniIdx, jors:jors, parts:parts, activos:activos, asiOf:asiOf, evaOf:evaOf, uStats:uStats,
     nCoord:parts.filter(p => p.rol === "Coordinador").length, nOper:parts.filter(p => p.rol === "Operador").length,
     hDict:hDict, sumEf:sumEf, sumProg:sumProg, asistPct:sumProg > 0 ? sumEf / sumProg : null,
@@ -2338,7 +2393,8 @@ function capCalc(){
 function renderCap(forzar){
   const body = document.getElementById("capBody"); if(!body) return;
   if(document.getElementById("viewCap").style.display === "none") return;
-  if(!forzar && capEditando()) return;
+  if(!forzar && capEditando()){ capPendRender = true; return; }
+  capPendRender = false;
   const bar = document.getElementById("capBar"), sub = document.getElementById("capSub");
   if(!capCargado){ bar.style.display = "none"; sub.innerHTML = ""; body.innerHTML = `<div class="cap-empty">Cargando capacitación…</div>`; return; }
   if(capErr){
@@ -2351,16 +2407,19 @@ function renderCap(forzar){
   bar.style.display = "flex";
   const y = window.scrollY;
   const subs = CAP_SUBS.filter(s => s[0] !== "config" || capEdita());
+  if(capSub === "asistencia" || capSub === "evaluacion") capSub = "registro";
   if(!subs.some(s => s[0] === capSub)) capSub = "tablero";
-  const C = capCalc();
+  if(capSub === "registro") capNormReg();
+  const C = capCalc(capSub === "registro" ? capUI.regProg : null);
+  const scEl = body.querySelector("[data-sc]"), scL = scEl ? scEl.scrollLeft : 0, scT = scEl ? scEl.scrollTop : 0;
   capBarHtml();
   sub.innerHTML = subs.map(s => `<button class="cap-pill${capSub === s[0] ? " active" : ""}" data-act="sub" data-v="${s[0]}"><i class="ti ${s[1]}"></i> ${s[2]}</button>`).join("");
   const vacio = !Object.keys(capData.part).length && !Object.keys(capData.jor).length;
   if(vacio && capSub !== "config") body.innerHTML = capOnboarding();
   else if(capSub === "tablero") body.innerHTML = capTablero(C);
-  else if(capSub === "asistencia") body.innerHTML = capAsistenciaHtml(C);
-  else if(capSub === "evaluacion") body.innerHTML = capEvalHtml(C);
+  else if(capSub === "registro") body.innerHTML = capRegistroHtml(C);
   else body.innerHTML = capConfigHtml(C);
+  const sc2 = body.querySelector("[data-sc]"); if(sc2){ sc2.scrollLeft = scL; sc2.scrollTop = scT; }
   if(!forzar) window.scrollTo(0, y);
 }
 
@@ -2394,7 +2453,7 @@ function capOnboarding(){
     <div class="cap-onb">
       <div class="step"><b class="n">1</b><span><b>Nómina.</b> Pegá la lista de coordinadores y operadores (una persona por línea).</span><button class="cap-btn" data-act="ir-config" type="button">Cargar nómina</button></div>
       <div class="step"><b class="n">2</b><span><b>Unidades.</b> Cargá las unidades de cada programa (te dejo propuestas para editar).</span><button class="cap-btn" data-act="ir-config" type="button">Definir unidades</button></div>
-      <div class="step"><b class="n">3</b><span><b>Jornadas.</b> Creá cada jornada con fecha, horas y unidad, y tomá asistencia.</span><button class="cap-btn" data-act="jor-new" type="button">Nueva jornada</button></div>
+      <div class="step"><b class="n">3</b><span><b>Clases.</b> En la pestaña Registro cargás cada clase (fecha, horario y unidad) y marcás la asistencia.</span><button class="cap-btn" data-act="ir-registro" type="button">Ir al Registro</button></div>
     </div>
     <div class="cap-note">¿Querés ver cómo queda antes de cargar los datos reales? <button class="linkbtn" data-act="ej-load" type="button">Cargar un ejemplo de demostración</button> (se borra con un clic).</div></div>`;
 }
@@ -2543,7 +2602,7 @@ function capTablero(C){
   const hoy = hoyISO();
   let h = `<div class="cap-print-h"><h2>Biblioteca CCOD · Capacitación: tablero de seguimiento</h2><span>${esc(capFiltroTxt())} · emitido el ${fmtFecha(hoy)}</span></div>`;
   const kp = (n, l) => `<div class="stat-card"><div class="num">${n}</div><div class="lbl">${l}</div></div>`;
-  h += `<div class="stats">${kp(C.parts.length, "Participantes (" + C.nCoord + " coord. · " + C.nOper + " oper.)")}${kp(C.jors.length, "Jornadas dictadas")}${kp(capFmtH(C.hDict) + " h", "Horas dictadas")}${kp(capPct(C.asistPct), "Asistencia (por horas)")}${kp(capFmt(C.aptProm), "Aptitud promedio (1 a " + CAP_MAX + ")")}${kp(capFmt(C.attProm), "Actitud promedio (1 a " + CAP_MAX + ")")}</div>`;
+  h += `<div class="stats">${kp(C.parts.length, "Participantes (" + C.nCoord + " coord. · " + C.nOper + " oper.)")}${kp(C.jors.length, "Jornadas dictadas")}${kp(capFmtH(C.hDict) + " h", "Horas dictadas")}${kp(capPct(C.asistPct), "Asistencia (por horas)")}${kp(C.condN ? C.aprob + " de " + C.condN : "—", "Aprobados (condición final)")}${kp(capFmt(C.aptProm), "Aptitud promedio (1 a " + CAP_MAX + ")")}${kp(capFmt(C.attProm), "Actitud promedio (1 a " + CAP_MAX + ")")}</div>`;
   const horasX = C.hayPlan ? C.hConPlan / C.planTot : null;
   h += `<div class="cap-rings">`
     + capRing(C.asistPct, "Asistencia", C.sumProg ? capFmtH(C.sumEf) + " de " + capFmtH(C.sumProg) + " h" : "Sin jornadas con registro")
@@ -2561,91 +2620,6 @@ function capTablero(C){
   h += `<div class="cap-grid2">${capCuadrante(C)}${capReforzar(C)}</div>`;
   h += `<div class="cap-sec"><i class="ti ti-calendar-event"></i> Asistencia por jornada</div>` + capHeatmap(C, false);
   h += `<div class="cap-note" style="margin-top:12px;">Aptitud: lo que la persona sabe y hace en la unidad. Actitud: participación, compromiso y apertura. Ambas en escala de 1 a ${CAP_MAX} (${CAP_LOGRO} = logrado). Asistencia: horas presentes sobre las horas de las jornadas con registro; mínimo sugerido ${Math.round(CAP_ASIST_MIN * 100)}%. Semáforo: verde desde ${Math.round(CAP_ASIST_MIN * 100)}%, ámbar desde 60%, rojo por debajo.${C.ve ? "" : " Tu cuenta ve los datos sin nombres."}</div>`;
-  return h;
-}
-
-/* ---------- ASISTENCIA ---------- */
-function capAsistenciaHtml(C){
-  const ed = capEdita();
-  let h = `<div class="toolbar"><div class="cap-note">${C.jors.length} jornada${C.jors.length !== 1 ? "s" : ""} con los filtros actuales · ${capFmtH(C.hDict)} horas dictadas</div>${ed ? `<button class="cap-btn fill" data-act="jor-new" type="button"><i class="ti ti-plus"></i> Nueva jornada</button>` : ""}</div>`;
-  if(C.jors.length){
-    h += `<div class="jor-list">` + C.jors.slice().reverse().map(j => {
-      const u = C.uniIdx[j.uid];
-      return `<div class="jor-card p-${j.prog}">
-        <div class="f"><b>${fmtFecha(j.fecha)}</b><span>${capDia(j.fecha, true).replace(/^./, c => c.toUpperCase())} · ${capFmtH(j.h)} h</span></div>
-        <div class="m"><b>${esc(CAP_PROG[j.prog].n)}</b><small>${u ? esc(u.k + " · " + u.n) : "Unidad sin definir"}${j.grupo ? " · " + esc(j.grupo) : ""}${j.tema ? " · " + esc(j.tema) : ""}</small></div>
-        <div><span class="est est-${j.pct == null ? "sin-datos" : (j.pct >= CAP_ASIST_MIN ? "cubierto" : (j.pct >= 0.6 ? "dependencia" : "sin-cobertura"))}">${j.reg ? capPct(j.pct) + " · " + j.reg + " con registro" : "Sin asistencia cargada"}</span></div>
-        ${ed ? `<div class="a"><button class="cap-btn" data-act="asi" data-id="${esc(j.id)}" type="button"><i class="ti ti-checks"></i> Asistencia</button><button class="cap-btn" data-act="jor-edit" data-id="${esc(j.id)}" type="button"><i class="ti ti-edit"></i></button><button class="cap-btn red" data-act="jor-del" data-id="${esc(j.id)}" type="button" aria-label="Eliminar jornada"><i class="ti ti-trash"></i></button></div>` : ""}
-      </div>`;
-    }).join("") + `</div>`;
-  }
-  h += `<div class="cap-sec"><i class="ti ti-grid-dots"></i> Planilla de asistencia</div>` + capHeatmap(C, ed);
-  return h;
-}
-
-/* ---------- EVALUACIÓN ---------- */
-function capSegHtml(tipo, pid, valor){
-  const niv = tipo === "ap" ? CAP_NIV_APT : CAP_NIV_ACT;
-  let s = `<div class="cap-seg ${tipo === "ap" ? "apt" : "act"}" data-seg="${tipo}">`;
-  for(let i = 1; i <= CAP_MAX; i++) s += `<button type="button" class="${valor === i ? "on" : ""}" data-act="eva-${tipo}" data-p="${esc(pid)}" data-v="${i}" title="${i} · ${esc(niv[i-1][0])}: ${esc(niv[i-1][1])}">${i}</button>`;
-  return s + `</div>`;
-}
-function capEvalVal(uid, pid){
-  const db0 = (capData.eva[pid] || {})[uid] || {}, d = (capDraft[uid] || {})[pid] || {};
-  const pick = (k) => (d[k] !== undefined) ? d[k] : db0[k];
-  const n = k => { const v = pick(k); return (+v >= 1) ? +v : 0; };
-  return {ap:n("ap"), at:n("at"), c:(pick("c") || "")};
-}
-function capEvalHtml(C){
-  const ed = capEdita();
-  const pk = CAP_PROGS.indexOf(capUI.evProg) >= 0 ? capUI.evProg : "scada";
-  const us = C.unis[pk];
-  if(!us.some(u => u.id === capUI.evUni)) capUI.evUni = us.length ? us[0].id : "";
-  const uid = capUI.evUni, uni = C.uniIdx[uid];
-  let h = `<div class="cap-rubrica"><div class="r"><b>Aptitud (lo que sabe y hace)</b>${CAP_NIV_APT.map((n,i) => `${i+1} · ${esc(n[0])}: ${esc(n[1])}`).join("<br>")}</div><div class="r"><b>Actitud (participación, compromiso y apertura)</b>${CAP_NIV_ACT.map((n,i) => `${i+1} · ${esc(n[0])}: ${esc(n[1])}`).join("<br>")}</div></div>`;
-  h += `<div class="cap-ctl no-print"><label>Programa <select data-ch="ev-prog">${CAP_PROGS.map(k => `<option value="${k}"${k === pk ? " selected" : ""}>${esc(CAP_PROG[k].n)}</option>`).join("")}</select></label>
-    <label>Unidad <select data-ch="ev-uni">${us.length ? us.map(u => `<option value="${esc(u.id)}"${u.id === uid ? " selected" : ""}>${u.k} · ${esc(u.n)}</option>`).join("") : `<option value="">Sin unidades definidas</option>`}</select></label></div>`;
-  if(ed && uni){
-    const q = normNombre(capUI.evBusca);
-    const rows = C.parts.filter(p => !q || normNombre(p.label).indexOf(q) >= 0);
-    const dirty = Object.keys(capDraft[uid] || {}).length;
-    h += `<div class="cap-sec"><i class="ti ti-clipboard-check"></i> Evaluar ${uni.k} · ${esc(uni.n)}</div>
-      <div class="toolbar"><div class="filters"><input type="text" data-in="ev-busca" placeholder="Buscar persona..." value="${esc(capUI.evBusca)}"></div>
-      <div style="display:flex;gap:8px;align-items:center;"><span class="cap-note" id="evDirty">${dirty ? dirty + " persona" + (dirty !== 1 ? "s" : "") + " con cambios sin guardar" : "Sin cambios pendientes"}</span>
-      <button class="cap-btn" data-act="eva-reset" type="button">Descartar</button><button class="cap-btn fill" data-act="eva-save" type="button"><i class="ti ti-device-floppy"></i> Guardar evaluación</button></div></div>`;
-    if(!rows.length) h += `<div class="cap-empty">No hay participantes para estos filtros.</div>`;
-    else {
-      h += `<div class="cap-twrap"><table class="cap-t"><thead><tr><th>Participante</th><th>Aptitud</th><th>Actitud</th><th>Comentario (opcional)</th></tr></thead><tbody>`;
-      let rolAct = "";
-      rows.forEach(p => {
-        if(p.rol !== rolAct){ rolAct = p.rol; h += `<tr class="grp"><td colspan="4">${p.rol === "Coordinador" ? "Coordinadores" : "Operadores"}</td></tr>`; }
-        const v = capEvalVal(uid, p.id);
-        h += `<tr data-pid="${esc(p.id)}"><td>${esc(p.label)}</td><td>${capSegHtml("ap", p.id, v.ap)}</td><td>${capSegHtml("at", p.id, v.at)}</td><td><input type="text" maxlength="200" data-in="eva-c" data-p="${esc(p.id)}" value="${esc(v.c)}" placeholder="Observación breve"></td></tr>`;
-      });
-      h += `</tbody></table></div>`;
-    }
-    h += `<div class="cap-note">No cargues datos personales ni juicios sobre la persona: solo lo observado en la unidad. Tocá otra vez un nivel para quitarlo.</div>`;
-  } else if(ed && !uni){
-    h += `<div class="cap-empty">Este programa todavía no tiene unidades. Definilas en <button class="linkbtn" data-act="ir-config" type="button">Nómina y unidades</button>.</div>`;
-  }
-  // matriz de notas
-  h += `<div class="cap-sec" style="margin-top:18px;"><i class="ti ti-table"></i> Matriz de notas · ${esc(CAP_PROG[pk].c)} <span class="cap-note">(aptitud · actitud)</span></div>`;
-  if(!us.length || !C.parts.length) h += `<div class="cap-empty">Sin datos para mostrar.</div>`;
-  else {
-    h += `<div class="cap-twrap"><table class="cap-t"><thead><tr><th>Participante</th>${us.map(u => `<th title="${esc(u.n)}">${u.k}</th>`).join("")}<th>Prom. A</th><th>Prom. T</th></tr></thead><tbody>`;
-    let rolAct = "";
-    C.parts.forEach(p => {
-      if(p.rol !== rolAct){ rolAct = p.rol; h += `<tr class="grp"><td colspan="${us.length + 3}">${p.rol === "Coordinador" ? "Coordinadores" : "Operadores"}</td></tr>`; }
-      const aV = [], tV = [];
-      h += `<tr><td>${esc(p.label)}</td>` + us.map(u => {
-        const r = C.evaOf(p.id, u.id), ap = r && +r.ap >= 1 ? +r.ap : 0, at = r && +r.at >= 1 ? +r.at : 0;
-        if(ap) aV.push(ap); if(at) tV.push(at);
-        const tip = p.label + "\n" + u.k + " · " + u.n + "\nAptitud: " + (ap || "—") + " · Actitud: " + (at || "—") + (r && r.c ? "\n" + r.c : "");
-        return `<td><span class="nt n${ap}" data-tip="${esc(tip)}">${ap ? ap : "—"}·${at ? at : "—"}</span></td>`;
-      }).join("") + `<td><b>${capFmt(capAvg(aV))}</b></td><td><b>${capFmt(capAvg(tV))}</b></td></tr>`;
-    });
-    h += `</tbody></table></div>`;
-  }
   return h;
 }
 
@@ -2687,20 +2661,21 @@ function capParseNombres(txt){
 }
 function capAgregarPersonas(){
   const lineas = capParseNombres(capUI.pegado);
-  if(!lineas.length){ capToast("Pegá al menos un nombre.", true); return; }
+  if(!lineas.length){ capToast("Pegá al menos un nombre.", true); return Promise.resolve(false); }
   const ya = {}; Object.values(capData.part).forEach(p => { if(p && p.n) ya[normNombre(p.n)] = 1; });
   const upd = {}; let n = 0, dup = 0;
   lineas.forEach(nom => {
     const k = normNombre(nom); if(ya[k]){ dup++; return; } ya[k] = 1;
     upd["part/" + db.ref(NODO_CAP + "/part").push().key] = {n:nom, rol:capUI.pegadoRol, act:true, f:hoyISO()}; n++;
   });
-  if(!n){ capToast("Esas personas ya estaban cargadas.", true); return; }
-  capEscribir(upd, n + " persona" + (n !== 1 ? "s agregadas" : " agregada") + (dup ? " (" + dup + " repetida" + (dup !== 1 ? "s" : "") + " omitida" + (dup !== 1 ? "s" : "") + ")" : "")).then(ok => { if(ok){ capUI.pegado = ""; renderCap(true); } });
+  if(!n){ capToast("Esas personas ya estaban cargadas.", true); return Promise.resolve(false); }
+  return capEscribir(upd, n + " persona" + (n !== 1 ? "s agregadas" : " agregada") + (dup ? " (" + dup + " repetida" + (dup !== 1 ? "s" : "") + " omitida" + (dup !== 1 ? "s" : "") + ")" : "")).then(ok => { if(ok){ capUI.pegado = ""; renderCap(true); } return ok; });
 }
 function capBorrarPersona(pid){
   const p = capData.part[pid]; if(!p) return;
   if(!confirm("¿Eliminar a «" + (p.n || "esta persona") + "» con toda su asistencia y sus notas? No se puede deshacer. Si solo dejó de participar, conviene «Dar de baja».")) return;
   const upd = {}; upd["part/" + pid] = null; upd["eva/" + pid] = null;
+  Object.keys(capData.con).forEach(pk => { if((capData.con[pk] || {})[pid]) upd["con/" + pk + "/" + pid] = null; });
   Object.keys(capData.asi).forEach(jid => { if((capData.asi[jid] || {})[pid]) upd["asi/" + jid + "/" + pid] = null; });
   capEscribir(upd, "Persona eliminada");
 }
@@ -2718,7 +2693,6 @@ function capBorrarUnidad(pk, id){
   const upd = {}; upd["uni/" + pk + "/" + id] = null;
   Object.keys(capData.eva).forEach(pid => { if((capData.eva[pid] || {})[id]) upd["eva/" + pid + "/" + id] = null; });
   Object.entries(capData.jor).forEach(([jid,j]) => { if(j && j.uid === id) upd["jor/" + jid + "/uid"] = ""; });
-  delete capDraft[id];
   capEscribir(upd, "Unidad eliminada");
 }
 function capSembrar(pk){
@@ -2727,45 +2701,44 @@ function capSembrar(pk){
   return {upd:upd, ids:ids};
 }
 
-/* ---------- jornadas ---------- */
+/* ---------- jornadas (clases) ---------- */
 function capLlenarUnidades(pk, sel){
   const us = Object.entries(capData.uni[pk] || {}).map(([id,u]) => ({id:id, n:(u && u.n) || "", o:Number(u && u.o) || 0})).sort((a,b) => a.o - b.o || a.n.localeCompare(b.n, "es"));
   document.getElementById("jUni").innerHTML = `<option value="">— Sin definir —</option>` + us.map((u,i) => `<option value="${esc(u.id)}"${u.id === sel ? " selected" : ""}>U${i + 1} · ${esc(u.n)}</option>`).join("");
 }
 function capAbrirJor(id){
   const j = id ? (capData.jor[id] || {}) : {};
-  document.getElementById("capJorTitle").textContent = id ? "Editar jornada" : "Nueva jornada";
+  document.getElementById("capJorTitle").textContent = id ? "Editar clase" : "Nueva clase";
   document.getElementById("jId").value = id || "";
-  const pk = CAP_PROG[j.prog] ? j.prog : (CAP_PROG[capFil.prog] ? capFil.prog : "scada");
+  const pk = CAP_PROG[j.prog] ? j.prog : (CAP_PROG[capUI.regProg] ? capUI.regProg : "scada");
   document.getElementById("jProg").innerHTML = CAP_PROGS.map(k => `<option value="${k}"${k === pk ? " selected" : ""}>${esc(CAP_PROG[k].n)}</option>`).join("");
   document.getElementById("jFecha").value = j.fecha || hoyISO();
+  document.getElementById("jHor").value = j.hor || "";
   document.getElementById("jHoras").value = j.h || 2;
   document.getElementById("jGrupo").value = j.grupo || capFil.grupo || "";
   document.getElementById("jTema").value = j.tema || "";
   document.getElementById("jObs").value = j.obs || "";
   document.getElementById("jGrupos").innerHTML = Array.from(new Set(Object.values(capData.jor).map(x => x && x.grupo).filter(Boolean))).map(g => `<option value="${esc(g)}">`).join("");
+  document.getElementById("jDel").style.display = id ? "" : "none";
+  document.getElementById("jPlan").style.display = id ? "" : "none";
   capLlenarUnidades(pk, j.uid || "");
   document.getElementById("capJorOverlay").style.display = "flex";
 }
 function capGuardarJor(){
   const id = document.getElementById("jId").value;
   const prog = document.getElementById("jProg").value, fecha = document.getElementById("jFecha").value, h = Number(document.getElementById("jHoras").value);
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(fecha)){ alert("Indicá la fecha de la jornada."); return; }
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(fecha)){ alert("Indicá la fecha de la clase."); return; }
   if(!(h > 0 && h <= 12)){ alert("La duración tiene que estar entre 0,25 y 12 horas."); return; }
   const key = id || db.ref(NODO_CAP + "/jor").push().key;
-  const data = {prog:prog, fecha:fecha, h:h, uid:document.getElementById("jUni").value || "", grupo:document.getElementById("jGrupo").value.trim(), tema:document.getElementById("jTema").value.trim(), obs:document.getElementById("jObs").value.trim(), por:currentUser ? (currentUser.email || "") : "", en:new Date().toISOString()};
+  const data = {prog:prog, fecha:fecha, h:h, hor:document.getElementById("jHor").value.trim(), uid:document.getElementById("jUni").value || "", grupo:document.getElementById("jGrupo").value.trim(), tema:document.getElementById("jTema").value.trim(), obs:document.getElementById("jObs").value.trim(), por:currentUser ? (currentUser.email || "") : "", en:new Date().toISOString()};
   const upd = {}; upd["jor/" + key] = data;
-  capEscribir(upd, "Jornada guardada").then(ok => {
-    if(!ok) return;
-    document.getElementById("capJorOverlay").style.display = "none";
-    if(!id) setTimeout(() => capAbrirAsi(key), 0);
-  });
+  capEscribir(upd, "Clase guardada").then(ok => { if(ok) document.getElementById("capJorOverlay").style.display = "none"; });
 }
 function capBorrarJor(id){
   const j = capData.jor[id]; if(!j) return;
-  if(!confirm("¿Eliminar la jornada del " + fmtFecha(j.fecha) + " con toda su asistencia? No se puede deshacer.")) return;
+  if(!confirm("¿Eliminar la clase del " + fmtFecha(j.fecha) + " con toda su asistencia? No se puede deshacer.")) return;
   const upd = {}; upd["jor/" + id] = null; upd["asi/" + id] = null;
-  capEscribir(upd, "Jornada eliminada");
+  capEscribir(upd, "Clase eliminada");
 }
 
 /* ---------- toma de asistencia (modal) ---------- */
@@ -2842,26 +2815,6 @@ document.getElementById("jCancel").addEventListener("click", () => { document.ge
 document.getElementById("jSave").addEventListener("click", capGuardarJor);
 document.getElementById("jProg").addEventListener("change", ev => capLlenarUnidades(ev.target.value, ""));
 
-/* ---------- guardar evaluación ---------- */
-function capGuardarEval(){
-  const uid = capUI.evUni, d = capDraft[uid] || {};
-  const pids = Object.keys(d); if(!pids.length){ capToast("No hay cambios para guardar."); return; }
-  const upd = {}, quien = currentUser ? (currentUser.email || "") : "";
-  pids.forEach(pid => {
-    const prev = (capData.eva[pid] || {})[uid] || {};
-    const pick = k => (d[pid][k] !== undefined) ? d[pid][k] : prev[k];
-    const ap = +pick("ap") >= 1 ? +pick("ap") : 0, at = +pick("at") >= 1 ? +pick("at") : 0, c = String(pick("c") || "").trim().slice(0, 200);
-    if(!ap && !at && !c){ upd["eva/" + pid + "/" + uid] = null; return; }
-    const o = {f:hoyISO(), por:quien}; if(ap) o.ap = ap; if(at) o.at = at; if(c) o.c = c;
-    upd["eva/" + pid + "/" + uid] = o;
-  });
-  capEscribir(upd, "Evaluación guardada").then(ok => { if(ok){ delete capDraft[uid]; renderCap(true); } });
-}
-function capDirtyTxt(){
-  const n = Object.keys(capDraft[capUI.evUni] || {}).length, el = document.getElementById("evDirty");
-  if(el) el.textContent = n ? n + " persona" + (n !== 1 ? "s" : "") + " con cambios sin guardar" : "Sin cambios pendientes";
-}
-
 /* ---------- datos de ejemplo ---------- */
 function capCargarEjemplo(){
   if(!capEdita()) return;
@@ -2889,7 +2842,7 @@ function capCargarEjemplo(){
     });
     if(uid) pids.forEach(pid => {
       if(capHash(uid + pid) % 7 === 0) return;
-      upd["eva/" + pid + "/" + uid] = {ap:[2,3,3,4,3,2,4,3][capHash(pid + uid) % 8], at:[3,3,4,2,3,4,3,2][capHash(uid + pid) % 8], f:hoy, por:quien};
+      upd["eva/" + pid + "/" + uid] = {ap:[2,3,3,4,3,2,4,3][capHash(pid + uid) % 8], at:[3,3,4,2,3,4,3,2][capHash(uid + pid) % 8], n:[5,6,7,8,9,10,7,6.5][capHash(pid + uid + "n") % 8], f:hoy, por:quien};
     });
   });
   capEscribir(upd, "Ejemplo cargado").then(ok => { if(ok){ capSub = "tablero"; renderCap(true); } });
@@ -2901,6 +2854,7 @@ function capBorrarEjemplo(){
   Object.keys(capData.part).filter(ej).forEach(k => { upd["part/" + k] = null; });
   Object.keys(capData.jor).filter(ej).forEach(k => { upd["jor/" + k] = null; });
   Object.keys(capData.eva).filter(ej).forEach(k => { upd["eva/" + k] = null; });
+  Object.keys(capData.con).forEach(pk => Object.keys(capData.con[pk] || {}).filter(ej).forEach(k => { upd["con/" + pk + "/" + k] = null; }));
   Object.keys(capData.asi).forEach(jid => {
     if(ej(jid)) upd["asi/" + jid] = null;
     else Object.keys(capData.asi[jid] || {}).filter(ej).forEach(pid => { upd["asi/" + jid + "/" + pid] = null; });
@@ -2917,6 +2871,7 @@ function capBorrarEjemplo(){
     const ed = capEdita();
     if(act === "sub"){ capSub = v; renderCap(true); window.scrollTo(0, 0); }
     else if(act === "ir-config"){ capSub = "config"; renderCap(true); }
+    else if(act === "ir-registro"){ capSub = "registro"; renderCap(true); }
     else if(act === "print"){ window.print(); }
     else if(!ed && act !== "sub"){ return; }
     else if(act === "jor-new") capAbrirJor("");
@@ -2937,17 +2892,6 @@ function capBorrarEjemplo(){
     else if(act === "uni-del") capBorrarUnidad(pk, id);
     else if(act === "ej-load") capCargarEjemplo();
     else if(act === "ej-del") capBorrarEjemplo();
-    else if(act === "eva-ap" || act === "eva-at"){
-      const campo = act === "eva-ap" ? "ap" : "at", n = Number(v), uid = capUI.evUni;
-      const actual = capEvalVal(uid, pid)[campo];
-      (capDraft[uid] = capDraft[uid] || {}); (capDraft[uid][pid] = capDraft[uid][pid] || {});
-      capDraft[uid][pid][campo] = (actual === n) ? 0 : n;
-      const nuevo = capDraft[uid][pid][campo];
-      b.parentNode.querySelectorAll("button").forEach(x => x.classList.toggle("on", Number(x.getAttribute("data-v")) === nuevo));
-      capDirtyTxt();
-    }
-    else if(act === "eva-save") capGuardarEval();
-    else if(act === "eva-reset"){ delete capDraft[capUI.evUni]; renderCap(true); }
   });
   vista.addEventListener("change", ev => {
     const t = ev.target, ch = t.getAttribute && t.getAttribute("data-ch"); if(!ch) return;
@@ -2959,8 +2903,6 @@ function capBorrarEjemplo(){
     else if(ch === "f-hasta") capFil.hasta = t.value;
     else if(ch === "radar-sel") capUI.radarSel = t.value;
     else if(ch === "radar-cmp") capUI.radarCmp = t.checked;
-    else if(ch === "ev-prog"){ capUI.evProg = t.value; capUI.evUni = ""; }
-    else if(ch === "ev-uni") capUI.evUni = t.value;
     else if(ch === "pegado-rol"){ capUI.pegadoRol = t.value; return; }
     else if(!capEdita()) return;
     else if(ch === "part-rol"){ const u = {}; u["part/" + id + "/rol"] = t.value; capEscribir(u, "Rol actualizado"); return; }
@@ -2972,15 +2914,6 @@ function capBorrarEjemplo(){
     const t = ev.target, k = t.getAttribute && t.getAttribute("data-in"); if(!k) return;
     if(k === "pegado") capUI.pegado = t.value;
     else if(k === "uni-nueva") capUI.uniNuevo[t.getAttribute("data-prog")] = t.value;
-    else if(k === "ev-busca"){
-      capUI.evBusca = t.value;
-      const q = normNombre(t.value);
-      vista.querySelectorAll("tr[data-pid]").forEach(tr => { const nom = tr.firstElementChild ? tr.firstElementChild.textContent : ""; tr.style.display = (!q || normNombre(nom).indexOf(q) >= 0) ? "" : "none"; });
-    }
-    else if(k === "eva-c"){
-      const uid = capUI.evUni, pid = t.getAttribute("data-p");
-      (capDraft[uid] = capDraft[uid] || {}); (capDraft[uid][pid] = capDraft[uid][pid] || {}); capDraft[uid][pid].c = t.value; capDirtyTxt();
-    }
   });
 })();
 
@@ -2999,6 +2932,201 @@ function capBorrarEjemplo(){
   });
   document.addEventListener("mousemove", ev => { if(tip.style.display === "block") pos(ev.clientX, ev.clientY); });
   document.addEventListener("mouseout", ev => { const el = ev.target.closest ? ev.target.closest("[data-tip]") : null; if(el) tip.style.display = "none"; });
+})();
+
+/* =====================================================================
+   REGISTRO (formato de Convenio 24): una tabla por programa con
+   asistencia por clase, notas por unidad y condición final.
+   ===================================================================== */
+let capReg = {nombre:"", rol:"Operador", fecha:"", hora:"", uni:""};
+let capPendRender = false;
+const CAP_COND = ["APROBADO","NO APROBADO","ASISTIÓ-NO APROBÓ"];
+const CAP_NOTA_OK = 6;     // aprobado desde 6, igual que Convenio 24
+const CAP_SIM = {P:"✓", R:"R", J:"J", A:"✕"};
+
+function capParseHor(s){
+  const m = /(\d{1,2})(?:[:.](\d{2}))?\s*(?:hs?\.?)?\s*(?:a|al|-|–|—)\s*(\d{1,2})(?:[:.](\d{2}))?/i.exec(String(s || ""));
+  if(!m) return null;
+  const h = (+m[3] + (+(m[4] || 0)) / 60) - (+m[1] + (+(m[2] || 0)) / 60);
+  return (h > 0 && h <= 12) ? Math.round(h * 100) / 100 : null;
+}
+function capNum(v){ if(v == null || v === "") return null; const n = Number(String(v).replace(",", ".")); return isNaN(n) ? null : n; }
+function capNotaEf(r){ if(!r) return null; const rc = capNum(r.nr); return rc != null ? rc : capNum(r.n); }
+function capNotaProg(pk, pid){ return capAvg(Object.keys(capData.uni[pk] || {}).map(uid => capNotaEf((capData.eva[pid] || {})[uid]))); }
+function capCondAuto(nota){ return nota == null ? "" : (nota >= CAP_NOTA_OK ? "APROBADO" : "NO APROBADO"); }
+function capCondEf(pk, pid){ const man = (capData.con[pk] || {})[pid]; return man || capCondAuto(capNotaProg(pk, pid)); }
+function capCondCls(c){ return c === "APROBADO" ? "cond-ok" : (c === "NO APROBADO" ? "cond-bad" : (c ? "cond-mid" : "")); }
+function capNormReg(){
+  if(CAP_PROGS.indexOf(capUI.regProg) < 0) capUI.regProg = CAP_PROGS.indexOf(capFil.prog) >= 0 ? capFil.prog : "scada";
+  const us = Object.entries(capData.uni[capUI.regProg] || {}).map(([id,u]) => ({id:id, o:Number(u && u.o) || 0, n:(u && u.n) || ""})).sort((a,b) => a.o - b.o || a.n.localeCompare(b.n, "es"));
+  if(!us.some(u => u.id === capUI.regUni)) capUI.regUni = us.length ? us[0].id : "";
+  if(capReg.uni && !us.some(u => u.id === capReg.uni)) capReg.uni = "";
+}
+
+function capRegistroHtml(C){
+  const pk = capUI.regProg, ed = capEdita(), us = C.unis[pk], J = C.jors, uid = capUI.regUni, uni = C.uniIdx[uid];
+  const optU = sel => `<option value="">— Sin unidad —</option>` + us.map(u => `<option value="${esc(u.id)}"${u.id === sel ? " selected" : ""}>${u.k} · ${esc(u.n)}</option>`).join("");
+  let h = `<div class="cap-print-h"><h2>Biblioteca CCOD · Capacitación: registro de asistencia y evaluación</h2><span>${esc(CAP_PROG[pk].n)} · ${esc(capFiltroTxt())} · emitido el ${fmtFecha(hoyISO())}</span></div>`;
+  h += `<div class="rg-bar no-print"><div class="rg-prog">${CAP_PROGS.map(k => `<button type="button" class="cap-pill${k === pk ? " active" : ""}" data-rg-act="prog" data-v="${k}">${esc(CAP_PROG[k].n)}</button>`).join("")}</div>`;
+  if(ed){
+    h += `<div class="rg-add"><input type="text" data-rg-in="nombre" maxlength="80" placeholder="Nombre del participante" value="${esc(capReg.nombre)}">
+      <select data-rg-in="rol">${CAP_ROLES.map(r => `<option${r === capReg.rol ? " selected" : ""}>${r}</option>`).join("")}</select>
+      <button type="button" class="cap-btn fill" data-rg-act="addAl">+ Participante</button>
+      <button type="button" class="cap-btn" data-rg-act="pegar"><i class="ti ti-clipboard-list"></i> Pegar nombres</button></div>
+      <div class="rg-add"><input type="date" data-rg-in="fecha" value="${esc(capReg.fecha || hoyISO())}">
+      <input type="text" data-rg-in="hora" maxlength="30" placeholder="Horario (ej: 10 A 14)" value="${esc(capReg.hora)}">
+      <select data-rg-in="uni">${optU(capReg.uni)}</select>
+      <button type="button" class="cap-btn" data-rg-act="addCl">+ Clase</button></div>`;
+  }
+  h += `</div><div class="cap-note no-print" style="margin:0 0 10px;">${ed
+    ? `Tocá cada celda de asistencia para pasar de sin marcar → <b class="pct-ok">✓ Presente</b> → <b class="pct-bad">✕ Ausente</b> → <b>J</b> Justificada. Tocá el encabezado de una clase para editarla o tomar asistencia de toda la clase. La <b>nota promedio</b> sale de las notas de cada unidad (si hay recuperatorio, cuenta ese valor) y la <b>condición final</b> se calcula sola (aprobado desde ${CAP_NOTA_OK}); podés cambiarla a mano.`
+    : `Vista de solo lectura. La condición final se calcula con las notas (aprobado desde ${CAP_NOTA_OK}).`}</div>`;
+  if(!C.parts.length){
+    return h + `<div class="cap-empty">No hay participantes para estos filtros.${ed ? ` Agregalos arriba con <b>+ Participante</b> o <b>Pegar nombres</b>.` : ""}</div>`;
+  }
+  const nJ = J.length, cs = nJ + 1;
+  h += `<div class="cap-twrap rg-wrap" data-sc="1"><table class="rg"><thead>
+    <tr><th class="nm" rowspan="2">Participante</th><th rowspan="2">Rol</th>
+    <th colspan="${cs}" class="gr">Asistencia · ${nJ} clase${nJ !== 1 ? "s" : ""}</th>
+    <th colspan="5" class="gr gr-ev">Evaluación · <select data-rg="uni" ${us.length ? "" : "disabled"} title="Unidad que se está evaluando">${us.length ? us.map(u => `<option value="${esc(u.id)}"${u.id === uid ? " selected" : ""}>${u.k} · ${esc(u.n.length > 38 ? u.n.slice(0, 36) + "…" : u.n)}</option>`).join("") : `<option>Sin unidades</option>`}</select></th>
+    <th colspan="2" class="gr">Resultado del programa</th>${ed ? `<th rowspan="2"></th>` : ""}</tr><tr>`;
+  J.forEach(j => {
+    const u = C.uniIdx[j.uid];
+    const tip = fmtFecha(j.fecha) + " (" + capDia(j.fecha, true) + ")" + (j.hor ? " · " + j.hor : "") + " · " + capFmtH(j.h) + " h" + (u ? "\n" + u.k + " · " + u.n : "") + (j.grupo ? "\n" + j.grupo : "") + (j.tema ? "\n" + j.tema : "") + (ed ? "\nTocá para editar" : "");
+    h += `<th class="cl${ed ? " ed" : ""}"${ed ? ` data-rg-act="jor" data-id="${esc(j.id)}"` : ""} data-tip="${esc(tip)}"><div class="jd">${capFechaCorta(j.fecha)}</div><div class="jw">${capDia(j.fecha)}</div><div class="jt">${esc(j.hor || capFmtH(j.h) + " h")}</div>${u ? `<div class="ju">${u.k}</div>` : ""}</th>`;
+  });
+  h += `<th>Asist.</th><th>Nota</th><th>Recup.</th><th>Aptitud</th><th>Actitud</th><th class="ob">Obs.</th><th>Nota prom.</th><th>Condición final</th></tr></thead><tbody>`;
+  const sel14 = (campo, pid, v) => `<select data-rg="${campo}" data-p="${esc(pid)}"><option value=""></option>${[1,2,3,4].map(n => `<option${v === n ? " selected" : ""}>${n}</option>`).join("")}</select>`;
+  let rolAct = "";
+  const extra = 1 + 5 + 2 + (ed ? 1 : 0);
+  C.parts.forEach(p => {
+    if(p.rol !== rolAct){ rolAct = p.rol; h += `<tr class="grp"><td colspan="${2 + cs + 5 + 2 + (ed ? 1 : 0)}">${p.rol === "Coordinador" ? "Coordinadores" : "Operadores"}</td></tr>`; }
+    const r = uid ? ((capData.eva[p.id] || {})[uid] || {}) : {};
+    const nota = capNotaProg(pk, p.id), cond = capCondEf(pk, p.id), man = (capData.con[pk] || {})[p.id] || "", auto = capCondAuto(nota);
+    h += `<tr><td class="nm" title="${esc(p.label)}">${esc(p.label)}</td><td class="rl">${p.rol}</td>`;
+    J.forEach(j => {
+      const a = C.asiOf(j.id, p.id), e = a ? a.e : "N";
+      const tip = p.label + "\n" + fmtFecha(j.fecha) + " · " + (a ? CAP_ASIST[e] : "Sin registro");
+      h += `<td class="ac"><div class="hm-c ${e}${ed ? " ed" : ""}"${ed ? ` data-rg-act="asi" data-j="${esc(j.id)}" data-p="${esc(p.id)}"` : ""} data-tip="${esc(tip)}">${e === "N" ? "" : CAP_SIM[e]}</div></td>`;
+    });
+    h += `<td class="tot pct-${capSem(p.pct)}" data-tip="${esc(p.hProg ? capFmtH(p.hEf) + " de " + capFmtH(p.hProg) + " h (" + capPct(p.pct) + ")" : "Sin clases con registro")}">${p.nj ? (p.cnt.P + p.cnt.R) + "/" + p.nj : "—"}</td>`;
+    if(ed && uid){
+      h += `<td><input class="rg-n" type="text" inputmode="decimal" data-rg="n" data-p="${esc(p.id)}" value="${r.n != null ? esc(capFmtH(capNum(r.n))) : ""}"></td>
+        <td><input class="rg-n" type="text" inputmode="decimal" data-rg="nr" data-p="${esc(p.id)}" value="${r.nr != null ? esc(capFmtH(capNum(r.nr))) : ""}"></td>
+        <td>${sel14("ap", p.id, +r.ap)}</td><td>${sel14("at", p.id, +r.at)}</td>
+        <td class="ob"><input type="text" maxlength="200" data-rg="c" data-p="${esc(p.id)}" value="${esc(r.c || "")}"></td>`;
+    } else {
+      h += `<td>${r.n != null ? esc(capFmtH(capNum(r.n))) : "—"}</td><td>${r.nr != null ? esc(capFmtH(capNum(r.nr))) : "—"}</td><td>${+r.ap >= 1 ? +r.ap : "—"}</td><td>${+r.at >= 1 ? +r.at : "—"}</td><td class="ob">${esc(r.c || "")}</td>`;
+    }
+    h += `<td class="tot"><b>${nota == null ? "—" : capFmt(nota)}</b></td>`;
+    h += ed
+      ? `<td><select class="cond ${capCondCls(cond)}" data-rg="cond" data-p="${esc(p.id)}"><option value=""${man ? "" : " selected"}>Automática${auto ? ": " + auto : ""}</option>${CAP_COND.map(c => `<option${man === c ? " selected" : ""}>${c}</option>`).join("")}</select></td>`
+      : `<td><span class="cond ${capCondCls(cond)}">${cond || "—"}</span></td>`;
+    if(ed) h += `<td><button type="button" class="cap-btn red" data-rg-act="baja" data-p="${esc(p.id)}" title="Dar de baja (se puede reactivar en Nómina y unidades)">Baja</button></td>`;
+    h += `</tr>`;
+  });
+  h += `</tbody><tfoot><tr><td class="nm" colspan="2">Asistencia de la clase</td>`;
+  J.forEach(j => { h += `<td class="pct-${capSem(j.pct)}" data-tip="${esc(j.reg + " de " + C.parts.length + " con registro")}">${capPct(j.pct)}</td>`; });
+  h += `<td class="pct-${capSem(C.asistPct)}">${capPct(C.asistPct)}</td><td colspan="${extra - 1}"></td></tr></tfoot></table></div>`;
+  if(!nJ) h += `<div class="cap-note">Todavía no hay clases cargadas para ${esc(CAP_PROG[pk].n)}${ed ? `: usá <b>+ Clase</b> arriba.` : "."}</div>`;
+  if(ed && !us.length) h += `<div class="cap-note">Este programa no tiene unidades todavía: cargalas en <button type="button" class="linkbtn" data-act="ir-config">Nómina y unidades</button> para poder cargar notas.</div>`;
+
+  // matriz de notas por unidad
+  if(us.length){
+    h += `<div class="cap-sec" style="margin-top:18px;"><i class="ti ti-table"></i> Notas por unidad · ${esc(CAP_PROG[pk].c)} <span class="cap-note">(nota; con recuperatorio cuenta el recuperatorio)</span></div>
+      <div class="cap-twrap"><table class="cap-t"><thead><tr><th>Participante</th>${us.map(u => `<th title="${esc(u.n)}">${u.k}</th>`).join("")}<th>Prom.</th></tr></thead><tbody>`;
+    let ra = "";
+    C.parts.forEach(p => {
+      if(p.rol !== ra){ ra = p.rol; h += `<tr class="grp"><td colspan="${us.length + 2}">${p.rol === "Coordinador" ? "Coordinadores" : "Operadores"}</td></tr>`; }
+      h += `<tr><td>${esc(p.label)}</td>` + us.map(u => {
+        const r = (capData.eva[p.id] || {})[u.id], nt = capNotaEf(r), ap = r && +r.ap >= 1 ? +r.ap : 0, at = r && +r.at >= 1 ? +r.at : 0;
+        const tip = p.label + "\n" + u.k + " · " + u.n + "\nNota: " + (nt == null ? "—" : capFmtH(nt)) + (r && r.nr != null && r.n != null ? " (recup.; original " + capFmtH(capNum(r.n)) + ")" : "") + "\nAptitud: " + (ap || "—") + " · Actitud: " + (at || "—") + (r && r.c ? "\n" + r.c : "");
+        return `<td><span class="nt n${ap}" data-tip="${esc(tip)}">${nt == null ? "—" : capFmtH(nt)}</span></td>`;
+      }).join("") + `<td><b>${capFmt(capNotaProg(pk, p.id))}</b></td></tr>`;
+    });
+    h += `</tbody></table></div>`;
+  }
+  return h;
+}
+
+/* ---------- eventos del Registro ---------- */
+(function(){
+  const vista = document.getElementById("viewCap");
+  const quien = () => currentUser ? (currentUser.email || "") : "";
+  vista.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-rg-act]"); if(!b) return;
+    const act = b.getAttribute("data-rg-act"), pid = b.getAttribute("data-p"), id = b.getAttribute("data-id"), v = b.getAttribute("data-v");
+    if(act === "prog"){ capUI.regProg = v; capUI.regUni = ""; capReg.uni = ""; renderCap(true); return; }
+    if(!capEdita()) return;
+    if(act === "asi"){
+      const jid = b.getAttribute("data-j"), cur = ((capData.asi[jid] || {})[pid] || {}).e || null;
+      const sig = cur == null ? "P" : ((cur === "P" || cur === "R") ? "A" : (cur === "A" ? "J" : null));
+      const u = {}; u["asi/" + jid + "/" + pid] = sig ? {e:sig} : null; capEscribir(u);
+    }
+    else if(act === "jor") capAbrirJor(id);
+    else if(act === "addAl"){
+      const nom = capReg.nombre.replace(/\s+/g, " ").trim().slice(0, 80);
+      if(!nom){ capToast("Escribí el nombre del participante.", true); return; }
+      const k = normNombre(nom);
+      if(Object.values(capData.part).some(p => p && normNombre(p.n || "") === k)){ capToast("Ese participante ya está cargado.", true); return; }
+      const u = {}; u["part/" + db.ref(NODO_CAP + "/part").push().key] = {n:nom, rol:capReg.rol, act:true, f:hoyISO()};
+      capEscribir(u, "Participante agregado").then(ok => { if(ok){ capReg.nombre = ""; renderCap(true); } });
+    }
+    else if(act === "pegar"){ document.getElementById("pgTxt").value = ""; document.getElementById("pgRol").value = capReg.rol; document.getElementById("capPegarOverlay").style.display = "flex"; }
+    else if(act === "addCl"){
+      const fecha = capReg.fecha || hoyISO(); if(!/^\d{4}-\d{2}-\d{2}$/.test(fecha)){ capToast("Indicá la fecha de la clase.", true); return; }
+      const hor = capReg.hora.trim(), hp = capParseHor(hor), h = hp || 2;
+      const u = {}; u["jor/" + db.ref(NODO_CAP + "/jor").push().key] = {prog:capUI.regProg, fecha:fecha, h:h, hor:hor, uid:capReg.uni || "", grupo:capFil.grupo || "", tema:"", obs:"", por:quien(), en:new Date().toISOString()};
+      capEscribir(u, hp || !hor ? "Clase agregada (" + capFmtH(h) + " h)" : "Clase agregada con 2 h: no pude leer el horario «" + hor + "»; editala si dura otro tiempo.").then(ok => { if(ok){ capReg.hora = ""; renderCap(true); } });
+    }
+    else if(act === "baja"){
+      const p = capData.part[pid]; if(!p) return;
+      if(!confirm("¿Dar de baja a «" + (p.n || "esta persona") + "»? Deja de aparecer en la tabla y en los tableros. Sus datos no se borran y se reactiva en «Nómina y unidades».")) return;
+      const u = {}; u["part/" + pid + "/act"] = false; capEscribir(u, "Participante dado de baja");
+    }
+  });
+  vista.addEventListener("change", ev => {
+    const t = ev.target, k = t.getAttribute && t.getAttribute("data-rg"); if(!k) return;
+    if(k === "uni"){ capUI.regUni = t.value; renderCap(true); return; }
+    if(!capEdita()) return;
+    const pid = t.getAttribute("data-p"), pk = capUI.regProg, uid = capUI.regUni, u = {};
+    if(k === "cond"){ u["con/" + pk + "/" + pid] = t.value || null; capEscribir(u); return; }
+    if(!uid) return;
+    const base = "eva/" + pid + "/" + uid + "/";
+    let val;
+    if(k === "n" || k === "nr"){
+      val = capNum(t.value);
+      if(t.value.trim() !== "" && (val == null || val < 0 || val > 10)){ alert("La nota tiene que estar entre 0 y 10."); capPendRender = false; renderCap(true); return; }
+    } else if(k === "ap" || k === "at"){ val = t.value === "" ? null : Number(t.value); }
+    else if(k === "c"){ val = t.value.trim().slice(0, 200) || null; }
+    else return;
+    u[base + k] = val;
+    if(val != null){ u[base + "f"] = hoyISO(); u[base + "por"] = quien(); }
+    capEscribir(u);
+  });
+  vista.addEventListener("input", ev => {
+    const t = ev.target, k = t.getAttribute && t.getAttribute("data-rg-in"); if(!k) return;
+    capReg[k] = t.value;
+  });
+  vista.addEventListener("focusout", () => {
+    setTimeout(() => { if(capPendRender && !capEditando()) renderCap(true); }, 80);
+  });
+  // modal "Pegar nombres"
+  document.getElementById("pgCancel").addEventListener("click", () => { document.getElementById("capPegarOverlay").style.display = "none"; });
+  document.getElementById("pgOk").addEventListener("click", () => {
+    capUI.pegado = document.getElementById("pgTxt").value; capUI.pegadoRol = document.getElementById("pgRol").value;
+    capAgregarPersonas().then(ok => { if(ok) document.getElementById("capPegarOverlay").style.display = "none"; });
+  });
+  // modal jornada: horario, eliminar, planilla
+  document.getElementById("jHor").addEventListener("input", e => { const h = capParseHor(e.target.value); if(h) document.getElementById("jHoras").value = h; });
+  document.getElementById("jDel").addEventListener("click", () => {
+    const id = document.getElementById("jId").value; if(!id) return;
+    document.getElementById("capJorOverlay").style.display = "none"; capBorrarJor(id);
+  });
+  document.getElementById("jPlan").addEventListener("click", () => {
+    const id = document.getElementById("jId").value; if(!id) return;
+    document.getElementById("capJorOverlay").style.display = "none"; capAbrirAsi(id);
+  });
 })();
 
 </script>
