@@ -607,6 +607,16 @@
   table.rg .tot{font-weight:700;white-space:nowrap;}
   @media print{ .rg-bar{display:none;} .rg-wrap{max-height:none;overflow:visible;} table.rg{min-width:0;font-size:10px;} table.rg th,table.rg td{position:static!important;} table.rg input,table.rg select{border:none;background:none;padding:0;appearance:none;-webkit-appearance:none;} }
   table.rg select.cond{width:150px;max-width:150px;font-size:11px;}
+  main:has(#viewCap:not([style*="none"])){max-width:1840px;padding-left:16px;padding-right:16px;}
+  table.rg{min-width:0;}
+  table.rg th.nm,table.rg td.nm{min-width:128px;max-width:160px;}
+  table.rg td.ob{min-width:90px;} table.rg td.ob input{min-width:80px;}
+  table.rg th.cl{min-width:46px;} table.rg td.ac{padding:3px;}
+  table.rg td.ac .hm-c{min-width:36px;}
+  table.rg input.rg-n{width:46px;padding:5px 3px;}
+  table.rg select.cond{width:138px;max-width:138px;font-size:10.5px;}
+  table.rg td.rl{font-size:11px;white-space:normal;max-width:84px;}
+  table.rg th,table.rg td{padding:5px 3px;}
 
 </style>
 </head>
@@ -3023,7 +3033,7 @@ function capRegistroHtml(C){
     }
     h += `<td class="tot"><b>${nota == null ? "—" : capFmt(nota)}</b></td>`;
     h += ed
-      ? `<td><select class="cond ${capCondCls(cond)}" data-rg="cond" data-p="${esc(p.id)}"><option value=""${man ? "" : " selected"}>Automática${auto ? ": " + auto : ""}</option>${CAP_COND.map(c => `<option${man === c ? " selected" : ""}>${c}</option>`).join("")}</select></td>`
+      ? `<td><select class="cond ${capCondCls(cond)}" data-rg="cond" data-p="${esc(p.id)}"><option value=""${man ? "" : " selected"}>${auto ? "Auto · " + auto : "Automática"}</option>${CAP_COND.map(c => `<option${man === c ? " selected" : ""}>${c}</option>`).join("")}</select></td>`
       : `<td><span class="cond ${capCondCls(cond)}">${cond || "—"}</span></td>`;
     if(ed) h += `<td><button type="button" class="cap-btn red" data-rg-act="baja" data-p="${esc(p.id)}" title="Dar de baja (se puede reactivar en Nómina y unidades)">Baja</button></td>`;
     h += `</tr>`;
