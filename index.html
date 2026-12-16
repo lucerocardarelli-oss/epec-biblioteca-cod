@@ -2344,7 +2344,9 @@ function capCalc(progOv){
   parts.forEach(p => {
     p.hEf = 0; p.hProg = 0; p.nj = 0; p.cnt = {P:0,R:0,J:0,A:0};
     jors.forEach(j => { const r = asiOf(j.id, p.id); if(!r) return; p.nj++; p.hProg += j.h; p.cnt[r.e]++; p.hEf += capEfect(j, r); });
-    p.pct = p.hProg > 0 ? p.hEf / p.hProg : null;
+    p.nAs = p.cnt.P + p.cnt.R;
+    p.nPlan = progs.reduce((n,pk) => n + unis[pk].length, 0) || p.nj;
+    p.pct = p.nPlan > 0 && p.nj > 0 ? Math.min(1, p.nAs / p.nPlan) : null;
     const aV = [], tV = [];
     progs.forEach(pk => unis[pk].forEach(u => { const r = evaOf(p.id, u.id); if(!r) return; if(+r.ap >= 1) aV.push(+r.ap); if(+r.at >= 1) tV.push(+r.at); }));
     p.apt = capAvg(aV); p.att = capAvg(tV); p.nEv = Math.max(aV.length, tV.length);
@@ -2380,7 +2382,7 @@ function capCalc(progOv){
     aprob:aprob, condN:condN,
     progs:progs, unis:unis, uniIdx:uniIdx, jors:jors, parts:parts, activos:activos, asiOf:asiOf, evaOf:evaOf, uStats:uStats,
     nCoord:parts.filter(p => p.rol === "Coordinador").length, nOper:parts.filter(p => p.rol === "Operador").length,
-    hDict:hDict, sumEf:sumEf, sumProg:sumProg, asistPct:sumProg > 0 ? sumEf / sumProg : null,
+    hDict:hDict, sumEf:sumEf, sumProg:sumProg, sumAs:parts.reduce((s,p) => s + p.nAs, 0), sumPlan:parts.reduce((s,p) => s + p.nPlan, 0), asistPct:parts.reduce((s,p) => s + p.nPlan, 0) > 0 && sumProg > 0 ? parts.reduce((s,p) => s + p.nAs, 0) / parts.reduce((s,p) => s + p.nPlan, 0) : null,
     evaHechas:evaHechas, evaEsp:evaEsp, evaPct:evaEsp > 0 ? evaHechas / evaEsp : null,
     conApt:conApt.length, capacitados:conApt.filter(p => p.apt >= CAP_LOGRO).length,
     logroPct:conApt.length ? conApt.filter(p => p.apt >= CAP_LOGRO).length / conApt.length : null,
@@ -2580,7 +2582,7 @@ function capHeatmap(C, editable){
     const tip = CAP_PROG[j.prog].c + " · " + fmtFecha(j.fecha) + " (" + capDia(j.fecha, true) + ") · " + capFmtH(j.h) + " h" + (u ? "\n" + u.k + " · " + u.n : "") + (j.grupo ? "\n" + j.grupo : "") + (j.tema ? "\n" + j.tema : "");
     h += `<th class="jh${editable ? " ed" : ""}"${editable ? ` data-act="asi" data-id="${esc(j.id)}"` : ""} data-tip="${esc(tip)}"><div class="jd">${capFechaCorta(j.fecha)}</div><div class="jw">${capDia(j.fecha)}</div><div class="jt">${capFmtH(j.h)} h</div><div class="jp p-${j.prog}">${esc(CAP_PROG[j.prog].c)}</div></th>`;
   });
-  h += `<th class="tot">Asist.</th><th class="tot">Horas</th></tr></thead><tbody>`;
+  h += `<th class="tot">Asist.</th><th class="tot">Clases</th></tr></thead><tbody>`;
   let rolAct = "";
   C.parts.forEach(p => {
     if(p.rol !== rolAct){ rolAct = p.rol; h += `<tr class="grp"><td class="nm" colspan="${C.jors.length + 3}">${p.rol === "Coordinador" ? "Coordinadores" : "Operadores"}</td></tr>`; }
@@ -2590,11 +2592,11 @@ function capHeatmap(C, editable){
       const tip = p.label + "\n" + fmtFecha(j.fecha) + " · " + (r ? CAP_ASIST[e] + (e === "R" ? " (" + capFmtH(capEfect(j, r)) + " h de " + capFmtH(j.h) + " h)" : "") : "Sin registro");
       h += `<td><div class="hm-c ${e}${editable ? " ed" : ""}"${editable ? ` data-act="asi" data-id="${esc(j.id)}"` : ""} data-tip="${esc(tip)}">${e === "N" ? "" : e}</div></td>`;
     });
-    h += `<td class="tot pct-${capSem(p.pct)}">${capPct(p.pct)}</td><td class="tot">${p.hProg ? capFmtH(p.hEf) + " / " + capFmtH(p.hProg) : "—"}</td></tr>`;
+    h += `<td class="tot pct-${capSem(p.pct)}">${capPct(p.pct)}</td><td class="tot">${p.nj ? p.nAs + " de " + p.nPlan : "—"}</td></tr>`;
   });
   h += `</tbody><tfoot><tr><td class="nm">Asistencia de la jornada</td>`;
   C.jors.forEach(j => { h += `<td class="pct-${capSem(j.pct)}" data-tip="${esc(j.reg + " de " + C.parts.length + " personas con registro")}">${capPct(j.pct)}</td>`; });
-  h += `<td class="pct-${capSem(C.asistPct)}">${capPct(C.asistPct)}</td><td>${C.sumProg ? capFmtH(C.sumEf) + " / " + capFmtH(C.sumProg) : "—"}</td></tr></tfoot></table></div>`;
+  h += `<td class="pct-${capSem(C.asistPct)}">${capPct(C.asistPct)}</td><td>${C.sumProg ? C.sumAs + " de " + C.sumPlan : "—"}</td></tr></tfoot></table></div>`;
   return h;
 }
 
@@ -2602,10 +2604,10 @@ function capTablero(C){
   const hoy = hoyISO();
   let h = `<div class="cap-print-h"><h2>Biblioteca CCOD · Capacitación: tablero de seguimiento</h2><span>${esc(capFiltroTxt())} · emitido el ${fmtFecha(hoy)}</span></div>`;
   const kp = (n, l) => `<div class="stat-card"><div class="num">${n}</div><div class="lbl">${l}</div></div>`;
-  h += `<div class="stats">${kp(C.parts.length, "Participantes (" + C.nCoord + " coord. · " + C.nOper + " oper.)")}${kp(C.jors.length, "Jornadas dictadas")}${kp(capFmtH(C.hDict) + " h", "Horas dictadas")}${kp(capPct(C.asistPct), "Asistencia (por horas)")}${kp(C.condN ? C.aprob + " de " + C.condN : "—", "Aprobados (condición final)")}${kp(capFmt(C.aptProm), "Aptitud promedio (1 a " + CAP_MAX + ")")}${kp(capFmt(C.attProm), "Actitud promedio (1 a " + CAP_MAX + ")")}</div>`;
+  h += `<div class="stats">${kp(C.parts.length, "Participantes (" + C.nCoord + " coord. · " + C.nOper + " oper.)")}${kp(C.jors.length, "Jornadas dictadas")}${kp(capFmtH(C.hDict) + " h", "Horas dictadas")}${kp(capPct(C.asistPct), "Asistencia (sobre unidades del programa)")}${kp(C.condN ? C.aprob + " de " + C.condN : "—", "Aprobados (condición final)")}${kp(capFmt(C.aptProm), "Aptitud promedio (1 a " + CAP_MAX + ")")}${kp(capFmt(C.attProm), "Actitud promedio (1 a " + CAP_MAX + ")")}</div>`;
   const horasX = C.hayPlan ? C.hConPlan / C.planTot : null;
   h += `<div class="cap-rings">`
-    + capRing(C.asistPct, "Asistencia", C.sumProg ? capFmtH(C.sumEf) + " de " + capFmtH(C.sumProg) + " h" : "Sin jornadas con registro")
+    + capRing(C.asistPct, "Asistencia", C.sumProg ? C.sumAs + " de " + C.sumPlan + " asistencias" : "Sin jornadas con registro")
     + capRing(C.evaPct, "Evaluaciones cargadas", C.evaEsp ? C.evaHechas + " de " + C.evaEsp : "Sin unidades dictadas")
     + capRing(horasX, "Horas vs. plan", C.hayPlan ? capFmtH(C.hConPlan) + " de " + capFmtH(C.planTot) + " h" : "Plan sin definir", horasX == null ? "—" : Math.round(horasX * 100) + "%")
     + capRing(C.logroPct, "Capacitados", C.conApt ? C.capacitados + " de " + C.conApt + " con aptitud ≥ " + CAP_LOGRO : "Sin evaluaciones")
@@ -3009,7 +3011,7 @@ function capRegistroHtml(C){
       const tip = p.label + "\n" + fmtFecha(j.fecha) + " · " + (a ? CAP_ASIST[e] : "Sin registro");
       h += `<td class="ac"><div class="hm-c ${e}${ed ? " ed" : ""}"${ed ? ` data-rg-act="asi" data-j="${esc(j.id)}" data-p="${esc(p.id)}"` : ""} data-tip="${esc(tip)}">${e === "N" ? "" : CAP_SIM[e]}</div></td>`;
     });
-    h += `<td class="tot pct-${capSem(p.pct)}" data-tip="${esc(p.hProg ? capFmtH(p.hEf) + " de " + capFmtH(p.hProg) + " h (" + capPct(p.pct) + ")" : "Sin clases con registro")}">${p.nj ? (p.cnt.P + p.cnt.R) + "/" + p.nj : "—"}</td>`;
+    h += `<td class="tot pct-${capSem(p.pct)}" data-tip="${esc(p.nj ? p.nAs + " asistencias de " + p.nPlan + " unidades del programa (" + capPct(p.pct) + ")" : "Sin clases con registro")}">${p.nj ? p.nAs + "/" + p.nPlan : "—"}</td>`;
     if(ed && uid){
       h += `<td><input class="rg-n" type="text" inputmode="decimal" data-rg="n" data-p="${esc(p.id)}" value="${r.n != null ? esc(capFmtH(capNum(r.n))) : ""}"></td>
         <td><input class="rg-n" type="text" inputmode="decimal" data-rg="nr" data-p="${esc(p.id)}" value="${r.nr != null ? esc(capFmtH(capNum(r.nr))) : ""}"></td>
