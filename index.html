@@ -892,7 +892,7 @@
     <h3>Pegar nombres</h3>
     <div class="note">Pegá una persona por línea (por ejemplo «Apellido, Nombre»). Solo el nombre, sin otros datos personales.</div>
     <div class="field"><textarea id="pgTxt" rows="8" placeholder="Pérez, Juan&#10;Gómez, María"></textarea></div>
-    <div class="field"><label>Rol de todas las líneas</label><select id="pgRol"><option>Operador</option><option>Coordinador</option></select></div>
+    <div class="field"><label>Rol de todas las líneas</label><select id="pgRol"><option>Operador</option><option>Coordinador</option><option>Sub Jefe CCOD</option></select></div>
     <div class="modal-actions">
       <button class="btn-secondary" id="pgCancel">Cancelar</button>
       <button class="btn-primary" id="pgOk">Agregar</button>
@@ -907,7 +907,7 @@
     <div class="note" id="asiSub"></div>
     <div class="asi-bar">
       <input type="text" id="asiBuscar" placeholder="Buscar persona..." autocomplete="off">
-      <select id="asiRol"><option value="todos">Todos los roles</option><option value="Coordinador">Coordinadores</option><option value="Operador">Operadores</option></select>
+      <select id="asiRol"><option value="todos">Todos los roles</option><option value="Sub Jefe CCOD">Sub Jefes CCOD</option><option value="Coordinador">Coordinadores</option><option value="Operador">Operadores</option></select>
       <button class="cap-btn" id="asiTodos" type="button"><i class="ti ti-checks"></i> Todos presentes</button>
       <button class="cap-btn" id="asiResto" type="button">Resto ausentes</button>
       <button class="cap-btn red" id="asiLimpiar" type="button">Limpiar</button>
@@ -2218,7 +2218,8 @@ const CAP_PROG = {
   scada:  {n:"SCADA · Media Tensión", c:"SCADA MT"},
   gestor: {n:"Gestor de Reclamos · Baja Tensión", c:"Gestor BT"}
 };
-const CAP_ROLES = ["Coordinador","Operador"];
+const CAP_ROLES = ["Sub Jefe CCOD","Coordinador","Operador"];
+const CAP_ROL_PL = {"Sub Jefe CCOD":"Sub Jefes CCOD","Coordinador":"Coordinadores","Operador":"Operadores"};
 const CAP_ASIST = {P:"Presente", R:"Parcial", J:"Ausencia justificada", A:"Ausente"};
 const CAP_ASIST_MIN = 0.8;     // asistencia mínima sugerida: 80 % (Programa SCADA, criterio de aprobación)
 const CAP_MAX = 4;             // escala de aptitud y actitud: 1 a 4 (igual que la Matriz de Competencias)
@@ -2279,7 +2280,7 @@ function capDia(iso, largo){
   return largo ? n : n.slice(0, 3);
 }
 function capFechaCorta(iso){ const m = /^\d{4}-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? m[2] + "/" + m[1] : (iso || "s/f"); }
-function capCmpPart(a, b){ return (a.rol === b.rol ? 0 : (a.rol === "Coordinador" ? -1 : 1)) || String(a.n || "").localeCompare(String(b.n || ""), "es"); }
+function capCmpPart(a, b){ return (CAP_ROLES.indexOf(a.rol) - CAP_ROLES.indexOf(b.rol)) || String(a.n || "").localeCompare(String(b.n || ""), "es"); }
 function capEfect(j, r){ return r.e === "P" ? j.h : (r.e === "R" ? Math.min(j.h, Math.max(0, Number(r.h) || 0)) : 0); }
 function capToast(msg, err){
   const t = document.getElementById("capToast"); if(!t) return;
@@ -2381,7 +2382,7 @@ function capCalc(progOv){
   return {
     aprob:aprob, condN:condN,
     progs:progs, unis:unis, uniIdx:uniIdx, jors:jors, parts:parts, activos:activos, asiOf:asiOf, evaOf:evaOf, uStats:uStats,
-    nCoord:parts.filter(p => p.rol === "Coordinador").length, nOper:parts.filter(p => p.rol === "Operador").length,
+    nSub:parts.filter(p => p.rol === "Sub Jefe CCOD").length, nCoord:parts.filter(p => p.rol === "Coordinador").length, nOper:parts.filter(p => p.rol === "Operador").length,
     hDict:hDict, sumEf:sumEf, sumProg:sumProg, sumAs:parts.reduce((s,p) => s + p.nAs, 0), sumPlan:parts.reduce((s,p) => s + p.nPlan, 0), asistPct:parts.reduce((s,p) => s + p.nPlan, 0) > 0 && sumProg > 0 ? parts.reduce((s,p) => s + p.nAs, 0) / parts.reduce((s,p) => s + p.nPlan, 0) : null,
     evaHechas:evaHechas, evaEsp:evaEsp, evaPct:evaEsp > 0 ? evaHechas / evaEsp : null,
     conApt:conApt.length, capacitados:conApt.filter(p => p.apt >= CAP_LOGRO).length,
@@ -2432,7 +2433,7 @@ function capBarHtml(){
   const op = (v, t, sel) => `<option value="${esc(v)}"${sel ? " selected" : ""}>${esc(t)}</option>`;
   document.getElementById("capBar").innerHTML = `
     <label>Programa<select data-ch="f-prog">${op("todos","Ambos programas",F.prog === "todos")}${CAP_PROGS.map(k => op(k, CAP_PROG[k].n, F.prog === k)).join("")}</select></label>
-    <label>Rol<select data-ch="f-rol">${op("todos","Todos",F.rol === "todos")}${op("Coordinador","Coordinadores",F.rol === "Coordinador")}${op("Operador","Operadores",F.rol === "Operador")}</select></label>
+    <label>Rol<select data-ch="f-rol">${op("todos","Todos",F.rol === "todos")}${op("Sub Jefe CCOD","Sub Jefes CCOD",F.rol === "Sub Jefe CCOD")}${op("Coordinador","Coordinadores",F.rol === "Coordinador")}${op("Operador","Operadores",F.rol === "Operador")}</select></label>
     <label>Grupo<select data-ch="f-grupo">${op("","Todos",!F.grupo)}${grupos.map(g => op(g, g, F.grupo === g)).join("")}</select></label>
     <label>Desde<input type="date" data-ch="f-desde" value="${esc(F.desde)}"></label>
     <label>Hasta<input type="date" data-ch="f-hasta" value="${esc(F.hasta)}"></label>
@@ -2442,7 +2443,7 @@ function capBarHtml(){
 function capFiltroTxt(){
   const F = capFil, t = [];
   t.push(F.prog === "todos" ? "Ambos programas" : CAP_PROG[F.prog].n);
-  if(F.rol !== "todos") t.push(F.rol === "Coordinador" ? "Coordinadores" : "Operadores");
+  if(F.rol !== "todos") t.push(CAP_ROL_PL[F.rol]);
   if(F.grupo) t.push(F.grupo);
   if(F.desde || F.hasta) t.push((F.desde ? fmtFecha(F.desde) : "inicio") + " a " + (F.hasta ? fmtFecha(F.hasta) : "hoy"));
   return t.join(" · ");
@@ -2543,14 +2544,14 @@ function capCuadrante(C){
     const x = xs(Math.max(1, Math.min(CAP_MAX, p.apt + jx))), y = ys(Math.max(1, Math.min(CAP_MAX, p.att + jy)));
     const q = (p.apt >= CAP_LOGRO && p.att >= CAP_LOGRO) ? "ok" : ((p.apt < CAP_LOGRO && p.att < CAP_LOGRO) ? "bad" : "mid");
     const tip = p.label + " · " + p.rol + "\nAptitud: " + capFmt(p.apt) + "\nActitud: " + capFmt(p.att) + "\nUnidades evaluadas: " + p.nEv;
-    s += p.rol === "Coordinador"
+    s += p.rol !== "Operador"
       ? `<rect class="cq-pt ${q}" x="${(x - 6).toFixed(1)}" y="${(y - 6).toFixed(1)}" width="12" height="12" transform="rotate(45 ${x.toFixed(1)} ${y.toFixed(1)})" data-tip="${esc(tip)}"/>`
       : `<circle class="cq-pt ${q}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" data-tip="${esc(tip)}"/>`;
   });
   s += `</svg>`;
   const nOk = pts.filter(p => p.apt >= CAP_LOGRO && p.att >= CAP_LOGRO).length;
   const nBad = pts.filter(p => p.apt < CAP_LOGRO && p.att < CAP_LOGRO).length;
-  return h + s + `<div class="cap-leg"><span>● Operador</span><span>◆ Coordinador</span><span><b class="pct-ok">${nOk}</b> referentes</span><span><b class="pct-bad">${nBad}</b> con atención prioritaria</span><span>${pts.length - nOk - nBad} en zona intermedia</span></div></div>`;
+  return h + s + `<div class="cap-leg"><span>● Operador</span><span>◆ Coord. / Sub Jefe</span><span><b class="pct-ok">${nOk}</b> referentes</span><span><b class="pct-bad">${nBad}</b> con atención prioritaria</span><span>${pts.length - nOk - nBad} en zona intermedia</span></div></div>`;
 }
 
 function capReforzar(C){
@@ -2585,7 +2586,7 @@ function capHeatmap(C, editable){
   h += `<th class="tot">Asist.</th><th class="tot">Clases</th></tr></thead><tbody>`;
   let rolAct = "";
   C.parts.forEach(p => {
-    if(p.rol !== rolAct){ rolAct = p.rol; h += `<tr class="grp"><td class="nm" colspan="${C.jors.length + 3}">${p.rol === "Coordinador" ? "Coordinadores" : "Operadores"}</td></tr>`; }
+    if(p.rol !== rolAct){ rolAct = p.rol; h += `<tr class="grp"><td class="nm" colspan="${C.jors.length + 3}">${CAP_ROL_PL[p.rol]}</td></tr>`; }
     h += `<tr><td class="nm" title="${esc(p.label)}">${esc(p.label)}</td>`;
     C.jors.forEach(j => {
       const r = C.asiOf(j.id, p.id), e = r ? r.e : "N";
@@ -2604,7 +2605,7 @@ function capTablero(C){
   const hoy = hoyISO();
   let h = `<div class="cap-print-h"><h2>Biblioteca CCOD · Capacitación: tablero de seguimiento</h2><span>${esc(capFiltroTxt())} · emitido el ${fmtFecha(hoy)}</span></div>`;
   const kp = (n, l) => `<div class="stat-card"><div class="num">${n}</div><div class="lbl">${l}</div></div>`;
-  h += `<div class="stats">${kp(C.parts.length, "Participantes (" + C.nCoord + " coord. · " + C.nOper + " oper.)")}${kp(C.jors.length, "Jornadas dictadas")}${kp(capFmtH(C.hDict) + " h", "Horas dictadas")}${kp(capPct(C.asistPct), "Asistencia (sobre unidades del programa)")}${kp(C.condN ? C.aprob + " de " + C.condN : "—", "Aprobados (condición final)")}${kp(capFmt(C.aptProm), "Aptitud promedio (1 a " + CAP_MAX + ")")}${kp(capFmt(C.attProm), "Actitud promedio (1 a " + CAP_MAX + ")")}</div>`;
+  h += `<div class="stats">${kp(C.parts.length, "Participantes (" + (C.nSub ? C.nSub + " sub jefes · " : "") + C.nCoord + " coord. · " + C.nOper + " oper.)")}${kp(C.jors.length, "Jornadas dictadas")}${kp(capFmtH(C.hDict) + " h", "Horas dictadas")}${kp(capPct(C.asistPct), "Asistencia (sobre unidades del programa)")}${kp(C.condN ? C.aprob + " de " + C.condN : "—", "Aprobados (condición final)")}${kp(capFmt(C.aptProm), "Aptitud promedio (1 a " + CAP_MAX + ")")}${kp(capFmt(C.attProm), "Actitud promedio (1 a " + CAP_MAX + ")")}</div>`;
   const horasX = C.hayPlan ? C.hConPlan / C.planTot : null;
   h += `<div class="cap-rings">`
     + capRing(C.asistPct, "Asistencia", C.sumProg ? C.sumAs + " de " + C.sumPlan + " asistencias" : "Sin jornadas con registro")
@@ -3002,7 +3003,7 @@ function capRegistroHtml(C){
   let rolAct = "";
   const extra = 1 + 5 + 2 + (ed ? 1 : 0);
   C.parts.forEach(p => {
-    if(p.rol !== rolAct){ rolAct = p.rol; h += `<tr class="grp"><td colspan="${2 + cs + 5 + 2 + (ed ? 1 : 0)}">${p.rol === "Coordinador" ? "Coordinadores" : "Operadores"}</td></tr>`; }
+    if(p.rol !== rolAct){ rolAct = p.rol; h += `<tr class="grp"><td colspan="${2 + cs + 5 + 2 + (ed ? 1 : 0)}">${CAP_ROL_PL[p.rol]}</td></tr>`; }
     const r = uid ? ((capData.eva[p.id] || {})[uid] || {}) : {};
     const nota = capNotaProg(pk, p.id), cond = capCondEf(pk, p.id), man = (capData.con[pk] || {})[p.id] || "", auto = capCondAuto(nota);
     h += `<tr><td class="nm" title="${esc(p.label)}">${esc(p.label)}</td><td class="rl">${p.rol}</td>`;
@@ -3039,7 +3040,7 @@ function capRegistroHtml(C){
       <div class="cap-twrap"><table class="cap-t"><thead><tr><th>Participante</th>${us.map(u => `<th title="${esc(u.n)}">${u.k}</th>`).join("")}<th>Prom.</th></tr></thead><tbody>`;
     let ra = "";
     C.parts.forEach(p => {
-      if(p.rol !== ra){ ra = p.rol; h += `<tr class="grp"><td colspan="${us.length + 2}">${p.rol === "Coordinador" ? "Coordinadores" : "Operadores"}</td></tr>`; }
+      if(p.rol !== ra){ ra = p.rol; h += `<tr class="grp"><td colspan="${us.length + 2}">${CAP_ROL_PL[p.rol]}</td></tr>`; }
       h += `<tr><td>${esc(p.label)}</td>` + us.map(u => {
         const r = (capData.eva[p.id] || {})[u.id], nt = capNotaEf(r), ap = r && +r.ap >= 1 ? +r.ap : 0, at = r && +r.at >= 1 ? +r.at : 0;
         const tip = p.label + "\n" + u.k + " · " + u.n + "\nNota: " + (nt == null ? "—" : capFmtH(nt)) + (r && r.nr != null && r.n != null ? " (recup.; original " + capFmtH(capNum(r.n)) + ")" : "") + "\nAptitud: " + (ap || "—") + " · Actitud: " + (at || "—") + (r && r.c ? "\n" + r.c : "");
